@@ -7,8 +7,19 @@ addpath(fullfile(codeDir,'generated_dynamics'));
 
 [p,pf] = load_model();
 
+% robust design assumptions (Siciliano 8.72-8.75), M = true inertia, M_hat = M_fun(q,p)
+%   (8.72) sup ||qddot_d|| <= Q_M < inf      : set point, qddot_d = 0  ->  Q_M = 0
+%   (8.73) ||I - M^-1*M_hat|| <= alpha < 1   : M = (1+delta)*M_hat  ->  alpha = delta/(1+delta) = 0.5
+%          alpha < 1 for any delta > 0 (model underestimates inertia); fails for delta <= -0.5
+%   (8.74) ||n_hat - n|| <= Phi < inf        : C, G, Fv known exactly  ->  Phi = 0
+%   (8.75) 0 < B_m <= ||M^-1(q)|| <= B_M     : M(q) symmetric positive definite for all q (property, not assumed)
+% design conditions: Kp, Kd > 0 (H Hurwitz, Q > 0 exists, 8.81); rho >= ||eta|| (8.85); eps > 0 (8.89)
+% modeling: rigid links, viscous friction only, q and qdot measured exactly, tau applied exactly and
+% held over each sample (ZOH, Ts = 0.01), saturation +-5 N m not included in the proof
+
 % true plant: inertia differs from the nominal M_hat = M_fun(q,p)
 % M_true = (1+delta)*M_hat, C, G, Fv unchanged  ->  alpha = delta/(1+delta)
+% delta = 1 (not given by the spec): a large 100% inertia error, on the likely side (real robot heavier)
 
 delta = 1;
 alpha = delta/(1+delta);
@@ -29,17 +40,21 @@ qdot_d = [0;0;0;0];
 q_d = [0.50;-0.35;0.30;0.15];
 qddot_d = [0;0;0;0];
 
-% gains (same as Task 1)
+% gains (same as Task 1): Kp, Kd > 0 -> s^2 + 10 s + 25 = (s+5)^2, H Hurwitz
 
 Kp = diag([25;25;25;25]);
 Kd = diag([10;10;10;10]);
 
 % robust term
 
+% (8.87): rho >= (alpha*Q_M + alpha*||K||*||xi|| + B_M*Phi)/(1-alpha); with Q_M = Phi = 0 and
+% evaluated at t = 0 (edot_0 = 0): rho >= alpha/(1-alpha)*||Kp*e0|| = 25*0.652 = 16.3
 rho = 16.3;          % Lyapunov bound alpha/(1-alpha)*||Kp*e0|| [rad/s^2]
 epsilon = 8.7e-4;    % Jury no-ringing: eps >= rho*q3*Ts/(1-kd*Ts), +20%
+% boundary layer (8.89): removes chatter, guarantees a bounded error instead of exact convergence
 
-% Lyapunov matrix: H'*Q + Q*H = -P (kron form, no Control System Toolbox)
+% Lyapunov matrix (8.81): H'*Q + Q*H = -P (kron form, no Control System Toolbox)
+% unique Q = Q' > 0 for any P > 0 because H is Hurwitz (min eig(Q) = 0.0517)
 
 H = [zeros(4) eye(4); -Kp -Kd];
 P = blkdiag(eye(4),0.04*eye(4));
