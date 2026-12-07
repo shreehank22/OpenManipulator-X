@@ -1,0 +1,80 @@
+Run 20261207_000307, K = [100  100  100    1], D = [2           2           2        0.01], hand pushes until STOP, Ts = 0.01, tau_max = 1.5
+devices:
+/dev/ttyUSB3
+ttyDevs: 
+/dev/ttyUSB3
+SUPPORT THE ARM, then press Enter to move to the hold pose (position mode)... 
+time
+        3000
+
+acc time
+        1000
+
+time
+        3000
+
+acc time
+        1000
+
+SUPPORT THE ARM, then press Enter to switch to current mode and start (hands off until told)... 
+time
+        3000
+
+acc time
+        1000
+
+t =   0.0 s: free (do not touch)
+Measured q(0) = [0.09 0.79 1.49 0.35] deg
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:132] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:128] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:126] groupBulkRead getdata failed
+[Warning: Joint limit at t = 4.72 s, stopping.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('bonus_3_robot', '/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/bonus_3_robot.m', 163)" style="font-weight:bold">bonus_3_robot</a> (<a href="matlab: opentoline('/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/bonus_3_robot.m',163,0)">line 163</a>)] 
+Run ended (limit): holding the present position in position mode
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:132] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:128] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:126] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:132] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:128] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:126] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:132] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:128] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:126] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:132] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:128] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:126] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:132] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:128] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:126] groupBulkRead getdata failed
+stop_robot: NO VALID READING (bus down). SUPPORT THE ARM. Mode not changed; last currents stay applied.
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:132] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:128] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:126] groupBulkRead getdata failed
+finish_run: no valid reading, reference move skipped. SUPPORT THE ARM.
+Stopped (limit). Saved 470 samples (469 commanded) to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_bonus3_K100-100-100-1_D2-2-2-0.01_push_Ts0.01_vdiff_fvInf_coultrue_limit_20261207_000307.mat
+  p~ baseline (1-5 s) = [30.37   0.00 -16.73] mm
+  max |p~| after 5 s = [] mm
+  max |tau| = [0.184 1.500 1.500 1.309] N m, dt mean = 0.0101 s, max = 0.0362 s
+  figure saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../../report/figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_push_Ts0.01_vdiff_fvInf_coultrue
+  console log saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_bonus3_K100-100-100-1_D2-2-2-0.01_push_Ts0.01_vdiff_fvInf_coultrue_20261207_000307.log
