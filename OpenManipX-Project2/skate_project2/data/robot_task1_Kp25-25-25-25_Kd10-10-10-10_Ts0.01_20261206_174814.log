@@ -1,0 +1,50 @@
+Run 20261206_174814, Kp = [25  25  25  25], Kd = [10  10  10  10], Ts = 0.01, tau_max = 3, friction comp = [0.000 0.000 0.000 0.000]
+devices:
+/dev/ttyUSB3
+ttyDevs: 
+/dev/ttyUSB3
+SUPPORT THE ARM, then press Enter to move to q(0) (position mode)... 
+time
+        1000
+
+acc time
+   333
+
+time
+        3000
+
+acc time
+        1000
+
+SUPPORT THE ARM, then press Enter to switch to current mode and start... 
+time
+        3000
+
+acc time
+        1000
+
+Measured q(0) = [5.62 6.59 6.15 0.18] deg
+Run complete. Press Enter to hold the arm in position mode... 
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:132] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:128] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:126] groupBulkRead getdata failed
+Too far on joints
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:112] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:108] groupBulkRead getdata failed
+time
+     0
+
+acc time
+     0
+
+Too far on joints
+Stopped (complete). Saved 998 samples (998 commanded) to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_task1_Kp25-25-25-25_Kd10-10-10-10_Ts0.01_complete_20261206_174814.mat
+  final e = [-0.0077 -0.3086  0.2110  0.2344] rad,  RMSE = [0.0751 0.3541 0.2106 0.1995] rad
+  dt mean = 0.0100 s, max = 0.0332 s
+  figures saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../../report/figures/task1_robot/Kp25-25-25-25_Kd10-10-10-10_Ts0.01
+  console log saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_task1_Kp25-25-25-25_Kd10-10-10-10_Ts0.01_20261206_174814.log
