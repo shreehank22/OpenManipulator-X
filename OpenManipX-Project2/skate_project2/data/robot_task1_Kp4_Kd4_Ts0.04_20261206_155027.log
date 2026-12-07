@@ -1,0 +1,42 @@
+Run 20261206_155027, Kp = 4, Kd = 4, Ts = 0.04, tau_max = 2
+devices:
+/dev/ttyUSB1
+ttyDevs: 
+/dev/ttyUSB1
+SUPPORT THE ARM, then press Enter to move to q(0) (position mode)... 
+time
+     0
+
+acc time
+     0
+
+time
+        3000
+
+acc time
+        1000
+
+SUPPORT THE ARM, then press Enter to switch to current mode and start... 
+time
+        3000
+
+acc time
+        1000
+
+Measured q(0) = [5.80 7.73 6.15 0.09] deg
+[Warning: Error too large at t = 0.75 s, stopping.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('problem_1_robot', '/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/problem_1_robot.m', 109)" style="font-weight:bold">problem_1_robot</a> (<a href="matlab: opentoline('/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/problem_1_robot.m',109,0)">line 109</a>)] 
+time
+        3000
+
+acc time
+        1000
+
+Stopped (error_limit). Saved 16 samples (15 commanded) to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_task1_Kp4_Kd4_Ts0.04_error_limit_20261206_155027.mat
+  final e = [0.3389 -0.5816  0.9473  0.1638] rad,  RMSE = [0.3656 0.5692 0.4428 0.1594] rad
+  dt mean = 0.0498 s, max = 0.0654 s
+[Warning: No sim file /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/sim_task1_Kp4_Kd4_Kd34_4.mat: run
+problem_1.m with the same gains for the overlay.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('problem_1_robot', '/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/problem_1_robot.m', 175)" style="font-weight:bold">problem_1_robot</a> (<a href="matlab: opentoline('/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/problem_1_robot.m',175,0)">line 175</a>)] 
+  figures saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../../report/figures/task1_robot/Kp4_Kd4_Ts0.04
+  console log saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_task1_Kp4_Kd4_Ts0.04_20261206_155027.log
