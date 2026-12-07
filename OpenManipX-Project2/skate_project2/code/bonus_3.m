@@ -139,6 +139,9 @@ for s = 1:numel(scen_names)
     title("Bonus 3, " + sname + ": external force",'Interpreter','latex');
 
     f3 = plot_joints(R.t,R.tau,[],[],'$\tau$ [N m]',"Bonus 3, " + sname + ": control torques");
+    if max(abs(R.tau(1,:))) < 1e-6   % joint 1 unloaded (Scenario A): show it as zero, not rounding noise
+        ylim(nexttile(findobj(f3,'Type','tiledlayout'),1),[-0.1 0.1]);
+    end
 
     figs = {f1,f2,f3};
     names = ["p","fext","tau"];
