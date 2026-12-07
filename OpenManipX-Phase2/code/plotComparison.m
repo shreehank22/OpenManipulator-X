@@ -13,7 +13,7 @@ function plotComparison(simFile, robotFile, tag)
 %     <tag>_joint_velocities   commanded/measured qdot_i   2x2, double column
 %     <tag>_ee_position        p_x, p_y, p_z vs desired    1x3, double column
 %     <tag>_error_norm         ||e(t)||                    single column
-%     <tag>_manipulability     m_t(q(t))   (Task 2 only)   single column
+%     <tag>_manipulability     m_t(q(t))   (both tasks)    single column
 %     <tag>_sample_time        achieved sample time        single column
 %
 %   Example:
@@ -104,16 +104,15 @@ function plotComparison(simFile, robotFile, tag)
     legend(ax, "Simulation", "Robot", "Location", "best");
     saveFig(fig, figDir, tag + "_error_norm");
 
-    % 5) Translational manipulability (Task 2 only)
-    if isfield(R, "k0")
-        fig = newFigure(3.5, 2.3);
-        ax = axes(fig);
-        plot(ax, S.t, S.m_log, "--", "Color", cSim, "LineWidth", lw); hold(ax, "on");
-        plot(ax, R.t, R.m_log, "-",  "Color", cRob, "LineWidth", lw); hold(ax, "off");
-        styleAxes(ax, tEnd, true, "$m_t$ (m$^3$)");
-        legend(ax, "Simulation", "Robot", "Location", "best");
-        saveFig(fig, figDir, tag + "_manipulability");
-    end
+    % 5) Translational manipulability (required for Task 2; Task 1 is drawn
+    %    too, for the Task 1 vs Task 2 comparison figure)
+    fig = newFigure(3.5, 2.3);
+    ax = axes(fig);
+    plot(ax, S.t, S.m_log, "--", "Color", cSim, "LineWidth", lw); hold(ax, "on");
+    plot(ax, R.t, R.m_log, "-",  "Color", cRob, "LineWidth", lw); hold(ax, "off");
+    styleAxes(ax, tEnd, true, "$m_t$ (m$^3$)");
+    legend(ax, "Simulation", "Robot", "Location", "best");
+    saveFig(fig, figDir, tag + "_manipulability");
 
     % 6) Achieved sample time on the robot (for the discussion section)
     valid = R.dt_log > 0;          % last sample may be 0 if the run was interrupted
@@ -160,7 +159,9 @@ end
 
 function fig = newFigure(w, h)
     % Width 3.5 in = one IEEE column, 7.16 in = full page width (figure*).
-    fig = figure("Units", "inches", "Position", [1 1 w h]);
+    % Off-screen: figures are only exported to PDF, then closed (saveFig), so
+    % repeated calls don't pile up open windows and use up memory.
+    fig = figure("Units", "inches", "Position", [1 1 w h], "Visible", "off");
     % Force a light theme so figures stay white on paper even when the
     % MATLAB desktop is in dark mode (R2025a+). Older releases are light anyway.
     if isprop(fig, "Theme"), fig.Theme = "light"; end
@@ -180,4 +181,5 @@ end
 function saveFig(fig, figDir, name)
     exportgraphics(fig, fullfile(figDir, name + ".pdf"), ...
                    "ContentType", "vector", "BackgroundColor", "white");
+    close(fig);
 end
