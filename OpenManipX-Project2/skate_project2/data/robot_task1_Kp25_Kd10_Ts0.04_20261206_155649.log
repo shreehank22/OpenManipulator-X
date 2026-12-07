@@ -1,0 +1,38 @@
+Run 20261206_155649, Kp = 25, Kd = 10, Ts = 0.04, tau_max = 2, friction comp = [0.000 0.000 0.000 0.000]
+devices:
+/dev/ttyUSB1
+ttyDevs: 
+/dev/ttyUSB1
+SUPPORT THE ARM, then press Enter to move to q(0) (position mode)... 
+time
+        3000
+
+acc time
+        1000
+
+time
+        3000
+
+acc time
+        1000
+
+SUPPORT THE ARM, then press Enter to switch to current mode and start... 
+time
+        3000
+
+acc time
+        1000
+
+Measured q(0) = [5.80 7.73 6.15 0.09] deg
+Run complete. Press Enter to hold the arm in position mode... 
+time
+        3000
+
+acc time
+        1000
+
+Stopped (complete). Saved 250 samples (250 commanded) to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_task1_Kp25_Kd10_Ts0.04_complete_20261206_155649.mat
+  final e = [-0.0170 -0.3193  0.2448  0.1669] rad,  RMSE = [0.0703 0.3259 0.2435 0.1656] rad
+  dt mean = 0.0480 s, max = 0.0538 s
+  figures saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../../report/figures/task1_robot/Kp25_Kd10_Ts0.04
+  console log saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_task1_Kp25_Kd10_Ts0.04_20261206_155649.log
