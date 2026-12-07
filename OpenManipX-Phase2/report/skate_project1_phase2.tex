@@ -1,0 +1,640 @@
+% =====================================================================
+%  RBE 502 - Manipulator Project 1, Phase 2: Real-World Experiments
+%  Report (IEEEtran conference).
+%  Compile from this folder: pdflatex skate_project1_phase2.tex (x2)
+%  -> skate_project1_phase2.pdf (the required submission name).
+%
+%  \TODO{...} renders red if any fill-in is added later (none remain).
+%  All numbers come from the logged .mat files in ../data
+%  (see ../README.md, sections 7-9).
+%  Figures: PDFs in figures/ written by plotComparison.m; a framed
+%  placeholder is shown if a file is missing.
+% =====================================================================
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{subcaption}
+\captionsetup[subfigure]{labelformat=simple}
+\renewcommand{\thesubfigure}{(\alph{subfigure})}
+\usepackage{url}
+
+% Allow several full-width plot rows on a page instead of deferring them.
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.65}
+\renewcommand{\textfraction}{0.05}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+
+% ---------- Fill-in helpers ------------------------------------------
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+% \fig{file}{height}: includes figures/file if present, else a placeholder
+\newcommand{\fig}[2]{%
+  \IfFileExists{figures/#1}%
+    {\includegraphics[width=\linewidth]{figures/#1}}%
+    {\fbox{\parbox[c][#2][c]{0.92\linewidth}{\centering\scriptsize\texttt{figures/\detokenize{#1}}}}}}
+
+% ---------- Notation -------------------------------------------------
+\newcommand{\vq}{\mathbf{q}}
+\newcommand{\vqd}{\dot{\mathbf{q}}}
+\newcommand{\vp}{\mathbf{p}}
+\newcommand{\vpd}{\mathbf{p}_d}
+\newcommand{\ve}{\mathbf{e}}
+\newcommand{\Jp}{\mathbf{J}_p}
+\newcommand{\Jpinv}{\mathbf{J}_p^{\dagger}}
+\newcommand{\K}{\mathbf{K}}
+\newcommand{\I}{\mathbf{I}}
+\newcommand{\Mt}{\mathbf{M}_t}
+\newcommand{\N}{\mathbf{N}}
+\newcommand{\qdmax}{\dot q_{\max}}
+
+\begin{document}
+
+\title{Real-World Differential Kinematics Position Control and Null-Space
+Manipulability Optimization on the OpenManipulator-X}
+
+\author{
+\IEEEauthorblockN{Shreehan Santosh Kate}
+\IEEEauthorblockA{Robotics Engineering\\Worcester Polytechnic Institute\\skate@wpi.edu}
+\and
+\IEEEauthorblockN{Charan Bhardhwaj Ramesh}
+\IEEEauthorblockA{Robotics Engineering\\Worcester Polytechnic Institute\\cramesh@wpi.edu}
+\and
+\IEEEauthorblockN{Nilutpol Kashyap}
+\IEEEauthorblockA{Robotics Engineering\\Worcester Polytechnic Institute\\nkashyap@wpi.edu}
+}
+
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+This paper reports the hardware validation of two differential-kinematics
+controllers for the four-joint OpenManipulator-X that were previously verified
+in simulation: a pseudoinverse end-effector position controller, and an
+extension that maximizes the translational manipulability through null-space
+projection. Both controllers run in the servos' velocity mode at 20~Hz, close
+the loop on the measured joint angles, and use velocity saturation and
+joint-limit monitoring. Every experiment is compared with a simulation that
+uses identical gains and limits. The first runs showed a lag of about 1~s and a
+14~mm steady-state error, which we traced to the servos' time-based
+acceleration profile; disabling it reduced the error to 1.9~mm and brought the
+settling times to within 0.05~s of simulation. The remaining error is set by
+the servo velocity resolution of $1.37^\circ$/s: commands below one step are
+not executed, so the error floor decreases with the gain, from 2.2~mm at
+$K_p=1.5$ to 0.7~mm at $K_p=3$. With $k_0=50$, the manipulability controller
+reaches the same target with 10.5\% higher translational manipulability and a
+13.5\% larger minimum singular value than the position controller, within
+0.3\% of the simulation.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Differential kinematics, kinematic redundancy, null-space projection,
+manipulability, sim-to-real gap, velocity control, OpenManipulator-X.
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+In Phase~1 of this project~\cite{phase1}, we designed two differential
+kinematics controllers for the OpenManipulator-X and verified them in
+simulation. The first (Task~1) drives the end effector to a desired Cartesian
+position through the pseudoinverse of the analytic translational Jacobian. The
+second (Task~2) uses the arm's one degree of redundancy to increase the
+translational manipulability, by projecting the manipulability gradient onto
+the null space of the position task.
+
+Phase~2 runs both controllers on the real robot, with the same kinematic
+model, control laws, initial configuration, and desired position as in
+Phase~1. The goals are to measure the gap between simulation and hardware, to
+identify its causes, and to retune the gains on the robot. To make the
+comparison direct, each robot run is paired with a simulation that uses
+exactly the same gains, sample time, and velocity limit.
+
+Our main findings are: (i) the servos' default acceleration profile, rather
+than the controller, caused the largest initial discrepancy, and disabling it
+brought the robot's response close to simulation; (ii) the servo velocity
+resolution sets a steady-state error floor that scales inversely with the
+gain; and (iii) on hardware, the null-space controller reaches a configuration
+with clearly higher manipulability and a larger minimum singular value,
+confirming the simulation results.
+
+Section~\ref{sec:model} summarizes the kinematic model and both control laws.
+Section~\ref{sec:setup} describes the hardware implementation.
+Sections~\ref{sec:task1} and~\ref{sec:task2} present the experimental results,
+and Section~\ref{sec:discussion} analyzes the differences between simulation
+and hardware.
+
+% =====================================================================
+\section{Kinematic Model and Controllers}\label{sec:model}
+
+\subsection{Kinematics}
+The arm has four revolute joints $\vq=[q_1\ q_2\ q_3\ q_4]^\top$. With the
+parameters in Table~\ref{tab:params}, the end-effector position is
+\begin{equation}
+\vp(\vq)=
+\begin{bmatrix}
+a_0 + c_1\,r(\vq)\\ s_1\,r(\vq)\\ z(\vq)
+\end{bmatrix},
+\label{eq:fk}
+\end{equation}
+\begin{align}
+r(\vq) &= a_1c_2 + d_2s_2 + a_2c_{23} + \ell_e c_{234},\\
+z(\vq) &= d_1 - a_1s_2 + d_2c_2 - a_2s_{23} - \ell_e s_{234},
+\end{align}
+and the analytic translational Jacobian $\Jp=\partial\vp/\partial\vq
+\in\mathbb{R}^{3\times4}$ gives $\dot{\vp}=\Jp\vqd$. The translational
+manipulability is $m_t=\sqrt{\det(\Jp\Jp^\top)}=\sigma_1\sigma_2\sigma_3$.
+The closed-form Jacobian and its partial derivatives
+$\partial\Jp/\partial q_k$ are derived in~\cite{phase1}; the same analytic
+expressions are used here, and no numerical differentiation is used anywhere.
+
+\begin{table}[htbp]
+\caption{Geometric Parameters of the OpenManipulator-X}
+\label{tab:params}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+\toprule
+Parameter & $a_0$ & $d_1$ & $a_1$ & $d_2$ & $a_2$ & $\ell_e$\\
+\midrule
+Value (m) & 0.012 & 0.0595 & 0.024 & 0.128 & 0.124 & 0.12\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Control Laws}
+With $\ve=\vpd-\vp(\vq)$, the Task~1 and Task~2 laws are
+\begin{align}
+\vqd &= \Jpinv\K\ve, \label{eq:law1}\\
+\vqd &= \Jpinv\K\ve + \N\,k_0\nabla m_t(\vq),\quad \N=\I_4-\Jpinv\Jp,
+\label{eq:law2}
+\end{align}
+with $\K=K_p\I_3$ and the analytic gradient
+$\partial m_t/\partial q_k = m_t\operatorname{tr}(\Jpinv\,\partial\Jp/\partial q_k)$.
+Both give $\dot{\ve}=-\K\ve$ in continuous time. With
+$V=\tfrac12\ve^\top\ve$, $\dot V=-\ve^\top\K\ve<0$ wherever $\Jp$ has full row
+rank, so the error converges exponentially~\cite{phase1}. The null-space term
+in~\eqref{eq:law2} does not enter the error dynamics because $\Jp\N=\mathbf 0$.
+In discrete time with sample time $T_s$, the error recursion
+$\ve_{k+1}=(1-K_pT_s)\ve_k$ is stable for $K_pT_s<2$~\cite{siciliano}; our
+gains give $K_pT_s\le0.15$.
+
+\subsection{Velocity Saturation}
+On hardware the command is scaled uniformly,
+\begin{equation}
+\vqd \leftarrow \vqd\,\min\!\left(1,\ \frac{\qdmax}{\|\vqd\|_\infty}\right),
+\qquad \qdmax = 0.5\ \text{rad/s},
+\label{eq:sat}
+\end{equation}
+which preserves the direction of $\vqd$ (and hence the straight-line
+Cartesian path) while bounding every joint velocity. With the Phase~1 gain
+$K_p=5$, the first command reaches 3.7~rad/s, close to the servos' maximum
+speed, which is too aggressive for a first hardware test. Because the initial
+error is 0.22~m, the limit is active only during the first 1.1--1.4~s of each
+run; it slows the approach without changing its direction. The comparison
+simulations apply the same saturation, so simulation and hardware use
+identical gains and limits.
+
+% =====================================================================
+\section{Experimental Setup}\label{sec:setup}
+
+\subsection{Hardware and Interface}
+The OpenManipulator-X~\cite{omx} is driven by four DYNAMIXEL XM430-W350 servos on a shared bus,
+connected to the host computer over USB at 1~Mbit/s~\cite{xm430}. All
+communication uses the \texttt{Robot} class of the course code base.
+\texttt{getJointsReadings} returns the positions (deg), velocities (deg/s),
+and currents (mA) of the four joints through three bulk reads, and
+\texttt{writeVelocities} sends the goal velocities (deg/s) in one bulk write.
+Angles and velocities are converted to radians at this interface, so the
+controller and kinematics functions are exactly those used in simulation.
+Goal and present velocities are quantized in steps of 0.229~rev/min
+($1.37^\circ$/s, 0.024~rad/s)~\cite{xm430}. The latency timer of the USB
+serial adapter was 1~ms.
+
+\subsection{Control Loop}
+Fig.~\ref{alg:loop} lists one control period. Before each run, the robot is
+moved to the home configuration $\vq=\mathbf 0$ in position mode, which is the
+initial condition of Phase~1, and then switched to velocity mode. The loop
+closes on the \emph{measured} joint angles at every sample; the commands are
+never integrated. The sample time $T_s=0.05$~s is enforced by busy-waiting on
+a \texttt{tic}/\texttt{toc} timer, and the achieved period is recorded at
+every step together with the measured joint angles and velocities and the
+commanded velocities.
+
+\begin{figure}[htbp]
+\centering
+\fbox{\parbox{0.95\linewidth}{\small
+\begin{algorithmic}[1]
+\STATE Home in position mode ($\vq=\mathbf 0$), switch to velocity mode
+\FOR{$k = 1,\dots,N$}
+  \STATE $\vq_k, \vqd_k^{\text{meas}} \leftarrow$ \texttt{getJointsReadings} (deg $\to$ rad)
+  \STATE Stop if $\vq_k$ jumps $>10^\circ$ or is within $10^\circ$ of a joint limit
+  \STATE $\vp_k \leftarrow \vp(\vq_k)$, $\ve_k \leftarrow \vpd-\vp_k$
+  \STATE $\vqd_k \leftarrow$ \eqref{eq:law1} or \eqref{eq:law2}, saturate with \eqref{eq:sat}
+  \STATE \texttt{writeVelocities}($\vqd_k$) (rad/s $\to$ deg/s); log
+  \STATE Busy-wait until $T_s$ has elapsed; record achieved $\Delta t_k$
+\ENDFOR
+\STATE Command $\vqd=\mathbf 0$ (also on error or interrupt)
+\end{algorithmic}}}
+\caption{Real-time control loop (one iteration per sample).}
+\label{alg:loop}
+\end{figure}
+
+\subsection{Servo Velocity-Profile Configuration}
+The course code configures the servos with a time-based drive profile, and
+\texttt{writeMode} re-applies the most recent profile settings after changing
+the operating mode. After homing with a 2~s profile, a 667~ms acceleration
+time therefore remained active in velocity mode. In our first runs the joints
+followed the commands with a delay of about 1~s, and small commands were not
+executed at all (Section~\ref{sec:gap}). This behaviour is consistent with
+each new goal velocity starting a new 667~ms ramp: with a new command every
+50~ms, each ramp is interrupted after a small fraction of its duration.
+Setting the acceleration time to zero after switching to velocity mode
+(\texttt{writeTime(2,0)}) disables the profile, so each goal velocity takes
+effect immediately, as the controller and the simulation assume. Homing
+re-applies the 2~s profile, so motion in position mode remains smooth.
+
+\subsection{Safety Measures}
+Every gain set was first run in simulation to check the peak joint velocities
+and joint ranges. On the robot, the commands are saturated
+by~\eqref{eq:sat}, and the run stops if any joint comes within $10^\circ$ of
+its URDF limit. Because a failed bulk read returns $0^\circ$, a jump of more
+than $10^\circ$ between consecutive samples (impossible at $\qdmax$) also
+stops the run. Zero joint velocities are commanded whenever the script ends,
+including on an error or a keyboard interrupt. Changing the operating mode
+briefly disables the torque on all joints, so the script waits for
+confirmation that the arm is supported before each mode change.
+
+\begin{table}[htbp]
+\caption{Experimental Parameters (Final Gains)}
+\label{tab:exp}
+\centering
+\begin{tabular}{ll}
+\toprule
+Parameter & Value\\
+\midrule
+Initial configuration & home, $\vq=\mathbf 0$ (position mode)\\
+Desired position $\vpd$ & $[0.2\ 0.2\ 0.15]^\top$ m\\
+Sample time $T_s$ & 0.05 s\\
+Run duration $T$ & 10 s\\
+Velocity limit $\qdmax$ & 0.5 rad/s\\
+Task 1 gain $K_p$ & 3 (first runs: 1.5)\\
+Task 2 gains $K_p$, $k_0$ & 1.5, 50 (first run: $k_0=20$)\\
+Joint-limit margin & $10^\circ$ inside URDF limits\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Task 1: End-Effector Position Control}\label{sec:task1}
+Figs.~\ref{fig:t1_joint} and~\ref{fig:t1_cart} show the Task~1 response on the robot
+with the final gain $K_p=3$, together with the simulation for the same gains.
+The joint trajectories follow the simulation closely. Joint~1 rotates to
+0.815~rad (simulation: 0.816~rad) at the saturated rate during the first
+1.4~s, while joints 2--4 undergo the same transient as in simulation and
+settle within 0.015~rad of the simulated values. The measured joint
+velocities follow the commands with a short lag of about 100--150~ms
+(Fig.~\ref{fig:t1_qdot}).
+
+The end effector moves along the expected path and is within 5~mm of the
+target at 1.96~s, compared with 2.00~s in simulation
+(Fig.~\ref{fig:t1_cart}). The error then stops decreasing:
+after about 2.7~s all joints are at rest, and the final error is 0.75~mm
+(1.07~mm in a repeat run), whereas the simulated error converges to zero.
+Two smaller differences are visible in $p_z$. The robot starts at
+$p_z=0.169$~m instead of 0.1875~m, because gravity makes joints 2 and 3 sag by
+about $2^\circ$ in position mode, and $p_z$ dips by about 2~cm during the
+first 0.1~s, while the velocity loop takes up the weight of the arm after the
+mode switch. The achieved sample time was 50.00~ms on average, with a maximum
+of 50.10~ms.
+
+Task~1 does not act on the manipulability, so its value is a by-product of
+the path (Fig.~\ref{fig:t1_mt}). It dips to $8.98\times10^{-3}$~m$^3$ during
+the approach (simulation: $8.92\times10^{-3}$~m$^3$) and settles at
+$9.672\times10^{-3}$~m$^3$ once the joints stop, against
+$9.710\times10^{-3}$~m$^3$ in simulation.
+
+\begin{figure*}[!tp]
+\centering
+\begin{subfigure}{\textwidth}\centering
+  \fig{task1_Kp3_joint_angles.pdf}{6cm}
+  \caption{Joint angles $q_i(t)$}\label{fig:t1_q}
+\end{subfigure}\\[4pt]
+\begin{subfigure}{\textwidth}\centering
+  \fig{task1_Kp3_joint_velocities.pdf}{6cm}
+  \caption{Commanded and measured joint velocities $\dot q_i(t)$}\label{fig:t1_qdot}
+\end{subfigure}
+\caption{Task 1 ($K_p=3$): joint response on the robot vs.\ simulation with the
+same gains.}
+\label{fig:t1_joint}
+\end{figure*}
+
+\begin{figure*}[!tp]
+\centering
+\begin{subfigure}{\textwidth}\centering
+  \fig{task1_Kp3_ee_position.pdf}{4cm}
+  \caption{$p_x,p_y,p_z$ (from measured joint angles) vs.\ desired}\label{fig:t1_p}
+\end{subfigure}\\[4pt]
+\begin{subfigure}{0.5\textwidth}\centering
+  \fig{task1_Kp3_error_norm.pdf}{4cm}
+  \caption{Error norm $\|\ve(t)\|$}\label{fig:t1_err}
+\end{subfigure}
+\caption{Task 1 ($K_p=3$): Cartesian tracking on the robot vs.\ simulation.}
+\label{fig:t1_cart}
+\end{figure*}
+
+% =====================================================================
+\section{Task 2: Manipulability Maximization}\label{sec:task2}
+Figs.~\ref{fig:t2_joint}, \ref{fig:t2_cart}, and~\ref{fig:t2_mt} show the Task~2 response with
+$K_p=1.5$ and $k_0=50$. The approach to the target matches the simulation:
+the error falls below 5~mm at 2.81~s (simulation: 2.85~s). From about 3~s
+onward, the null-space term reconfigures the arm while the end effector stays
+at the target. The wrist pitches down to $q_4=33.6^\circ$ and the elbow bends
+up to $q_3=-16.9^\circ$, compared with $33.6^\circ$ and $-17.3^\circ$ in
+simulation (Fig.~\ref{fig:t2_q}). From 3.5~s onward the position error stays
+below 3.4~mm, and the final error is 1.9~mm.
+
+The translational manipulability computed from the measured joint angles
+(Fig.~\ref{fig:t2_mt}) first decreases during the approach, as in
+simulation, and then rises along the simulated curve, reaching
+$1.069\times10^{-2}$~m$^3$ at 10~s against $1.071\times10^{-2}$~m$^3$ in
+simulation (0.25\% lower). The robot starts with a slightly higher $m_t$ than
+the simulation because of the gravity sag at home. In both cases $m_t$ is
+still increasing at the end of the run, at almost the same rate
+($6.6\times10^{-5}$ and $6.8\times10^{-5}$~m$^3$/s), so neither has reached a
+stationary configuration within 10~s. The reconfiguration also perturbs the
+tip slightly: $p_z$ varies between $-2.8$ and $+3.3$~mm around the target (Fig.~\ref{fig:t2_p}), whereas
+ideal null-space motion would not move the tip at all
+(Section~\ref{sec:gap}).
+
+\begin{figure*}[!tp]
+\centering
+\begin{subfigure}{\textwidth}\centering
+  \fig{task2_k050_joint_angles.pdf}{6cm}
+  \caption{Joint angles $q_i(t)$}\label{fig:t2_q}
+\end{subfigure}\\[4pt]
+\begin{subfigure}{\textwidth}\centering
+  \fig{task2_k050_joint_velocities.pdf}{6cm}
+  \caption{Commanded and measured joint velocities $\dot q_i(t)$}\label{fig:t2_qdot}
+\end{subfigure}
+\caption{Task 2 ($K_p=1.5$, $k_0=50$): joint response on the robot vs.\
+simulation with the same gains.}
+\label{fig:t2_joint}
+\end{figure*}
+
+\begin{figure*}[!tp]
+\centering
+\begin{subfigure}{\textwidth}\centering
+  \fig{task2_k050_ee_position.pdf}{4cm}
+  \caption{$p_x,p_y,p_z$ (from measured joint angles) vs.\ desired}\label{fig:t2_p}
+\end{subfigure}\\[4pt]
+\begin{subfigure}{0.5\textwidth}\centering
+  \fig{task2_k050_error_norm.pdf}{4cm}
+  \caption{Error norm $\|\ve(t)\|$}\label{fig:t2_err}
+\end{subfigure}
+\caption{Task 2 ($K_p=1.5$, $k_0=50$): Cartesian tracking on the robot vs.\
+simulation.}
+\label{fig:t2_cart}
+\end{figure*}
+
+\begin{figure*}[!tp]
+\centering
+\begin{subfigure}{0.48\textwidth}\centering
+  \fig{task2_k050_manipulability.pdf}{4cm}
+  \caption{Task 2 ($K_p=1.5$, $k_0=50$)}\label{fig:t2_mt}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}\centering
+  \fig{task1_Kp3_manipulability.pdf}{4cm}
+  \caption{Task 1 ($K_p=3$)}\label{fig:t1_mt}
+\end{subfigure}
+\caption{Translational manipulability $m_t(\vq(t))$ computed from the measured
+joint angles vs.\ simulation.}
+\label{fig:mt}
+\end{figure*}
+
+% =====================================================================
+\section{Analysis and Discussion}\label{sec:discussion}
+
+\subsection{Final Position Error: Robot vs.\ Simulation}
+Table~\ref{tab:error} summarizes the final errors. Both controllers settle at
+the same rate as in simulation, to within 0.05~s, but the robot error stops at
+0.75~mm (Task~1) and 1.9~mm (Task~2), while the simulated error converges to
+zero. This floor is a property of the actuators rather than of the control
+laws (Section~\ref{sec:gap}). The higher value for Task~2 is mainly due to its
+lower gain: Task~1 at the same gain, $K_p=1.5$, ends at 1.88~mm, almost the
+same as Task~2.
+
+\begin{table}[htbp]
+\caption{Final Position Error and Settling (Final Gains)}
+\label{tab:error}
+\centering
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{$\|\ve(T)\|$ (mm)} & \multicolumn{2}{c}{$t$ at $\|\ve\|<5$ mm (s)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Controller & Robot & Sim & Robot & Sim\\
+\midrule
+Task 1, $K_p=3$ & 0.75 & $\approx 0$ & 1.96 & 2.00\\
+Task 2, $k_0=50$ & 1.94 & $\approx 0$ & 2.81 & 2.85\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Final Configurations and Singularities}
+Table~\ref{tab:config} compares the final configurations. Both controllers
+reach the same $q_1\approx0.81$~rad, which is fixed by the azimuth of the
+target. They differ in the redundant degree of freedom: Task~1 leaves the
+elbow and wrist nearly straight ($q_3=0.074$, $q_4=0.011$~rad), whereas
+Task~2 bends the elbow up and pitches the wrist down ($q_3=-0.295$,
+$q_4=0.586$~rad).
+
+In Phase~1 we found that the Task~2 controller converges to a different joint
+configuration with higher manipulability than Task~1, and noted that a larger
+$m_t$ alone does not prove a greater distance from singular configurations,
+so the minimum singular value $\sigma_{\min}(\Jp)$ should be compared as
+well~\cite{phase1}. The experiments confirm both points on hardware: Task~2
+ends with 10.5\% higher $m_t$ and a 13.5\% larger $\sigma_{\min}$ than
+Task~1, and both values agree with simulation to within 0.3\%. The Task~2
+configuration is therefore measurably further from a singularity. Neither
+final configuration is close to singular ($\sigma_{\min}\approx0.09$--$0.10$~m
+against $\sigma_{\max}\approx0.38$~m), so the joint velocities remained
+bounded throughout and no damped least-squares inverse was needed. Because
+$m_t$ was still increasing at 10~s, the Task~2 configuration is an
+improvement over Task~1 rather than a demonstrated maximum.
+
+\begin{table}[!t]
+\caption{Final Configurations of Task 1 and Task 2}
+\label{tab:config}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{Task 1 ($K_p=3$)} & \multicolumn{2}{c}{Task 2 ($k_0=50$)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Quantity & Robot & Sim & Robot & Sim\\
+\midrule
+$q_1(T)$ (rad) & 0.815 & 0.816 & 0.810 & 0.816\\
+$q_2(T)$ (rad) & 0.069 & 0.072 & 0.146 & 0.153\\
+$q_3(T)$ (rad) & 0.074 & 0.061 & $-0.295$ & $-0.302$\\
+$q_4(T)$ (rad) & 0.011 & 0.026 & 0.586 & 0.587\\
+$\|\ve(T)\|$ (mm) & 0.75 & $\approx0$ & 1.94 & $\approx0$\\
+$m_t(T)$ ($10^{-3}$ m$^3$) & 9.672 & 9.710 & 10.69 & 10.71\\
+$\sigma_{\min}(\Jp(T))$ (m) & 0.0915 & 0.0916 & 0.1039 & 0.1037\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sources of the Simulation--Hardware Gap}\label{sec:gap}
+
+\paragraph{Servo velocity profile}
+With the acceleration profile active (Section~\ref{sec:setup}), the joints
+lagged far behind the commands. In both runs, at $t=0.5$~s,
+joint~1 moved at about $10^\circ$/s while $28.6^\circ$/s was commanded, and
+it kept moving at about $19^\circ$/s after the command had dropped almost to
+zero (first run, $t=2.5$~s). The arm overshot, the error stalled near 36~mm at $t\approx3$~s, and for
+the last 5~s joint~1 ignored a steady command of about $4^\circ$/s. The final
+error was 13.7 and 14.4~mm in two runs. After the profile was disabled, the
+same gain gave a final error of 1.9~mm and a final configuration within
+$1^\circ$ per joint of the simulation.
+
+\paragraph{Velocity resolution}
+Commands smaller than half a velocity step ($0.69^\circ$/s) round to zero, so
+a joint stops once its command falls below this value. Since the command is
+proportional to $K_p\Jpinv\ve$, the error at which all joints stop scales
+roughly as $1/K_p$. Doubling $K_p$ from 1.5 to 3 reduced the mean error over
+the last 5~s from 2.18 to 0.69~mm (Table~\ref{tab:retune}). This is a
+reduction by a factor of about three, slightly more than the factor of two
+predicted by this simple argument, because the floor also depends on the
+configuration at which the individual joints stop. The resolution is also
+visible as steps in $q_3$ and $q_4$ (Fig.~\ref{fig:t1_q}) and, in Task~2, as
+measured velocities that alternate between neighbouring steps around the
+small null-space commands (Fig.~\ref{fig:t2_qdot}).
+
+\paragraph{Servo tracking lag and communication}
+Even without the profile, the measured velocities lag the commands by about
+2--3 samples (100--150~ms). This combines the servos' internal velocity loop
+and the delay of one control period between reading the state and applying
+the next command, with three bulk reads and one bulk write per period. At our
+gains the lag is short compared with the closed-loop time constant
+($1/K_p\ge0.33$~s), so it caused no oscillation, but it contributes to the
+small transient differences in Figs.~\ref{fig:t1_q} and~\ref{fig:t2_q}.
+
+\paragraph{Sample time}
+The achieved sample time was 50.00~ms on average in every run, with a maximum
+of at most 50.12~ms. With $K_pT_s\le0.15$, far below the stability limit of
+2, timing variations do not explain any of the observed differences.
+
+\paragraph{Model and initial-condition differences}
+In position mode, gravity makes joints 2 and 3 settle about $2^\circ$ beyond
+their commanded angles, so each run starts at
+$\vq\approx[0.1,\ 2.2,\ 1.6,\ 0.3]^\circ$ and $p_z\approx0.170$~m instead of
+exactly at $\vq=\mathbf 0$ and $p_z=0.1875$~m, followed by a dip of about
+2~cm in the first 0.1~s after the mode switch. Because the controller
+computes $\vp$ from the measured angles, these offsets change the transient
+but not the final accuracy. In Task~2, the joints do not follow the
+null-space commands exactly, so part of the self-motion appears at the tip
+($p_z$ within about 3~mm of the target). Errors in the link lengths and joint offsets would
+appear as a constant difference between the computed and the true tip
+position; we did not measure the tip position externally, so this error is
+not included in the reported values.
+
+
+\subsection{Gain Retuning on Hardware}
+Table~\ref{tab:retune} lists the effect of each change. All runs started with
+conservative gains ($K_p=1.5$, $k_0=20$) instead of the Phase~1 values
+($K_p=5$, $k_0=100$), and every new gain set was checked in simulation first.
+
+\emph{Velocity profile.} Disabling the acceleration profile reduced the final
+Task~1 error from 13.7~mm to 1.9~mm without changing any gain.
+
+\emph{Task~1 gain.} Because the steady-state error is set by the velocity
+resolution, we doubled $K_p$ to 3. The error floor dropped from about 2~mm to
+0.7~mm, and the time to reach 5~mm fell from 2.81~s to 1.96~s, with no sign of
+oscillation (Table~\ref{tab:retune}). Larger gains would lower the floor
+further, but the closed-loop time constant would then approach the
+100--150~ms servo lag.
+
+\emph{Task~2 null-space gain.} With $k_0=20$, the null-space commands were
+only about 1.3 velocity steps, and the robot achieved only 41\% of the
+commanded wrist velocity, so it reconfigured more slowly than the simulation.
+With $k_0=50$, the commands rose to about 2.3 steps and the achieved fraction
+rose to 84\%. The gap in final $m_t$ to simulation shrank from 1.0\% to
+0.25\% (Table~\ref{tab:retune}), and the mean tip error during the
+reconfiguration fell from 2.9 to 2.0~mm.
+
+The results were repeatable: two runs at $K_p=1.5$ ended within $0.3^\circ$
+per joint and 0.2~mm in final error of each other, and two runs at $K_p=3$
+ended at 0.75 and 1.07~mm.
+
+\begin{table}[!t]
+\caption{Effect of Hardware Changes and Retuning (Robot). ``Profile'': servo acceleration profile still active.}
+\label{tab:retune}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Run & $\|\ve(T)\|$ & Mean $\|\ve\|$ & $m_t(T)$\\
+ & (mm) & $t>5$~s (mm) & ($10^{-3}$ m$^3$)\\
+\midrule
+T1, $K_p=1.5$ (profile) & 13.7 & 14.2 & 9.15\\
+T1, $K_p=1.5$ & 1.88 & 2.18 & 9.67\\
+T1, $K_p=3$ & 0.75 & 0.69 & 9.67\\
+T2, $k_0=20$ & 2.88 & 2.97 & 10.12\\
+T2, $k_0=50$ & 1.94 & 1.96 & 10.69\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% =====================================================================
+\section{Conclusion}\label{sec:concl}
+Both differential-kinematics controllers from Phase~1 work on the real
+OpenManipulator-X with the same control laws, closed on the measured joint
+angles. Once the servos' acceleration profile was disabled, the robot matched
+the simulation in settling time and final configuration. The remaining
+difference is a steady-state error of 0.7--1.9~mm, set by the servo velocity
+resolution and decreasing with the gain. On hardware, the null-space
+controller reached the target with 10.5\% higher translational
+manipulability and a 13.5\% larger minimum singular value than the position
+controller, confirming the Phase~1 simulation results. Possible improvements
+are integral action or a command that compensates for the velocity
+quantization, to remove the error floor; longer runs or a larger $k_0$, to let
+the secondary task converge; and an external measurement of the tip position,
+to quantify kinematic model errors.
+
+% =====================================================================
+\section{Group Contributions}\label{sec:contrib}
+\begin{center}
+\begin{tabular}{p{2.3cm}p{5.6cm}}
+\toprule
+Member & Contribution\\
+\midrule
+\raggedright Shreehan Santosh Kate & Implemented Task 2 on hardware; documentation.\\[2pt]
+\raggedright Charan Bhardhwaj Ramesh & Provided the approach for the hardware implementation and configured the DYNAMIXEL servos; aided in plotting and documentation.\\[2pt]
+\raggedright Nilutpol Kashyap & Implemented Task 1 on hardware; documentation.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\begin{thebibliography}{00}
+\bibitem{siciliano} B. Siciliano, L. Sciavicco, L. Villani, and G. Oriolo,
+\textit{Robotics: Modelling, Planning and Control}. London, U.K.: Springer, 2009.
+\bibitem{phase1} S. S. Kate, C. B. Ramesh, and N. Kashyap, ``Differential
+kinematics position control and null-space manipulability optimization of the
+OpenManipulator-X,'' RBE~502 Manipulator Project~1, Phase~1 report, Worcester
+Polytechnic Institute, 2026.
+\bibitem{xm430} ROBOTIS, ``DYNAMIXEL XM430-W350 e-Manual.'' [Online].
+Available: \url{https://emanual.robotis.com/docs/en/dxl/x/xm430-w350/} (accessed Nov. 2026).
+\bibitem{omx} ROBOTIS, ``OpenManipulator-X e-Manual.'' [Online].
+Available: \url{https://emanual.robotis.com/docs/en/platform/openmanipulator_x/overview/}
+(accessed Nov. 2026).
+\end{thebibliography}
+
+\end{document}
