@@ -256,7 +256,7 @@ It warns if `Kp`, `k0` or `qd_max` differ between the two files, and prints the 
 | `<tag>_joint_velocities.pdf` | sim, robot commanded and robot measured q̇_i | §4.1 (2) |
 | `<tag>_ee_position.pdf` | p_x, p_y, p_z vs desired | §4.1 (3) |
 | `<tag>_error_norm.pdf` | ‖e(t)‖, log scale, scaled to the robot's error | §4.1 (4) |
-| `<tag>_manipulability.pdf` | m_t(q(t)), Task 2 only | §4.2 |
+| `<tag>_manipulability.pdf` | m_t(q(t)), both tasks (required for Task 2) | §4.2 |
 | `<tag>_sample_time.pdf` | achieved vs target sample time | §5 |
 
 The 2×2 and 1×3 figures are full page width (`figure*` in IEEEtran). The others fit one
