@@ -1,0 +1,35 @@
+Run 20261206_170857, Kp = 225, Kd = 30, Ts = 0.01, tau_max = 3, friction comp = [0.000 0.000 0.000 0.000]
+devices:
+/dev/ttyUSB3
+ttyDevs: 
+/dev/ttyUSB3
+SUPPORT THE ARM, then press Enter to move to q(0) (position mode)... 
+time
+        3000
+
+acc time
+        1000
+
+time
+        3000
+
+acc time
+        1000
+
+SUPPORT THE ARM, then press Enter to switch to current mode and start... 
+time
+        3000
+
+acc time
+        1000
+
+Measured q(0) = [5.80 6.50 6.94 0.18] deg
+time
+        3000
+
+acc time
+        1000
+
+{Operation terminated by user during <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('problem_1_robot', '/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/problem_1_robot.m', 127)" style="font-weight:bold">problem_1_robot</a> (<a href="matlab: opentoline('/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/problem_1_robot.m',127,0)">line 127</a>)
+} 
+problem_1_robot
