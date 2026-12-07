@@ -12,7 +12,7 @@ robot = Robot();
 robot.writeMode('c');
 
 %% Define sample time
-t_sample = 0.04;
+t_sample = 0.01;
 tfin = 10;
 t = 0:t_sample:tfin;
 
@@ -34,12 +34,14 @@ q_dot_real(:, 1) = joint_readings(2, :)*factor_degre_to_rad;
 current_real(:, 1) = joint_readings(3, :)*factor_mA_to_A;
 
 %% Constants
-q1_desired = 0.0*ones(1, length(t));
-q2_desired = -0.0*ones(1, length(t));
-q3_desired =  -0.0*ones(1, length(t));
-q4_desired =  -0.0*ones(1, length(t));
+q_d = [0.50;-0.35;0.30;0.15];
 
-q_desired = [q1_desired; q2_desired; q3_desired; q4_desired];
+q1_desired = q_d(1);
+q2_desired = q_d(2);
+q3_desired = q_d(3);
+q4_desired = q_d(4);
+
+q_desired = [q_d(1); q_d(2); q_d(3); q_d(4)];
 %% If you implement a full inverse dynamics controller you can define a desired velocity for each joint
 q_desired_dot = [0*q1_desired; 0*q2_desired; 0*q3_desired; 0*q4_desired];
 
@@ -59,7 +61,7 @@ pf = [R.x_opt_vec(17); R.x_opt_vec(18); R.x_opt_vec(19); R.x_opt_vec(20)];
 for k = 1:length(t) 
     tic
     %% Create Control Law Your Controller goes Here
-    tau_k(:, k) = [0;0;0;0];
+    tau_k(:, k) = [0.1;0;0;0];
 
     torques = [0.0, tau_k(2, k), tau_k(3, k), tau_k(4, k)];
     %% This is the mapping to Amperes
