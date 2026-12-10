@@ -24,6 +24,7 @@ function [tau,x,e] = impedance_controller(q,qdot,xd,xd_dot,xd_ddot,K,D,p,pf,comp
     % mass, Coriolis, and gravity + friction in task space
     Mt = J'\(M/J);
     Ct = J'\(C - M*(J\Jdot))/J;
+    
     if comp_fric
         Nt = J'\(G + Fv*qdot);
     else
