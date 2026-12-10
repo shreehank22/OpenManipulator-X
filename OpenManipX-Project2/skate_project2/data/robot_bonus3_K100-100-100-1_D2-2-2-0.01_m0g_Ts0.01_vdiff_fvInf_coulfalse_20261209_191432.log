@@ -1,0 +1,55 @@
+Run 20261209_191432, K = [100  100  100    1], D = [2           2           2        0.01], mass 0.000 kg then hand pushes until STOP, Ts = 0.01, tau_max = 1.5
+Predicted deviation with the mass: p~ = [0.0 0.0 0.0] mm
+Simulation check at Ts = 0.0101 s: stable = 1, p~ (5-6 s) = [0.0   0.0 -19.9] mm, predicted K^-1 f = [0.0   0.0 -20.0] mm
+devices:
+/dev/ttyUSB1
+ttyDevs: 
+/dev/ttyUSB1
+SUPPORT THE ARM, then press Enter to move to the hold pose (position mode)... 
+time
+     0
+
+acc time
+     0
+
+time
+        3000
+
+acc time
+        1000
+
+SUPPORT THE ARM, then press Enter to switch to current mode and start (hands off until told)... 
+time
+        3000
+
+acc time
+        1000
+
+t =   0.0 s: free (do not touch)
+Measured q(0) = [28.56 -19.42  19.25   8.79] deg
+[TxRxResult] Incorrect status packet!
+[ID:011 ADDR:132] groupBulkRead getdata failed
+[Warning: Joint limit at t = 0.25 s, stopping.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('bonus_3_robot', '/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/bonus_3_robot.m', 192)" style="font-weight:bold">bonus_3_robot</a> (<a href="matlab: opentoline('/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/bonus_3_robot.m',192,0)">line 192</a>)] 
+Run ended (limit): holding the present position in position mode
+time
+        3000
+
+acc time
+        1000
+
+Moving to the reference pose q_ref = [0.50 -0.35  0.30  0.15] rad
+time
+        3000
+
+acc time
+        1000
+
+Stopped (limit). Saved 19 samples (18 commanded) to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_bonus3_K100-100-100-1_D2-2-2-0.01_m0g_Ts0.01_vdiff_fvInf_coulfalse_limit_20261209_191432.mat
+  p~ baseline (1-5 s) = [NaN NaN NaN] mm
+  max |p~| during pushes (after 5 s) = [] mm
+  max |tau| = [0.042 1.260 1.288 0.662] N m, dt mean = 0.0139 s, max = 0.0698 s
+  the loop did not keep up with Ts = 0.01 s (mean dt 0.0139 s)
+[Warning: Graphics acceleration hardware is unavailable. Graphics quality and performance might be diminished. See <a href="https://www.mathworks.com/support/requirements/matlab-system-requirements.html">MATLAB System Requirements</a>.] 
+  figure saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../../report/figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_m0g_Ts0.01_vdiff_fvInf_coulfalse
+  console log saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_bonus3_K100-100-100-1_D2-2-2-0.01_m0g_Ts0.01_vdiff_fvInf_coulfalse_20261209_191432.log

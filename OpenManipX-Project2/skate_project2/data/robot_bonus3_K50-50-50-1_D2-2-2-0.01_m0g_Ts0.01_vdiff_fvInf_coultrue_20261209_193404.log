@@ -1,0 +1,50 @@
+Run 20261209_193404, K = [50  50  50   1], D = [2           2           2        0.01], mass 0.000 kg then hand pushes until STOP, Ts = 0.01, tau_max = 1.5
+Predicted deviation with the mass: p~ = [0.0 0.0 0.0] mm
+Simulation check at Ts = 0.0101 s: stable = 1, p~ (5-6 s) = [0.1   0.0 -39.9] mm, predicted K^-1 f = [0.0   0.0 -40.0] mm
+devices:
+/dev/ttyUSB1
+ttyDevs: 
+/dev/ttyUSB1
+SUPPORT THE ARM, then press Enter to move to the hold pose (position mode)... 
+time
+        3000
+
+acc time
+        1000
+
+time
+        3000
+
+acc time
+        1000
+
+SUPPORT THE ARM, then press Enter to switch to current mode and start (hands off until told)... 
+time
+        3000
+
+acc time
+        1000
+
+t =   0.0 s: free (do not touch)
+Measured q(0) = [28.56 -18.46  18.81   8.88] deg
+t =   5.0 s: PUSH gently by hand (x, y, z down), 2-3 cm, hold 2 s, then let go at once (free return). Click STOP to end
+Run ended (stop): holding the present position in position mode
+time
+        3000
+
+acc time
+        1000
+
+Moving to the reference pose q_ref = [0.50 -0.35  0.30  0.15] rad
+time
+        3000
+
+acc time
+        1000
+
+Stopped (stop). Saved 3879 samples (3879 commanded) to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_bonus3_K50-50-50-1_D2-2-2-0.01_m0g_Ts0.01_vdiff_fvInf_coultrue_stop_20261209_193404.mat
+  p~ baseline (1-5 s) = [0.29 -0.22  0.66] mm
+  max |p~| during pushes (after 5 s) = [10.9  6.8 38.7] mm
+  max |tau| = [0.046 1.034 1.115 0.520] N m, dt mean = 0.0100 s, max = 0.0251 s
+  figure saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../../report/figures/bonus3_robot/K50-50-50-1_D2-2-2-0.01_m0g_Ts0.01_vdiff_fvInf_coultrue
+  console log saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_bonus3_K50-50-50-1_D2-2-2-0.01_m0g_Ts0.01_vdiff_fvInf_coultrue_20261209_193404.log

@@ -1,0 +1,82 @@
+Run 20261209_193833, K = [50  50  50  10], D = [2           2           2        0.01], mass 0.000 kg then hand pushes until STOP, Ts = 0.01, tau_max = 1.5
+Predicted deviation with the mass: p~ = [0.0 0.0 0.0] mm
+Simulation check at Ts = 0.0101 s: stable = 1, p~ (5-6 s) = [0.0   0.0 -40.0] mm, predicted K^-1 f = [0.0   0.0 -40.0] mm
+devices:
+/dev/ttyUSB1
+ttyDevs: 
+/dev/ttyUSB1
+SUPPORT THE ARM, then press Enter to move to the hold pose (position mode)... 
+time
+        3000
+
+acc time
+        1000
+
+time
+        3000
+
+acc time
+        1000
+
+SUPPORT THE ARM, then press Enter to switch to current mode and start (hands off until told)... 
+time
+        3000
+
+acc time
+        1000
+
+t =   0.0 s: free (do not touch)
+Measured q(0) = [28.56 -18.54  18.90   8.96] deg
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:132] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:128] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:126] groupBulkRead getdata failed
+[Warning: Joint limit at t = 1.59 s, stopping.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('bonus_3_robot', '/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/bonus_3_robot.m', 192)" style="font-weight:bold">bonus_3_robot</a> (<a href="matlab: opentoline('/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/bonus_3_robot.m',192,0)">line 192</a>)] 
+Run ended (limit): holding the present position in position mode
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:132] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:128] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:126] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:132] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:128] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:126] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:132] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:128] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:126] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:132] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:128] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:126] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:132] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:128] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:126] groupBulkRead getdata failed
+stop_robot: NO VALID READING (bus down). SUPPORT THE ARM. Mode not changed; last currents stay applied.
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:132] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:128] groupBulkRead getdata failed
+[TxRxResult] There is no status packet!
+[ID:011 ADDR:126] groupBulkRead getdata failed
+finish_run: no valid reading, reference move skipped. SUPPORT THE ARM.
+Stopped (limit). Saved 158 samples (157 commanded) to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_bonus3_K50-50-50-10_D2-2-2-0.01_m0g_Ts0.01_vdiff_fvInf_coultrue_limit_20261209_193833.mat
+  p~ baseline (1-5 s) = [0.67   0.07 -34.48] mm
+  max |p~| during pushes (after 5 s) = [] mm
+  max |tau| = [0.111 1.500 1.500 1.500] N m, dt mean = 0.0101 s, max = 0.0259 s
+  figure saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../../report/figures/bonus3_robot/K50-50-50-10_D2-2-2-0.01_m0g_Ts0.01_vdiff_fvInf_coultrue
+  console log saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_bonus3_K50-50-50-10_D2-2-2-0.01_m0g_Ts0.01_vdiff_fvInf_coultrue_20261209_193833.log
