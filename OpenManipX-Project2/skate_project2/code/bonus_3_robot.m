@@ -5,64 +5,43 @@ function bonus_3_robot()
     codeDir = fileparts(mfilename('fullpath'));
     addpath(fullfile(codeDir,'Communication_Code'));
     addpath(fullfile(codeDir,'generated_dynamics'));
-    init_libs(codeDir);   % init_libraries.m creates a variable: run it outside this (nested-function) workspace
+    init_libs(codeDir);  
     dataDir = fullfile(codeDir,'..','data');
 
-    % model and hold point (Scenario A of bonus_3.m: xd = x(q_d), held constant)
-
+    % load the model and set desired pose and parameters for the impedance controller
     [p,pf] = load_model();
-    q_hold = [0.50;-0.35;0.30;0.15];                    % q_d of Tasks 1 and 2 (Scenario A starts at q(0) = q_d)
-    x_hold = [FK_fun(q_hold,p); sum(q_hold(2:4))];      % [p; phi] = [0.2120 0.1093 0.1816 0.1000]
+    q_hold = [0.50;-0.35;0.30;0.15];                    
+    x_hold = [FK_fun(q_hold,p); sum(q_hold(2:4))];      
     xd_dot = zeros(4,1);
     xd_ddot = zeros(4,1);
 
-    % impedance gains (spec 6.5): first three entries act on p [N/m, N s/m], last on phi [N m/rad, N m s/rad]
-
-    K = diag([100;100;100;1]);   % spec gains
+    % impedance gains 
+    K = diag([100;100;100;1]);   
     D = diag([2;2;2;0.01]);
 
-    % viscous friction left uncompensated: compensating the identified fv made joint 3 run away on the robot.
+   % toggle to true if viscous friction compensation is desired 
     comp_fric = false;
 
-    % Coulomb compensation along the spring torque tau_s = J'*K*e: Fc_hat.*tanh(tau_s/tau0).
-    % Without it the joints stick within ~7 mm of xd (1 cm in z gives ~0.23 N m at joints 2-3, Fc2 = 0.17).
-    % It only cancels friction in the direction the spring pulls and vanishes at xd, so K is unchanged
-    % for |tau_s| >> tau0. Fc_hat as in problem_1_robot.m.
-    comp_coul = false;
-    Fc_hat = [0.01;0.17;0.13;0.08];   % [N m]
-    tau0 = 0.3;                       % [N m] smoothing; 0.05 made the slope Fc/tau0 (x3.4 stiffness at joint 2) shake the arm at 6.7 Hz
-    tau_max = 1.5;               % torque saturation [N m] (spec 4.5), as in problem_1_robot.m
+    % coulombic friction compensation
+    comp_coul = true;
+    Fc_hat = [0.01;0.17;0.13;0.08];   
+    tau0 = 0.15;                      
+    tau_max = 1.5;               
 
-    % timing and velocity filter (same as problem_1_robot.m); needs the USB latency_timer at 1 ms
+   
 
     t_sample = 0.01;
-    Ts_robot = 0.0101;           % [s] achieved sample time (mean dt of the previous bonus 3 robot runs)
-    T_max = 600;                 % [s] upper limit only: the run continues until STOP
+    Ts_robot = 0.0101;          
+    T_max = 600;                 
     N = round(T_max/t_sample);
-    f_v = Inf;                   % [Hz] velocity filter cutoff (Inf: no filter, raw position difference)
+    f_v = Inf;                   
     a_v = exp(-2*pi*f_v*t_sample);
 
-    % known force: a mass hung from the gripper at the tool point gives f = [0; 0; -m g] and no moment on phi,
-    % so the predicted deviation is p~ = K^-1 f, i.e. p~z = -m g/Kz (x and y stay at zero)
-    m_hang = 0;                  % [kg] hung mass, weighed (or from a known label) before the run; 0: no mass, pushes only
-    g0 = 9.81;
-    ptil_pred = K(1:3,1:3)\[0;0;-m_hang*g0];
-
-    % protocol (timed, with a beep at each change): baseline, hang the mass, remove it, push by hand until STOP
-    phase_t = [0 5 25 40];
+    % protocol (timed, with a beep at each change): baseline, then push by hand until STOP
+    phase_t = [0 5];
     phase_msg = ["free (do not touch)", ...
-        "HANG the mass gently from the gripper, let go, hands off", ...
-        "REMOVE the mass gently, hands off", ...
         "PUSH gently by hand (x, y, z down), 2-3 cm, hold 2 s, then let go at once (free return). Click STOP to end"];
     win_base = [1 5];            % baseline window [s] (removes the model's gravity offset in p~)
-    win_mass = [15 25];          % mass hanging and settled [s]
-    win_after = [35 40];         % mass removed and settled [s]
-    if m_hang == 0               % pushes only: baseline, then push by hand from 5 s
-        phase_t = [0 5];
-        phase_msg = phase_msg([1 4]);
-        win_mass = [];
-        win_after = [];
-    end
 
     % safety box (joint limits from Phase 2) and workspace limit on the deviation
 
@@ -101,15 +80,14 @@ function bonus_3_robot()
     errMsg = "";
 
     % run name and console log (everything printed in this run goes to a .log file)
-    tag = "K" + strjoin(string(diag(K)'),"-") + "_D" + strjoin(string(diag(D)'),"-") + "_m" + round(1e3*m_hang) + "g" + ...
+    tag = "K" + strjoin(string(diag(K)'),"-") + "_D" + strjoin(string(diag(D)'),"-") + ...
         "_Ts" + t_sample + "_vdiff_fv" + f_v + "_coul" + comp_coul;
     stamp = string(datetime("now","Format","yyyyMMdd_HHmmss"));
     if ~exist(dataDir,'dir'), mkdir(dataDir); end
     logFile = fullfile(dataDir,"robot_bonus3_" + tag + "_" + stamp + ".log");
     diary(char(logFile));
-    fprintf("Run %s, K = [%s], D = [%s], mass %.3f kg then hand pushes until STOP, Ts = %g, tau_max = %g\n", ...
-        stamp,num2str(diag(K)'),num2str(diag(D)'),m_hang,t_sample,tau_max);
-    fprintf("Predicted deviation with the mass: p~ = [%s] mm\n",num2str(1e3*ptil_pred','%.1f '));
+    fprintf("Run %s, K = [%s], D = [%s], hand pushes until STOP, Ts = %g, tau_max = %g\n", ...
+        stamp,num2str(diag(K)'),num2str(diag(D)'),t_sample,tau_max);
 
     % verify the gains in simulation at the achieved sample time first (spec 6.5, On the Robot):
     % Scenario A with the same controller settings, before the robot is touched
@@ -282,7 +260,7 @@ function bonus_3_robot()
 
         fname = fullfile(dataDir,"robot_bonus3_" + tag + "_" + stopFlag + "_" + stamp + ".mat");
         save(fname,'t','dt','q','qdot','qdot_hat','f_v','current','tau','tau_meas','cmd_mA','raw','x','ex','ptil', ...
-            'q_0','q_hold','x_hold','K','D','phase_t','win_base','win_mass','win_after','m_hang','g0','ptil_pred', ...
+            'q_0','q_hold','x_hold','K','D','phase_t','win_base', ...
             'q_ref','t_sample','T_max','tau_max','q_min','q_max','margin','ptil_max','p','pf','comp_fric', ...
             'comp_coul','Fc_hat','tau0','Ts_robot','simOK','sim_ptil', ...
             'stopFlag','errMsg','kLast','kRead');
@@ -304,19 +282,6 @@ function bonus_3_robot()
             dp = ptil;
         end
         fprintf("  p~ baseline (%g-%g s) = [%s] mm\n",win_base,num2str(1e3*mean(ptil(:,inBase),2)','%.2f '));
-        inMass = false(size(t));
-        inAfter = false(size(t));
-        if m_hang > 0
-            inMass = t >= win_mass(1) & t < win_mass(2);
-            inAfter = t >= win_after(1) & t < win_after(2);
-        end
-        if any(inMass)
-            fprintf("  mass (%g-%g s): p~ = [%s] mm, predicted [%s] mm\n",win_mass, ...
-                num2str(1e3*mean(dp(:,inMass),2)','%.1f '),num2str(1e3*ptil_pred','%.1f '));
-        end
-        if any(inAfter)
-            fprintf("  mass removed (%g-%g s): p~ = [%s] mm\n",win_after,num2str(1e3*mean(dp(:,inAfter),2)','%.1f '));
-        end
         fprintf("  max |p~| during pushes (after %g s) = [%s] mm\n",phase_t(end),num2str(1e3*max(abs(dp(:,t >= phase_t(end))),[],2)','%.1f '));
         fprintf("  max |tau| = [%s] N m, dt mean = %.4f s, max = %.4f s\n",num2str(max(abs(tau),[],2)','%.3f '),mean(dt),max(dt));
         if mean(dt) > 1.1*t_sample
@@ -336,22 +301,12 @@ function bonus_3_robot()
         for i = 1:3
             nexttile(tl);
             plot(t,1e3*dp(i,:),'LineWidth',1.2); hold on;
-            if m_hang > 0
-                plot(win_mass,1e3*ptil_pred(i)*[1 1],'--','LineWidth',1.2);   % prediction K^-1 f while the mass hangs
-            end
             xline(phase_t(2:end),':','Color',[0.4 0.4 0.4]);
             grid on; set(gca,'TickLabelInterpreter','latex');
             ylabel("$\tilde p_" + axs(i) + "$ [mm]",'Interpreter','latex');
         end
         xlabel(tl,'$t$ [s]','Interpreter','latex');
-        if m_hang > 0
-            legend(nexttile(tl,3),{'measured','predicted $K^{-1}f$'},'Interpreter','latex','Location','best');
-        end
-        if m_hang > 0
-            title(tl,sprintf('Bonus 3 robot: deviation, %.0f g mass then hand pushes (baseline removed)',1e3*m_hang),'Interpreter','latex');
-        else
-            title(tl,'Bonus 3 robot: deviation under hand pushes (baseline removed)','Interpreter','latex');
-        end
+        title(tl,'Bonus 3 robot: deviation under hand pushes (baseline removed)','Interpreter','latex');
 
         exportgraphics(f1,fullfile(figDir,base + "_ptil.png"),'Resolution',300);
         f1.Visible = "on";
