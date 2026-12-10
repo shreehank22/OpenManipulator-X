@@ -10,7 +10,7 @@ function bonus_3_robot()
 
     % load the model and set desired pose and parameters for the impedance controller
     [p,pf] = load_model();
-    q_hold = [0.50;-0.35;0.30;0.15];                    
+    q_hold = [0.50;0.10;-0.10;1.57];                    
     x_hold = [FK_fun(q_hold,p); sum(q_hold(2:4))];      
     xd_dot = zeros(4,1);
     xd_ddot = zeros(4,1);
@@ -25,7 +25,7 @@ function bonus_3_robot()
     % coulombic friction compensation
     comp_coul = true;
     Fc_hat = [0.01;0.17;0.13;0.08];   
-    tau0 = 0.15;                      
+    tau0 = 0.3;                    
     tau_max = 1.5;               
 
    
