@@ -1,0 +1,50 @@
+Run 20261210_011436, K = [100  100  100    1], D = [2           2           2        0.01], hand pushes until STOP, Ts = 0.01, tau_max = 1.5
+Simulation check at Ts = 0.0101 s: stable = 1, p~ (5-6 s) = [0.1   0.0 -20.0] mm, predicted K^-1 f = [0.0   0.0 -20.0] mm
+devices:
+/dev/ttyUSB0
+ttyDevs: 
+/dev/ttyUSB0
+SUPPORT THE ARM, then press Enter to move to the hold pose (position mode)... 
+time
+        3000
+
+acc time
+        1000
+
+time
+        3000
+
+acc time
+        1000
+
+SUPPORT THE ARM, then press Enter to switch to current mode and start (hands off until told)... 
+time
+        3000
+
+acc time
+        1000
+
+t =   0.0 s: free (do not touch)
+Measured q(0) = [28.56  7.56 -4.31 89.82] deg
+t =   5.0 s: PUSH gently by hand (x, y, z down), 2-3 cm, hold 2 s, then let go at once (free return). Click STOP to end
+Run ended (stop): holding the present position in position mode
+time
+        3000
+
+acc time
+        1000
+
+Moving to the reference pose q_ref = [0.50  0.10 -0.10  1.57] rad
+time
+        3000
+
+acc time
+        1000
+
+Stopped (stop). Saved 1279 samples (1279 commanded) to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_bonus3_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_stop_20261210_011436.mat
+  p~ baseline (1-5 s) = [-0.86 -0.48  2.92] mm
+  max |p~| during pushes (after 5 s) = [11.2  6.1 31.0] mm
+  max |tau| = [0.020 1.096 0.839 0.290] N m, dt mean = 0.0101 s, max = 0.0546 s
+[Warning: Graphics acceleration hardware is unavailable. Graphics quality and performance might be diminished. See <a href="https://www.mathworks.com/support/requirements/matlab-system-requirements.html">MATLAB System Requirements</a>.] 
+  figure saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../../report/figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue
+  console log saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_bonus3_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_20261210_011436.log

@@ -1,0 +1,71 @@
+Run 20261210_005920, K = [100  100  100    1], D = [2           2           2        0.01], hand pushes until STOP, Ts = 0.01, tau_max = 1.5
+Simulation check at Ts = 0.0101 s: stable = 1, p~ (5-6 s) = [0.0   0.0 -20.0] mm, predicted K^-1 f = [0.0   0.0 -20.0] mm
+devices:
+/dev/ttyUSB0
+ttyDevs: 
+/dev/ttyUSB0
+SUPPORT THE ARM, then press Enter to move to the hold pose (position mode)... 
+time
+     0
+
+acc time
+     0
+
+time
+        3000
+
+acc time
+        1000
+
+SUPPORT THE ARM, then press Enter to switch to current mode and start (hands off until told)... 
+time
+        3000
+
+acc time
+        1000
+
+t =   0.0 s: free (do not touch)
+Measured q(0) = [28.56 -19.51  19.07   8.79] deg
+[Warning: |p~| = 90.5 mm at t = 0.23 s, stopping.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('bonus_3_robot', '/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/bonus_3_robot.m', 183)" style="font-weight:bold">bonus_3_robot</a> (<a href="matlab: opentoline('/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/bonus_3_robot.m',183,0)">line 183</a>)] 
+Run ended (ptil_limit): holding the present position in position mode
+time
+        3000
+
+acc time
+        1000
+
+Moving to the reference pose q_ref = [0.50 -0.35  0.30  0.15] rad
+time
+        3000
+
+acc time
+        1000
+
+Stopped (ptil_limit). Saved 5 samples (4 commanded) to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_bonus3_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_ptil_limit_20261210_005920.mat
+  p~ baseline (1-5 s) = [NaN NaN NaN] mm
+  max |p~| during pushes (after 5 s) = [] mm
+  max |tau| = [0.008 1.500 1.500 0.873] N m, dt mean = 0.0573 s, max = 0.0932 s
+  the loop did not keep up with Ts = 0.01 s (mean dt 0.0573 s)
+[Warning: Graphics acceleration hardware is unavailable. Graphics quality and performance might be diminished. See <a href="https://www.mathworks.com/support/requirements/matlab-system-requirements.html">MATLAB System Requirements</a>.] 
+{Operation terminated by user during <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('findall', '/usr/local/MATLAB/R2026a/toolbox/matlab/graphics/graphics/objectsystem/findall.m', 18)" style="font-weight:bold">findall</a> (<a href="matlab: opentoline('/usr/local/MATLAB/R2026a/toolbox/matlab/graphics/graphics/objectsystem/findall.m',18,0)">line 18</a>)
+
+
+In matlab.graphics.internal.export.Exporter.preserveTickMarks
+
+In matlab.graphics.internal.export.Exporter/generateExportedOutput
+
+In matlab.graphics.internal.export.Exporter/process
+
+In matlab.graphics.internal.export.exportTo
+
+In exportgraphics
+
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('bonus_3_robot/finish_run', '/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/bonus_3_robot.m', 311)" style="font-weight:bold">bonus_3_robot/finish_run</a> (<a href="matlab: opentoline('/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/bonus_3_robot.m',311,0)">line 311</a>)
+        exportgraphics(f1,fullfile(figDir,base + "_ptil.png"),'Resolution',300);
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('bonus_3_robot', '/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/bonus_3_robot.m', 210)" style="font-weight:bold">bonus_3_robot</a> (<a href="matlab: opentoline('/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/bonus_3_robot.m',210,0)">line 210</a>)
+    finish_run();
+    ^^^^^^^^^^^^
+} 
+bonus_3_robot
