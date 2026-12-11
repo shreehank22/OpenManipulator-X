@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.9.21)  11 DEC 2026 02:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.9.21)  11 DEC 2026 02:46
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -738,7 +738,20 @@ D20_rerun.png  used on input line 778.
 (pdftex.def)             Requested size: 206.39685pt x 193.03958pt.
 <figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf
 0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_2
-0261211_023040_pred.png, id=83, 428.3202pt x 535.2798pt>
+0261211_023040_ptil.png, id=83, 427.3566pt x 406.6392pt>
+File: figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultr
+ue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf
+0.5_20261211_023040_ptil.png Graphic file (type png)
+<use figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultru
+e_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0
+.5_20261211_023040_ptil.png>
+Package pdftex.def Info: figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01
+_vdiff_fvInf_coultrue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdif
+f_fvInf_coultrue_pf0.5_20261211_023040_ptil.png  used on input line 789.
+(pdftex.def)             Requested size: 252.84283pt x 240.59137pt.
+<figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf
+0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_2
+0261211_023040_pred.png, id=84, 428.3202pt x 535.2798pt>
 File: figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultr
 ue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf
 0.5_20261211_023040_pred.png Graphic file (type png)
@@ -747,8 +760,8 @@ e_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0
 .5_20261211_023040_pred.png>
 Package pdftex.def Info: figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01
 _vdiff_fvInf_coultrue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdif
-f_fvInf_coultrue_pf0.5_20261211_023040_pred.png  used on input line 789.
-(pdftex.def)             Requested size: 288.95874pt x 361.11858pt.
+f_fvInf_coultrue_pf0.5_20261211_023040_pred.png  used on input line 794.
+(pdftex.def)             Requested size: 216.71906pt x 270.84097pt.
  [10]
 
 LaTeX Warning: Text page 11 contains only floats.
@@ -776,7 +789,10 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 opy)> <./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_D20_rerun.png (P
 NG copy)> <./figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf
 _coultrue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coul
-true_pf0.5_20261211_023040_pred.png (PNG copy)>]
+true_pf0.5_20261211_023040_ptil.png (PNG copy)> <./figures/bonus3_robot/K100-10
+0-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5/bonus3_robot_K100-100-100
+-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_20261211_023040_pred.png (PNG 
+copy)>]
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -795,10 +811,10 @@ L3 programming layer <2024-01-22>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 5936 strings out of 476182
- 120495 string characters out of 5795595
+ 5945 strings out of 476182
+ 121831 string characters out of 5795595
  1960975 words of memory out of 5000000
- 27872 multiletter control sequences out of 15000+600000
+ 27881 multiletter control sequences out of 15000+600000
  603450 words of font info for 128 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  67i,20n,77p,572b,530s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -826,10 +842,10 @@ sfonts/symbols/msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/
 utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></u
 sr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texliv
 e/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on skate_project2.pdf (13 pages, 3109354 bytes).
+Output written on skate_project2.pdf (13 pages, 3244998 bytes).
 PDF statistics:
- 207 PDF objects out of 1000 (max. 8388607)
+ 208 PDF objects out of 1000 (max. 8388607)
  110 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
- 141 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 146 words of extra memory for PDF output out of 10000 (max. 10000000)
 
