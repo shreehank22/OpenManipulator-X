@@ -29,15 +29,16 @@ function bonus_3_robot()
 
     t_sample = 0.01;
     Ts_robot = 0.0101;          
-    T_max = 600;                 
+    T_max = 10;                 
     N = round(T_max/t_sample);
     f_v = Inf;                   
     a_v = exp(-2*pi*f_v*t_sample);
 
-    phase_t = [0 5];
+    phase_t = [0 2 6];
     phase_msg = ["free (do not touch)", ...
-        "PUSH gently by hand (x, y, z down), 2-3 cm, hold 2 s, then let go at once (free return). Click STOP to end"];
-    win_base = [1 5];
+        "PUSH DOWN by hand about 2 cm and hold steady", ...
+        "RELEASE at once (free return), run ends at 10 s"];
+    win_base = [0.5 2];
 
 
     q_min = [-1.5;-1.5;-1.5;-1.7];
@@ -253,7 +254,7 @@ function bonus_3_robot()
             dp = ptil;
         end
         fprintf("  p~ baseline (%g-%g s) = [%s] mm\n",win_base,num2str(1e3*mean(ptil(:,inBase),2)','%.2f '));
-        fprintf("  max |p~| during pushes (after %g s) = [%s] mm\n",phase_t(end),num2str(1e3*max(abs(dp(:,t >= phase_t(end))),[],2)','%.1f '));
+        fprintf("  max |p~| during pushes (after %g s) = [%s] mm\n",phase_t(2),num2str(1e3*max(abs(dp(:,t >= phase_t(2))),[],2)','%.1f '));
         fprintf("  max |tau| = [%s] N m, dt mean = %.4f s, max = %.4f s\n",num2str(max(abs(tau),[],2)','%.3f '),mean(dt),max(dt));
         if mean(dt) > 1.1*t_sample
             fprintf(2,"  the loop did not keep up with Ts = %g s (mean dt %.4f s)\n",t_sample,mean(dt));
