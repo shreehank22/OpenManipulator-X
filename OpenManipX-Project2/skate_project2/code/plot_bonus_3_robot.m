@@ -126,5 +126,22 @@ function plot_bonus_3_robot(fname)
 
     exportgraphics(f1,fullfile(figDir,base + "_pred.png"),'Resolution',300);
     f1.Visible = "on";
+
+    % measured deviation p~(t) per axis (rest value removed)
+    f2 = figure('Name','Bonus 3 robot: deviation','Units','inches','Position',[1 1 7 6],'Visible','off');
+    theme(f2,'light');
+    tl2 = tiledlayout(f2,3,1);
+    for i = 1:3
+        nexttile(tl2);
+        plot(t,1e3*dp(i,:),'LineWidth',1.2); hold on;
+        xline(R.phase_t(2:end),':','Color',[0.4 0.4 0.4]);
+        xlim([0 t(end)]);
+        grid on; set(gca,'TickLabelInterpreter','latex');
+        ylabel("$\tilde p_" + axs(i) + "$ [mm]",'Interpreter','latex');
+    end
+    xlabel(tl2,'$t$ [s]','Interpreter','latex');
+    title(tl2,'Bonus 3 robot: deviation under hand pushes (baseline removed)','Interpreter','latex');
+    exportgraphics(f2,fullfile(figDir,base + "_ptil.png"),'Resolution',300);
+    f2.Visible = "on";
     fprintf("  figure saved to %s\n",figDir);
 end
