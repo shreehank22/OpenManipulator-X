@@ -62,7 +62,7 @@ function plot_bonus_3_robot(fname)
 
     % quasi-static push samples: |p~_z| > 4 mm and end-effector speed below 0.01 m/s
     v = [0, vecnorm(diff(ptil,1,2))./diff(t)];
-    qs = t >= R.phase_t(end) & abs(dp(3,:)) > 0.004 & v < 0.01;
+    qs = t >= R.phase_t(2) & abs(dp(3,:)) > 0.004 & v < 0.01;
     fprintf("  rest p~ (%g-%g s) = [%s] mm\n",R.win_base,num2str(1e3*mean(ptil(:,inBase),2)','%.2f '));
     if nnz(qs) > 5
         c = polyfit(dp(3,qs),df_hat(3,qs),1);
@@ -85,14 +85,16 @@ function plot_bonus_3_robot(fname)
     plot(t,1e3*p_pred(3,:),'--','LineWidth',1.2);
     plot(t,1e3*p_pred_spec(3,:),':','LineWidth',1.0);
     xline(R.phase_t(2:end),':','Color',[0.4 0.4 0.4]);
+    xlim([0 t(end)]);
     grid on; set(gca,'TickLabelInterpreter','latex');
     ylabel('$\tilde p_z$ [mm]','Interpreter','latex');
-    legend('measured $\tilde p_z$','$K^{-1}\hat f_z$','$K^{-1}\hat f_z$, no Coulomb term','Location','best','Interpreter','latex');
+    legend('measured $\tilde p_z$','$K^{-1}\hat f_z$','$K^{-1}\hat f_z$, no Coulomb term','Location','south','Orientation','horizontal','Interpreter','latex');
 
     nexttile(tl);
     plot(t,df_hat(3,:),'LineWidth',1.2); hold on;
     plot(t,df_spec(3,:),':','LineWidth',1.0);
     xline(R.phase_t(2:end),':','Color',[0.4 0.4 0.4]);
+    xlim([0 t(end)]);
     grid on; set(gca,'TickLabelInterpreter','latex');
     ylabel('$\hat f_z$ [N]','Interpreter','latex');
     legend('with Coulomb term','spec formula','Location','best','Interpreter','latex');
