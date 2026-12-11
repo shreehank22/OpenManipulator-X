@@ -785,13 +785,18 @@ The damping that a sampled impedance controller can render is thus bounded by th
 
 \begin{figure*}[!t]
 \centering
-\begin{minipage}[t]{0.56\textwidth}
-\fig{bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_20261211_023040_pred.png}{9cm}
-\end{minipage}\hfill
-\begin{minipage}[b]{0.40\textwidth}
-\caption{Bonus Task 3 on the robot, Scenario A with pushes by hand along $-z$, $-x$ and $-y$: measured deviation $\tilde{\mathbf{p}}$ and the prediction $\mathbf{K}_p^{-1}\hat{\mathbf{f}}_{ext}$ from the force estimated from the motor currents, with and without the Coulomb compensation term (rest values removed), $\mathbf{K} = \mathrm{diag}(100,100,100,1)$, $\mathbf{D} = \mathrm{diag}(2,2,2,0.01)$.}
+\begin{subfigure}[t]{0.49\textwidth}%
+  \fig{bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_20261211_023040_ptil.png}{6cm}%
+  \caption{Measured deviation $\tilde{\mathbf{p}}(t)$}%
+  \label{fig:imp_robot_ptil}%
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.42\textwidth}%
+  \fig{bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_20261211_023040_pred.png}{7cm}%
+  \caption{Measured deviation and prediction $\mathbf{K}_p^{-1}\hat{\mathbf{f}}_{ext}$ from the force estimated from the motor currents, with and without the Coulomb term, and $\hat{\mathbf{f}}_{ext}$}%
+  \label{fig:imp_robot_pred}%
+\end{subfigure}
+\caption{Bonus Task 3 on the robot, Scenario A with pushes by hand along $-z$, $-x$ and $-y$ (rest values removed), $\mathbf{K} = \mathrm{diag}(100,100,100,1)$, $\mathbf{D} = \mathrm{diag}(2,2,2,0.01)$.}
 \label{fig:imp_robot}
-\end{minipage}
 \end{figure*}
 
 
@@ -817,7 +822,7 @@ The quasi-static estimate of the spec, $\mathbf{J}_a^{-\top}(\mathbf{G} - \hat\v
 \end{equation}
 and compare the measured deviation with the prediction $\mathbf{K}_p^{-1}\hat{\mathbf{f}}_{ext}$ of \eqref{eq:imp_ss}.
 Both are taken relative to their rest values before the first push, since in position mode the arm stops 1.2\,mm from $\mathbf{x}_d$ in $z$.
-Fig.~\ref{fig:imp_robot} shows the result.
+Fig.~\ref{fig:imp_robot_ptil} shows the deviation and Fig.~\ref{fig:imp_robot_pred} the comparison with the prediction.
 At rest the deviation varies by at most 0.4\,mm.
 Table~\ref{tab:imp_robot} lists the three holds, averaged after the push and before the release.
 The predicted deviation matches the measured one in every component, including the components the hand did not intend: the $x$ and $y$ pushes were diagonal, and the prediction follows both directions.
