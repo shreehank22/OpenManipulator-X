@@ -32,7 +32,11 @@ function plot_problem_2_robot(fname)
     q = R.q(:,idx); qdot_hat = R.qdot_hat(:,idx); tau_meas = R.tau_meas(:,idx);
 
     rmse = sqrt(mean(e.^2,2));
-    fprintf("  final e = [%s] rad,  RMSE = [%s] rad\n",num2str(e(:,end)','%.4f '),num2str(rmse','%.4f '));
+    fprintf("  %d samples, t = %.2f s\n",numel(t),t(end));
+    fprintf("  joint      RMSE [rad]   final e [rad]\n");
+    for i = 1:4
+        fprintf("    %d      %9.4f     %+9.4f\n",i,rmse(i),e(i,end));
+    end
     fprintf("  dt mean = %.4f s, max = %.4f s\n",mean(dt),max(dt));
 
     figDir = fullfile(codeDir,'..','..','report','figures','task2_robot',tag);
