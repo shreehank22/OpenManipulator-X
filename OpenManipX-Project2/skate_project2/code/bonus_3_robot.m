@@ -1,4 +1,3 @@
-% Bonus 3 on the robot: impedance control holding xd of Scenario A (spec 6.5, On the Robot)
 
 function bonus_3_robot()
 
@@ -8,23 +7,21 @@ function bonus_3_robot()
     init_libs(codeDir);  
     dataDir = fullfile(codeDir,'..','data');
 
-    % load the model and set desired pose and parameters for the impedance controller
     [p,pf] = load_model();
-    q_hold = [0.50;0.10;-0.10;1.57];                    
+    q_hold = [0.50;-0.35;0.30;0.15];                    
     x_hold = [FK_fun(q_hold,p); sum(q_hold(2:4))];      
     xd_dot = zeros(4,1);
     xd_ddot = zeros(4,1);
 
-    % impedance gains 
     K = diag([100;100;100;1]);   
     D = diag([2;2;2;0.01]);
 
-   % toggle to true if viscous friction compensation is desired 
-    comp_fric = false;
+    comp_fric = true;
+    pf_scale = 0.5;
+    pf_ctrl = pf_scale*pf;
 
-    % coulombic friction compensation
     comp_coul = true;
-    Fc_hat = [0.01;0.17;0.13;0.08];   
+    Fc_hat = [0.03;0.17;0.16;0.08];   
     tau0 = 0.3;                    
     tau_max = 1.5;               
 
@@ -37,51 +34,46 @@ function bonus_3_robot()
     f_v = Inf;                   
     a_v = exp(-2*pi*f_v*t_sample);
 
-    % protocol (timed, with a beep at each change): baseline, then push by hand until STOP
     phase_t = [0 5];
     phase_msg = ["free (do not touch)", ...
         "PUSH gently by hand (x, y, z down), 2-3 cm, hold 2 s, then let go at once (free return). Click STOP to end"];
-    win_base = [1 5];            % baseline window [s] (removes the model's gravity offset in p~)
+    win_base = [1 5];
 
-    % safety box (joint limits from Phase 2) and workspace limit on the deviation
 
     q_min = [-1.5;-1.5;-1.5;-1.7];
     q_max = [1.5;1.5;1.4;1.97];
     margin = deg2rad(10);
-    ptil_max = 0.06;             % [m] stop if the end effector is dragged further than this from xd
-    q_ref = q_hold;              % [rad] known reference pose the arm is sent to at the end of every run
+    ptil_max = 0.06;
+    q_ref = q_hold;
 
-    % unit factors at the interface (spec 4.3)
 
     deg2rad_f = pi/180;
     mA2A = 1/1000;
     A2mA = 1000;
 
-    % logs
 
     t = zeros(1,N);
     dt = zeros(1,N);
     q = zeros(4,N+1);
     qdot = zeros(4,N+1);
-    qdot_hat = zeros(4,N+1);     % position-difference velocity used by the controller [rad/s]
-    current = zeros(4,N+1);      % measured [A]
-    tau = zeros(4,N);            % commanded [N m]
-    x = zeros(4,N);              % [p; phi] from the measured q
-    ex = zeros(4,N);             % xd - x
-    raw = zeros(3,4,N);          % raw getJointsReadings (deg, deg/s, mA)
-    cmd_mA = zeros(4,N);         % current command sent [mA]
-    kLast = 0;                   % last sample with a command sent
-    kRead = 0;                   % last sample with a reading (includes the stop sample)
-    phase = 1;                   % next phase message index
+    qdot_hat = zeros(4,N+1);
+    current = zeros(4,N+1);
+    tau = zeros(4,N);
+    x = zeros(4,N);
+    ex = zeros(4,N);
+    raw = zeros(3,4,N);
+    cmd_mA = zeros(4,N);
+    kLast = 0;
+    kRead = 0;
+    phase = 1;
     q_0 = [];
-    hStop = [];                  % STOP window handle
-    stopFlag = "ctrlc";          % changed by a safety stop, an error or T_max
+    hStop = [];
+    stopFlag = "ctrlc";
     runError = [];
     errMsg = "";
 
-    % run name and console log (everything printed in this run goes to a .log file)
     tag = "K" + strjoin(string(diag(K)'),"-") + "_D" + strjoin(string(diag(D)'),"-") + ...
-        "_Ts" + t_sample + "_vdiff_fv" + f_v + "_coul" + comp_coul;
+        "_Ts" + t_sample + "_vdiff_fv" + f_v + "_coul" + comp_coul + "_pf" + pf_scale;
     stamp = string(datetime("now","Format","yyyyMMdd_HHmmss"));
     if ~exist(dataDir,'dir'), mkdir(dataDir); end
     logFile = fullfile(dataDir,"robot_bonus3_" + tag + "_" + stamp + ".log");
@@ -89,9 +81,7 @@ function bonus_3_robot()
     fprintf("Run %s, K = [%s], D = [%s], hand pushes until STOP, Ts = %g, tau_max = %g\n", ...
         stamp,num2str(diag(K)'),num2str(diag(D)'),t_sample,tau_max);
 
-    % verify the gains in simulation at the achieved sample time first (spec 6.5, On the Robot):
-    % Scenario A with the same controller settings, before the robot is touched
-    [simOK,sim_ptil] = verify_gains_sim(K,D,Ts_robot,p,pf,q_hold,x_hold,comp_fric,tau_max);
+    [simOK,sim_ptil] = verify_gains_sim(K,D,Ts_robot,p,pf,pf_ctrl,q_hold,x_hold,comp_fric,tau_max);
     fprintf("Simulation check at Ts = %g s: stable = %d, p~ (5-6 s) = [%s] mm, predicted K^-1 f = [%s] mm\n", ...
         Ts_robot,simOK,num2str(1e3*sim_ptil','%.1f '),num2str(1e3*(K(1:3,1:3)\[0;0;-2])','%.1f '));
     if ~simOK
@@ -100,12 +90,9 @@ function bonus_3_robot()
     end
 
     robot = Robot();
-    % emergency stop on Ctrl+C or any exit: the anonymous function holds its own copy of robot, so it still
-    % works after the workspace is gone (a nested function would not: its variables are destroyed first)
     guard = onCleanup(@() stop_robot(robot));
 
     try
-        % move to the hold configuration with position control, so the run starts at xd
         input("SUPPORT THE ARM, then press Enter to move to the hold pose (position mode)... ","s");
         robot.writeMode('p');
         robot.writeTime(3);
@@ -113,8 +100,6 @@ function bonus_3_robot()
         robot.writeJoints((q_hold/deg2rad_f)');
         pause(4);
 
-        % STOP window: the button (or any key in the window, or closing it) ends the run with saving.
-        % Made before the switch to current mode, since creating a figure takes a fraction of a second
         hStop = figure('Name','Bonus 3 robot: STOP','NumberTitle','off','MenuBar','none','ToolBar','none', ...
             'Units','pixels','Position',[100 100 320 140]);
         setappdata(hStop,'stop',false);
@@ -124,24 +109,20 @@ function bonus_3_robot()
         hStop.CloseRequestFcn = @(fig,~) setappdata(fig,'stop',true);
         drawnow;
 
-        % switch to current control (torque drops during the switch)
         input("SUPPORT THE ARM, then press Enter to switch to current mode and start (hands off until told)... ","s");
         robot.writeMode('c');
 
-        % control loop: read, control, send, then wait; the reading is inside the timed sample
         t0 = tic;
         for k = 1:N
             tLoop = tic;
             t(k) = toc(t0);
 
-            % protocol messages
             if phase <= numel(phase_t) && t(k) >= phase_t(phase)
                 fprintf("t = %5.1f s: %s\n",t(k),phase_msg(phase));
                 beep;
                 phase = phase + 1;
             end
 
-            % STOP button: callbacks are processed every 20 samples (0.2 s)
             if mod(k,20) == 0
                 drawnow;
                 if ~isvalid(hStop) || getappdata(hStop,'stop')
@@ -165,32 +146,29 @@ function bonus_3_robot()
                 fprintf("Measured q(0) = [%s] deg\n",num2str(q_0'/deg2rad_f,'%.2f '));
             end
 
-            % safety: joint limits, bad readings
             if any(q(:,k) < q_min + margin) || any(q(:,k) > q_max - margin) || any(~isfinite(q(:,k)))
                 stopFlag = "limit"; warning("Joint limit at t = %.2f s, stopping.",t(k)); break;
             end
 
-            % impedance control on the measured state (same controller as bonus_3.m)
             [tau(:,k),x(:,k),ex(:,k)] = impedance_controller(q(:,k),qdot_hat(:,k),x_hold,xd_dot,xd_ddot, ...
-                K,D,p,pf,comp_fric);
+                K,D,p,pf_ctrl,comp_fric);
+
+            % adding coulomb friction compensation if enabled
             if comp_coul
                 tau_s = analytic_jacobian(q(:,k),p)'*K*ex(:,k);
                 tau(:,k) = tau(:,k) + Fc_hat.*tanh(tau_s/tau0);
             end
 
-            % safety: end effector dragged too far from xd
             if norm(ex(1:3,k)) > ptil_max
                 stopFlag = "ptil_limit"; warning("|p~| = %.1f mm at t = %.2f s, stopping.",1e3*norm(ex(1:3,k)),t(k)); break;
             end
 
-            tau(:,k) = min(max(tau(:,k),-tau_max),tau_max);   % saturation required by spec 4.5
+            tau(:,k) = min(max(tau(:,k),-tau_max),tau_max);
 
-            % torque -> current [A] -> [mA]
             cmd_mA(:,k) = torque_to_current(tau(:,k))*A2mA;
             robot.writeCurrents(cmd_mA(:,k)');
             kLast = k;
 
-            % fixed sample time
             while toc(tLoop) < t_sample
             end
             dt(k) = toc(tLoop);
@@ -203,20 +181,17 @@ function bonus_3_robot()
         fprintf("Run error: %s\n",errMsg);
     end
 
-    % normal end (STOP, safety stop, T_max or error): hold, stop, reference move, save and plot
     hold_currents();
     fprintf("Run ended (%s): holding the present position in position mode\n",stopFlag);
-    clear guard   % runs stop_robot now
+    clear guard
     finish_run();
     if ~isempty(runError), rethrow(runError); end
 
     function hold_currents()
-        % joint 1 carries no gravity, so any leftover torque would spin the base:
-        % zero joint 1 and hold joints 2-4 with model gravity at the last valid reading, until position mode
         try
             kValid = kRead;
             while kValid > 0 && ~(all(isfinite(q(:,kValid))) && all(q(:,kValid) > q_min) && all(q(:,kValid) < q_max))
-                kValid = kValid - 1;   % a failed read returns -180 deg: use the last valid reading
+                kValid = kValid - 1;
             end
             if kValid > 0
                 tau_end = G_fun(q(:,kValid),p);
@@ -232,10 +207,8 @@ function bonus_3_robot()
     end
 
     function finish_run()
-        % reference move, save and plot (after stop_robot has put the arm in position mode)
         if ~isempty(hStop) && isvalid(hStop), delete(hStop); end
 
-        % send the arm to the known reference pose with position control (3 s profile), if the bus answers
         try
             r = robot.getJointsReadings();
             if all(isfinite(r(1,:))) && all(abs(r(1,:)) < 170)
@@ -250,18 +223,17 @@ function bonus_3_robot()
             fprintf(2,"finish_run: communication error, reference move skipped. SUPPORT THE ARM.\n");
         end
 
-        % save every run, whatever happened
 
         idx = 1:kRead;
         t = t(idx); dt = dt(idx); tau = tau(:,idx); cmd_mA = cmd_mA(:,idx); x = x(:,idx); ex = ex(:,idx);
         q = q(:,idx); qdot = qdot(:,idx); qdot_hat = qdot_hat(:,idx); current = current(:,idx); raw = raw(:,:,idx);
-        tau_meas = current_to_torque(current);      % torque from the measured current
-        ptil = -ex(1:3,:);                          % deviation p~ = p - pd
+        tau_meas = current_to_torque(current);
+        ptil = -ex(1:3,:);
 
         fname = fullfile(dataDir,"robot_bonus3_" + tag + "_" + stopFlag + "_" + stamp + ".mat");
         save(fname,'t','dt','q','qdot','qdot_hat','f_v','current','tau','tau_meas','cmd_mA','raw','x','ex','ptil', ...
             'q_0','q_hold','x_hold','K','D','phase_t','win_base', ...
-            'q_ref','t_sample','T_max','tau_max','q_min','q_max','margin','ptil_max','p','pf','comp_fric', ...
+            'q_ref','t_sample','T_max','tau_max','q_min','q_max','margin','ptil_max','p','pf','pf_ctrl','pf_scale','comp_fric', ...
             'comp_coul','Fc_hat','tau0','Ts_robot','simOK','sim_ptil', ...
             'stopFlag','errMsg','kLast','kRead');
         fprintf("Stopped (%s). Saved %d samples (%d commanded) to %s\n",stopFlag,kRead,kLast,fname);
@@ -273,7 +245,6 @@ function bonus_3_robot()
         idx = 1:kLast;
         t = t(idx); dt = dt(idx); tau = tau(:,idx); ptil = ptil(:,idx);
 
-        % deviation with the baseline removed (the baseline is the model's gravity offset at rest)
 
         inBase = t >= win_base(1) & t < win_base(2);
         if any(inBase)
@@ -288,7 +259,6 @@ function bonus_3_robot()
             fprintf(2,"  the loop did not keep up with Ts = %g s (mean dt %.4f s)\n",t_sample,mean(dt));
         end
 
-        % plot: deviation p~(t) (spec 6.5, On the Robot)
 
         figDir = fullfile(codeDir,'..','..','report','figures','bonus3_robot',tag);
         if ~exist(figDir,'dir'), mkdir(figDir); end
@@ -316,9 +286,7 @@ function bonus_3_robot()
     end
 end
 
-function [ok,ptil_ss] = verify_gains_sim(K,D,Ts,p,pf,q_d,x_d,comp_fric,tau_max)
-    % Scenario A (spec 6.3) in simulation at the sample time Ts: start at q_d, hold x_d, push [0 0 -2] N for
-    % 2 <= t < 6 s; torque held over each sample, ten RK4 substeps (spec 6.1), saturation as on the robot
+function [ok,ptil_ss] = verify_gains_sim(K,D,Ts,p,pf,pf_ctrl,q_d,x_d,comp_fric,tau_max)
     plant.p = p;
     plant.pf = pf;
     plant.M = @(q) M_fun(q,p);
@@ -330,7 +298,7 @@ function [ok,ptil_ss] = verify_gains_sim(K,D,Ts,p,pf,q_d,x_d,comp_fric,tau_max)
     tt = (0:N-1)*Ts;
     ok = true;
     for k = 1:N
-        tau = impedance_controller(xs(1:4),xs(5:8),x_d,zeros(4,1),zeros(4,1),K,D,p,pf,comp_fric);
+        tau = impedance_controller(xs(1:4),xs(5:8),x_d,zeros(4,1),zeros(4,1),K,D,p,pf_ctrl,comp_fric);
         tau = min(max(tau,-tau_max),tau_max);
         for j = 1:10
             xs = rk4_step(xs,tau,h,tt(k)+(j-1)*h,plant);
@@ -342,10 +310,9 @@ function [ok,ptil_ss] = verify_gains_sim(K,D,Ts,p,pf,q_d,x_d,comp_fric,tau_max)
         pz(:,k) = FK_fun(xs(1:4),p) - x_d(1:3);
     end
     ptil_ss = mean(pz(:,tt >= 5 & tt < 6),2);
-    ok = ok && all(isfinite(ptil_ss)) && max(abs(pz(:,tt >= 9)),[],'all') < 1e-3;   % settled back at x_d
+    ok = ok && all(isfinite(ptil_ss)) && max(abs(pz(:,tt >= 9)),[],'all') < 1e-3;
 end
 
 function init_libs(codeDir)
-    % runs init_libraries.m in its own workspace; its addpath calls apply globally
     run(fullfile(codeDir,'init_libraries.m'));
 end
