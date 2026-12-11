@@ -1,0 +1,640 @@
+% =====================================================================
+%  RBE 502 - Manipulator Project 2: Inverse Dynamics and Robust Control
+%  Report (IEEEtran conference), required name: skate_project2.pdf
+%  Compile from this folder: pdflatex skate_project2.tex (x2)
+%  \TODO{...} renders red: every one must be gone before submission.
+%  \fig{path}{height}: includes figures/path if present, else a framed placeholder.
+% =====================================================================
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\captionsetup[subfigure]{labelformat=simple}
+\renewcommand{\thesubfigure}{(\alph{subfigure})}
+\usepackage{url}
+\urlstyle{tt}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\setlength{\jot}{5pt}
+\setlength{\emergencystretch}{1.5em}
+
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.65}
+\renewcommand{\textfraction}{0.05}
+
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\fig}[2]{%
+  \IfFileExists{figures/#1}%
+    {\includegraphics[width=\linewidth]{figures/#1}}%
+    {\fbox{\parbox[c][#2][c]{0.92\linewidth}{\centering\scriptsize\texttt{figures/\detokenize{#1}}}}}}
+
+\newcommand{\vq}{\mathbf{q}}
+\newcommand{\ve}{\mathbf{e}}
+\newcommand{\M}{\mathbf{M}}
+\newcommand{\Mh}{\hat{\mathbf{M}}}
+\newcommand{\Kp}{\mathbf{K}_P}
+\newcommand{\Kd}{\mathbf{K}_D}
+\newcommand{\vtau}{\boldsymbol{\tau}}
+
+\begin{document}
+
+\title{Inverse Dynamics and Robust Control of the OpenManipulator-X:\\ Simulation and Real-World Experiments}
+
+\author{\IEEEauthorblockN{Shreehan Santosh Kate}
+\IEEEauthorblockA{\textit{Worcester Polytechnic Institute}\\
+skate@wpi.edu}
+\and
+\IEEEauthorblockN{Charan Bharadhwaj Ramesh}
+\IEEEauthorblockA{\textit{Worcester Polytechnic Institute}\\
+cramesh@wpi.edu}
+\and
+\IEEEauthorblockN{Nilutpol Kashyap}
+\IEEEauthorblockA{\textit{Worcester Polytechnic Institute}\\
+nkashyap@wpi.edu}}
+
+\maketitle
+
+\begin{abstract}
+We design a computed torque controller and a robust dynamics-based controller for the OpenManipulator-X on an identified dynamic model, verify both in simulation, and run them on the robot for a set-point task. In simulation, computed torque control settles every joint within 1.9\,s with zero final error, and on a plant with twice the modeled inertia the robust controller removes the 4--14\,\% overshoot of computed torque control and lowers its RMSE by 19--21\,\%. On the robot, with gains designed from the damping ratio and natural frequency of each joint and with friction compensation, both controllers bring every joint to rest within about 1\,s without torque saturation: joints~1--2 end within 0.3\,mrad and joints~3--4 within 7.3\,mrad of the target, the remaining offset being the static-friction dead band of PD control. The decisive factors on hardware were the USB latency setting, which brought the loop to 100\,Hz, and a Coulomb friction compensation, without which both controllers stall up to 0.27\,rad from the target; compensating the identified viscous friction in full removed the damping of joint~2 and drove it into its joint limit.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+The OpenManipulator-X is a four-joint serial arm: joint~1 turns the arm about the vertical axis of the base, and joints~2--4 rotate the links in the vertical plane of the arm. Each joint is driven by a DYNAMIXEL servo in current control mode, so the commanded joint torques are sent to the motors as currents through a linear torque-to-current map. The joint-space dynamics are
+\begin{equation}
+\M(\vq)\ddot\vq + \mathbf{C}(\vq,\dot\vq)\dot\vq + \mathbf{G}(\vq) + \mathbf{F}_v\dot\vq = \vtau,
+\label{eq:dyn}
+\end{equation}
+with $\vq,\dot\vq,\ddot\vq,\vtau \in \mathbb{R}^4$, where $\M$, $\mathbf{C}$ and $\mathbf{G}$ are evaluated with the identified parameter vector $\pi$ and $\mathbf{F}_v = \mathrm{diag}(\pi_f)$ is the identified viscous friction. Both controllers must drive the arm from the initial configuration to a constant set point,
+\begin{equation}
+\begin{aligned}
+\vq(0) &= [\,0.1,\ 0.1,\ 0.1,\ 0\,]^\top\ \text{rad},\\
+\vq_d &= [\,0.50,\ {-0.35},\ 0.30,\ 0.15\,]^\top\ \text{rad},
+\end{aligned}
+\end{equation}
+with $\dot\vq_d = \ddot\vq_d = \mathbf{0}$, sample time $T_s = 0.01$\,s and final time $t_f = 10$\,s. Task~1 uses computed torque (inverse dynamics) control, which assumes the model is exact; Task~2 adds a robust term that tolerates an inertia mismatch. All results use our own identification of $\pi$ and $\pi_f$ (Section~\ref{sec:sysid}).
+
+% =====================================================================
+\section{Dynamic Model Identification}
+\label{sec:sysid}
+Both controllers need $\M$, $\mathbf{C}$, $\mathbf{G}$ and $\mathbf{F}_v$, so we first identified them on our robot in three steps: data collection under a rich excitation, filtering and parameter estimation, and validation of the fitted model.
+
+\subsection{Excitation and Data Collection}
+The link lengths are fixed at their nominal values, and the unknowns are the link masses, the principal inertias and the viscous coefficients,
+\begin{equation}
+\begin{split}
+\boldsymbol\theta = \big[\,&m_1, \dots, m_4,\ I_{xx,1}, I_{yy,1}, I_{zz,1}, \dots, I_{zz,4},\\
+&f_{v,1}, \dots, f_{v,4}\,\big]^\top \in \mathbb{R}^{20}.
+\end{split}
+\end{equation}
+To make them observable, the arm must move through a wide range of configurations, velocities and accelerations. We therefore command, in position mode, a multi-harmonic trajectory on every joint,
+\begin{equation}
+q_{d,i}(t) = c_i + \sum_{h} a_{ih}\sin(\omega_{ih}t + \phi_{ih}),
+\end{equation}
+with three to five harmonics per joint between 0.6 and 9.2\,rad/s (scaled in time by 0.46 to stay within the servo speed), so that the inertial, Coriolis, gravity and friction terms are all excited and are not proportional to one another. A new set point is sent every $T = 0.04$\,s, and $\vq$, $\dot\vq$ and the motor currents are read at the end of each interval. The run lasts 32.6\,s (816 samples), and the joint torques follow from the currents as $\vtau = \mathbf{I}/0.57$.
+
+\subsection{Filtering}
+The torque model needs $\ddot\vq$, which is not measured, and differentiating noisy data amplifies the noise. All signals are therefore passed through the same second-order Butterworth low-pass filter with cutoff $\lambda = 50$\,rad/s ($f_c = 7.96$\,Hz, normalized $W_n = f_c/(f_s/2) = 0.64$ at $f_s = 25$\,Hz), applied forward and backward. The forward-backward pass has zero phase, so the filtered signals are not delayed relative to one another, and its magnitude response is the square of the single pass. Using the same filter on $\vq$, $\dot\vq$ and $\vtau$ keeps both sides of \eqref{eq:dyn} consistent: since the model is linear in the parameters (below), filtering both sides with the same filter leaves the parameters unchanged, apart from the small nonlinear terms. The acceleration is the central difference of the filtered velocity, $\ddot q_k \approx (\dot q_{k+1} - \dot q_{k-1})/(2T)$, filtered again to remove the noise that the difference amplifies.
+
+\subsection{Parameter Estimation}
+With the geometry fixed, every term of \eqref{eq:dyn} is linear in $\boldsymbol\theta$, so the model can be written as a regression
+\begin{equation}
+\vtau = \mathbf{Y}(\vq,\dot\vq,\ddot\vq)\,\boldsymbol\theta,
+\end{equation}
+which we checked numerically to machine precision. The estimator minimizes the squared torque residual over all $N$ samples,
+\begin{equation}
+\begin{split}
+\min_{\boldsymbol\theta}\ \sum_{k=1}^{N}\big\|\,&\vtau_k - \M(\vq_k)\ddot\vq_k - \mathbf{C}(\vq_k,\dot\vq_k)\dot\vq_k\\
+&- \mathbf{G}(\vq_k) - \mathbf{F}_v\dot\vq_k\,\big\|^2,
+\end{split}
+\end{equation}
+subject to the physical bounds
+\begin{equation}
+\begin{aligned}
+10^{-3} &\le m_i \le 5\ \text{kg},\\
+10^{-6} &\le I \le 1\ \text{kg\,m}^2,\\
+0 &\le f_{v,i} \le 2\ \text{N\,m\,s/rad}.
+\end{aligned}
+\end{equation} Because the residual is linear in $\boldsymbol\theta$, this is a convex bound-constrained least-squares problem with a unique minimum, which CasADi and IPOPT solve in 14 iterations. The main identified parameters are
+\begin{equation}
+\begin{aligned}
+m_2 &= 0.182\ \text{kg}, \qquad m_3 = 0.181\ \text{kg},\\
+\pi_f &= [\,0,\ 0.190,\ 0.081,\ 0\,]^\top\ \text{N\,m\,s/rad}.
+\end{aligned}
+\end{equation} Several parameters end on their lower bounds ($m_1$, $m_4$ and most inertias): these are weakly excited or have no effect on the joint torques (for example, $m_1$ only loads the base bearing), so the result is a dynamically equivalent parameter set that reproduces the torques, not a physical mass distribution.
+
+\subsection{Validation}
+For validation, the torque $\hat\vtau_k$ is rebuilt from the filtered motion and the identified parameters and compared with the measured torque, joint by joint, through the RMSE, its normalized value, the mean bias and
+\begin{equation}
+R^2_i = 1 - \frac{\sum_k (\tau_{i,k} - \hat\tau_{i,k})^2}{\sum_k (\tau_{i,k} - \bar\tau_i)^2}.
+\end{equation}
+On an excitation data set that was not used for the fit, the model gives, for joints~1--4,
+\begin{equation}
+\begin{aligned}
+R^2 &= [\,0.55,\ 0.80,\ 0.81,\ 0.57\,],\\
+\text{RMSE}_\tau &= [\,0.062,\ 0.170,\ 0.101,\ 0.053\,]\ \text{N\,m}.
+\end{aligned}
+\end{equation} Joints~2 and~3 carry the gravity load of the arm, and the model explains about 80\,\% of their torque variance. Joints~1 and~4 carry little torque (joint~4 spans only 0.57\,N\,m), so the unmodeled Coulomb friction (about 0.05\,N\,m) and the current resolution (0.0047\,N\,m per tick) are a large share of their signal and lower their $R^2$. The residuals correlate with the direction of motion,
+\begin{equation}
+\mathrm{corr}\big(\tau_i - \hat\tau_i,\ \mathrm{sgn}\,\dot q_i\big) = [\,0.53,\ 0.51,\ 0.60,\ 0.76\,],
+\end{equation}
+which is the signature of Coulomb friction, a term the model does not contain (Section~\ref{sec:model}).
+
+% =====================================================================
+\section{Simulation Results}
+
+\subsection{Simulator}
+The simulator integrates \eqref{eq:dyn} written as $\ddot\vq = \M(\vq)^{-1}\big(\vtau - \mathbf{C}\dot\vq - \mathbf{G} - \mathbf{F}_v\dot\vq\big)$ with one fourth-order Runge--Kutta step of length $T_s$ per sample. The controller is evaluated once per sample and its torque is held constant over the sample (zero-order hold), as on the robot. The torque is saturated at $\pm\tau_{\max}$ before it enters the plant. As baseline checks, $\vtau = \mathbf{G}(\vq(0))$ holds the arm exactly at $\vq(0)$ over 100 steps, and with $\vtau = \mathbf{G}$ an initial velocity decays monotonically through the viscous friction.
+
+\subsection{Task 1: Inverse Dynamics (Computed Torque) Control}
+\subsubsection{Control law}
+Since \eqref{eq:dyn} is linear in $\ddot\vq$ and $\M(\vq)$ is invertible, the control
+\begin{equation}
+\begin{split}
+\vtau &= \M(\vq)\,\mathbf{y} + \mathbf{n}(\vq,\dot\vq),\\
+\mathbf{n} &= \mathbf{C}(\vq,\dot\vq)\dot\vq + \mathbf{G}(\vq) + \mathbf{F}_v\dot\vq,
+\end{split}
+\label{eq:ctc_lin}
+\end{equation}
+substituted in \eqref{eq:dyn} gives $\M(\ddot\vq - \mathbf{y}) = \mathbf{0}$, i.e.\ the double integrator $\ddot\vq = \mathbf{y}$. With the tracking error $\ve = \vq_d - \vq$, $\dot\ve = \dot\vq_d - \dot\vq$, the new input is chosen as
+\begin{equation}
+\mathbf{y} = \ddot\vq_d + \Kd\dot\ve + \Kp\ve,
+\label{eq:ctc_y}
+\end{equation}
+with $\Kp$, $\Kd$ diagonal and positive definite. Together, \eqref{eq:ctc_lin}--\eqref{eq:ctc_y} form the computed torque law.
+\subsubsection{Closed-loop error dynamics}
+Substituting \eqref{eq:ctc_y} in $\ddot\vq = \mathbf{y}$ and using $\ddot\ve = \ddot\vq_d - \ddot\vq$ gives
+\begin{equation}
+\ddot\ve + \Kd\dot\ve + \Kp\ve = \mathbf{0}.
+\label{eq:ctc_cl}
+\end{equation}
+The error dynamics are linear and decoupled: each joint is a second-order system $\ddot e_i + k_{d,i}\dot e_i + k_{p,i}e_i = 0$ with natural frequency $\omega_{n,i} = \sqrt{k_{p,i}}$ and damping ratio $\zeta_i = k_{d,i}/(2\sqrt{k_{p,i}})$, independent of the configuration.
+\subsubsection{Lyapunov stability}
+Take the state $(\ve,\dot\ve)$ and the candidate
+\begin{equation}
+V = \tfrac12\dot\ve^\top\dot\ve + \tfrac12\ve^\top\Kp\ve,
+\end{equation}
+which is positive definite and radially unbounded because $\Kp > 0$. Along \eqref{eq:ctc_cl},
+\begin{equation}
+\dot V = \dot\ve^\top(\ddot\ve + \Kp\ve) = -\dot\ve^\top\Kd\dot\ve \le 0 .
+\end{equation}
+$\dot V$ is only negative semidefinite, so we apply LaSalle's invariance principle: $\dot V \equiv 0$ requires $\dot\ve \equiv \mathbf{0}$, hence $\ddot\ve \equiv \mathbf{0}$, and \eqref{eq:ctc_cl} then gives $\Kp\ve = \mathbf{0}$, i.e.\ $\ve = \mathbf{0}$. The largest invariant set in $\{\dot V = 0\}$ is the origin, so $(\ve,\dot\ve) = \mathbf{0}$ is globally asymptotically stable and $\vq \to \vq_d$.
+\subsubsection{Gains and results}
+We choose the gains from the damping ratio and natural frequency of \eqref{eq:ctc_cl}, the same for every joint,
+\begin{equation}
+\begin{aligned}
+\zeta &= 1, \qquad \omega_n = 5\ \text{rad/s},\\
+\Kp &= \omega_n^2\,\mathbf{I} = 25\,\mathbf{I}, \qquad \Kd = 2\zeta\omega_n\,\mathbf{I} = 10\,\mathbf{I},
+\end{aligned}
+\end{equation}
+with $\tau_{\max} = 5$\,N\,m; Task~2 uses the same gains. Fig.~\ref{fig:task1_sim} shows the response. A critically damped second-order system with $\omega_n = 5$\,rad/s settles to 2\,\% in $5.83/\omega_n = 1.17$\,s, and joints~1 and~2 match this (1.17 and 1.02\,s) without overshoot. Joints~3 and~4 settle in 1.69 and 1.91\,s, and joint~3 overshoots by 7.6\,\%. The largest torques are $0.13$, $0.73$, $0.48$ and $0.12$\,N\,m on joints~1--4, far below the torque limit, and every error is below $2.2\times10^{-4}$\,rad after 3\,s and zero (to machine precision) at $t_f$. In continuous time \eqref{eq:ctc_cl} has no overshoot for $\zeta \ge 1$; the deviation in the simulation comes from the sampled implementation, in which the torque is computed at the start of each sample and held while the configuration, and with it the coupling through $\M$, changes. It is largest on joints~3--4, which have the smallest inertia, so that a small coupling torque produces a large acceleration.
+
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}\fig{task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_q.png}{4.5cm}\caption{Joint positions $q_i$ and $q_{d,i}$}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\fig{task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_qdot.png}{4.5cm}\caption{Joint velocities $\dot q_i$}\end{subfigure}\\[4pt]
+\begin{subfigure}[t]{0.49\textwidth}\fig{task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_e.png}{4.5cm}\caption{Tracking errors $e_i$}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\fig{task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_tau.png}{4.5cm}\caption{Control torques $\tau_i$}\end{subfigure}
+\caption{Task 1 in simulation (computed torque control), $\zeta = 1$, $\omega_n = 5$\,rad/s ($\Kp = 25\mathbf{I}$, $\Kd = 10\mathbf{I}$), $T_s = 0.01$\,s.}
+\label{fig:task1_sim}
+\end{figure*}
+
+\subsection{Task 2: Robust Dynamics-Based Control}
+\subsubsection{Controller and assumptions}
+In Task~2 the controller only knows the nominal model: $\Mh = \M(\vq;\pi)$ and $\hat{\mathbf{n}} = \mathbf{C}\dot\vq + \mathbf{G} + \mathbf{F}_v\dot\vq$, while the true inertia $\M$ differs. Following Siciliano~\cite[Sec.~8.5.3]{siciliano}, the control is
+\begin{equation}
+\begin{split}
+\vtau &= \Mh\,\mathbf{y} + \hat{\mathbf{n}},\\
+\mathbf{y} &= \ddot\vq_d + \Kd\dot\ve + \Kp\ve + \mathbf{w}.
+\end{split}
+\label{eq:rob}
+\end{equation}
+Substituting in \eqref{eq:dyn} gives $\ddot\vq = \mathbf{y} - \boldsymbol\eta$ with
+\begin{equation}
+\begin{split}
+\boldsymbol\eta &= (\mathbf{I} - \M^{-1}\Mh)\,\mathbf{y} - \M^{-1}\tilde{\mathbf{n}},\\
+\tilde{\mathbf{n}} &= \hat{\mathbf{n}} - \mathbf{n}.
+\end{split}
+\end{equation}
+With $\boldsymbol\xi = [\ve^\top\ \dot\ve^\top]^\top$, the error dynamics become
+\begin{equation}
+\begin{gathered}
+\dot{\boldsymbol\xi} = \mathbf{H}\boldsymbol\xi + \mathbf{D}(\boldsymbol\eta - \mathbf{w}),\\
+\mathbf{H} = \begin{bmatrix}\mathbf{0} & \mathbf{I}\\ -\Kp & -\Kd\end{bmatrix},\qquad
+\mathbf{D} = \begin{bmatrix}\mathbf{0}\\ \mathbf{I}\end{bmatrix}.
+\end{gathered}
+\end{equation}
+$\mathbf{H}$ is Hurwitz for $\Kp,\Kd > 0$, so for any $\mathbf{P} > 0$ the Lyapunov equation $\mathbf{H}^\top\mathbf{Q} + \mathbf{Q}\mathbf{H} = -\mathbf{P}$ has a solution $\mathbf{Q} > 0$. With $V = \boldsymbol\xi^\top\mathbf{Q}\boldsymbol\xi$ and $\mathbf{z} = \mathbf{D}^\top\mathbf{Q}\boldsymbol\xi$,
+\begin{equation}
+\dot V = -\boldsymbol\xi^\top\mathbf{P}\boldsymbol\xi + 2\mathbf{z}^\top(\boldsymbol\eta - \mathbf{w}).
+\end{equation}
+The robust term
+\begin{equation}
+\mathbf{w} = \begin{cases}\rho\,\mathbf{z}/\|\mathbf{z}\|, & \|\mathbf{z}\| \ge \varepsilon,\\ \rho\,\mathbf{z}/\varepsilon, & \|\mathbf{z}\| < \varepsilon,\end{cases}
+\label{eq:w}
+\end{equation}
+gives $2\mathbf{z}^\top(\boldsymbol\eta - \mathbf{w}) \le 2\|\mathbf{z}\|(\|\boldsymbol\eta\| - \rho) \le 0$ outside the boundary layer whenever $\rho \ge \|\boldsymbol\eta\|$, so $\dot V < 0$ there. Inside the layer the term is a high-gain linear feedback that removes the chattering of the pure switching law; the error is then uniformly ultimately bounded, with a bound that shrinks with $\varepsilon$.
+
+The design rests on the assumptions of~\cite{siciliano}: (8.72) the desired acceleration is bounded, $\sup\|\ddot\vq_d\| \le Q_M$ (here $Q_M = 0$); (8.73) $\|\mathbf{I} - \M^{-1}\Mh\| \le \alpha < 1$; (8.74) $\|\tilde{\mathbf{n}}\| \le \Phi$; (8.75) $\M(\vq) > 0$ with bounded inverse, $\|\M^{-1}\| \le B_M$; and $\vq$, $\dot\vq$ are measured and $\vtau$ applied exactly. Under these, $\rho \ge \|\boldsymbol\eta\|$ is guaranteed by (8.87),
+\begin{equation}
+\rho \ge \frac{1}{1-\alpha}\big(\alpha Q_M + \alpha\|\mathbf{K}\|\,\|\boldsymbol\xi\| + B_M\Phi\big),
+\label{eq:rho}
+\end{equation}
+with $\mathbf{K} = [\Kp\ \Kd]$.
+\subsubsection{Uncertainty model and parameter choice}
+The simulated plant uses $\M_{\text{true}} = (1+\delta)\Mh$ with $\delta = 1$, a 100\,\% inertia error on the likely side (a real arm heavier than its model), while $\mathbf{C}$, $\mathbf{G}$ and $\mathbf{F}_v$ are unchanged, so $\Phi = 0$. Then $\mathbf{I} - \M^{-1}\Mh = \tfrac{\delta}{1+\delta}\mathbf{I}$ and $\alpha = 0.5 < 1$, as (8.73) requires. With $\Kp = 25\mathbf{I}$, $\Kd = 10\mathbf{I}$ ($\omega_n = 5$\,rad/s, $\zeta = 1$), $Q_M = \Phi = 0$, and \eqref{eq:rho} evaluated at $t = 0$ where $\dot\ve = \mathbf{0}$, $\rho = \tfrac{\alpha}{1-\alpha}\|\Kp\ve(0)\| = 25 \times 0.652 = 16.3$\,rad/s$^2$.
+
+The weight $\mathbf{P}$ shapes the sliding variable $\mathbf{z} = \mathbf{Q}_{21}\ve + \mathbf{Q}_{22}\dot\ve$: on $\mathbf{z} = \mathbf{0}$ the error obeys $\dot\ve = -\mathbf{Q}_{22}^{-1}\mathbf{Q}_{21}\ve$. With $\mathbf{P} = \mathbf{I}$ this rate is only $0.385$\,s$^{-1}$ (time constant 2.6\,s), and the in-layer gain $\rho\,q_{22}/\varepsilon$ was so large that $\Kd T_s \approx 5$ and the torque chattered. $\mathbf{P} = \mathrm{blkdiag}(\mathbf{I}, 0.04\,\mathbf{I})$ gives a rate of 5\,s$^{-1}$. Inside the layer, \eqref{eq:w} adds $\rho\,q_{21}/\varepsilon$ to $\Kp$ and $\rho\,q_{22}/\varepsilon$ to $\Kd$. In sampled time, the velocity error then evolves as $\dot e_{k+1} \approx (1 - k_{d,\text{eff}}T_s)\,\dot e_k$, which rings (changes sign every sample) once $k_{d,\text{eff}}T_s \ge 1$. Requiring $k_{d,\text{eff}}T_s < 1$ gives the lower bound
+\begin{equation}
+\varepsilon \ge \frac{\rho\,q_{22}\,T_s}{1 - k_d T_s},
+\label{eq:jury}
+\end{equation}
+and we use $\varepsilon = 8.7\times10^{-4}$, 20\,\% above it.
+\subsubsection{Results}
+We simulate the robust controller and, for comparison, the computed torque controller with the same gains on the same mismatched plant. Fig.~\ref{fig:task2_sim} shows the robust response, and Fig.~\ref{fig:task2_sim_z} the sliding variable. Starting from $\|\mathbf{z}(0)\| = 0.013$, the robust term saturates at $\|\mathbf{w}\| = \rho$ until $\mathbf{z}$ enters the boundary layer at $t = 0.21$\,s; it then stays inside, and $\|\mathbf{z}\|$ decays to $10^{-18}$ without chattering. All joints settle (2\,\%) in 0.82--0.94\,s without overshoot, the largest torques are $0.26$, $0.88$, $0.52$ and $0.14$\,N\,m, and the final errors are zero to machine precision.
+
+Without the robust term, the inertia error halves the effective gains of \eqref{eq:ctc_cl}: for $\delta = 1$ the true closed loop is $\ddot\ve + \tfrac12\Kd\dot\ve + \tfrac12\Kp\ve = \mathbf{0}$, i.e.\ $\omega_n = 3.5$\,rad/s and $\zeta = 0.71$ instead of 5\,rad/s and 1. The computed torque controller on the same plant matches this prediction: it overshoots by 4.3, 6.1, 14.2 and 3.4\,\% (4.3\,\% is the value for $\zeta = 0.71$; joint~3 adds the zero-order-hold effect) and settles in 1.7--3.0\,s. The robust controller removes the overshoot and settles about twice as fast, and its RMSE is 19--21\,\% lower on every joint:
+\begin{equation}
+\begin{aligned}
+\text{robust:}\quad &[\,0.056,\ 0.064,\ 0.029,\ 0.019\,]\ \text{rad},\\
+\text{CTC:}\quad &[\,0.069,\ 0.079,\ 0.037,\ 0.024\,]\ \text{rad}.
+\end{aligned}
+\end{equation} It is also faster than the nominal design ($5.83/\omega_n = 1.17$\,s), because inside the layer $\mathbf{w}$ adds to the PD gains.
+
+\begin{figure}[!t]
+\centering
+\fig{task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_z.png}{3cm}
+\caption{Task 2 in simulation: $\|\mathbf{z}\|$ against the boundary layer $\varepsilon$.}
+\label{fig:task2_sim_z}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}\fig{task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_q.png}{4.5cm}\caption{Joint positions $q_i$ and $q_{d,i}$}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\fig{task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_qdot.png}{4.5cm}\caption{Joint velocities $\dot q_i$}\end{subfigure}\\[4pt]
+\begin{subfigure}[t]{0.49\textwidth}\fig{task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_e.png}{4.5cm}\caption{Tracking errors $e_i$}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\fig{task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_tau.png}{4.5cm}\caption{Control torques $\tau_i$}\end{subfigure}
+\caption{Task 2 in simulation (robust control) on the plant $\M_{\text{true}} = 2\Mh$ ($\delta = 1$), $\Kp = 25\mathbf{I}$, $\Kd = 10\mathbf{I}$, $\rho = 16.3$, $\varepsilon = 8.7\times10^{-4}$, $T_s = 0.01$\,s.}
+\label{fig:task2_sim}
+\end{figure*}
+
+% =====================================================================
+\section{Real-World Experiments}
+
+\subsection{Setup and Protocol}
+\label{sec:setup}
+Each run follows the protocol of the specification. The arm is moved to $\vq(0)$ in position mode (3\,s profile), and the motors are switched to current mode and immediately commanded the model gravity torque $\mathbf{G}(\vq(0))$, which holds the arm until the control loop starts. Table~\ref{tab:q0} lists the measured initial configuration of each run. The control loop then runs for $t_f = 10$\,s with the same controller implementations as in simulation, fed at every sample with the measured joint positions and the joint velocities reported by the servos. A busy-wait timer holds the loop at a fixed $T_s = 0.01$\,s; the reading is inside the timed sample and the achieved period is logged at every step. With the USB serial latency timer set to 1\,ms (the default 16\,ms gives about 50\,ms per sample, and the setting returns to 16\,ms whenever the adapter is re-plugged), the achieved rate is 100.0\,Hz: 99.9\,\% of the samples last 10.0\,ms and the longest lasts 12\,ms. The time, measured positions, velocities and currents, and the commanded torques are logged for each run.
+
+For safety, the commanded torques are saturated at $\pm1.5$\,N\,m, and the run stops if a joint comes within $10^\circ$ of its limit, if any $|e_i| > 1$\,rad, or if a reading is invalid. At the end of every run, joints~2--4 are held with the model gravity torque and joint~1 with zero torque (it carries no gravity, and a leftover torque would spin the base) until the motors are back in position mode.
+
+The controllers on the robot use the same laws as in simulation, with three hardware changes derived in Section~\ref{sec:retune}: retuned gains, a Coulomb friction compensation added to the torque,
+\begin{equation}
+\vtau \leftarrow \vtau + \hat{\mathbf{F}}_c \odot \tanh(\ve/e_0),
+\label{eq:fc}
+\end{equation}
+with $e_0 = 0.01$\,rad, and a viscous term in $\mathbf{n}$ at half its identified value, $\mathbf{F}_v = 0.5\,\mathrm{diag}(\pi_f)$. The gains of each joint are set from a damping ratio $\zeta_i$ and a natural frequency $\omega_{n,i}$,
+\begin{equation}
+k_{p,i} = \omega_{n,i}^2, \qquad k_{d,i} = 2\,\zeta_i\,\omega_{n,i}.
+\label{eq:zw}
+\end{equation}
+The parameters used on the robot are
+\begin{equation}
+\begin{aligned}
+\boldsymbol\zeta &= [\,0.6,\ 1.4,\ 1.3,\ 1\,],\\
+\boldsymbol\omega_n &= [\,5,\ 7.75,\ 8.9,\ 6.32\,]\ \text{rad/s},\\
+\Kp &= \mathrm{diag}(25,\ 60.1,\ 79.2,\ 39.9),\\
+\Kd &= \mathrm{diag}(6,\ 21.7,\ 23.1,\ 12.6),\\
+\hat{\mathbf{F}}_c &= [\,0.03,\ 0.17,\ 0.16,\ 0.08\,]^\top\ \text{N\,m},\\
+\rho &= 16.3, \qquad \varepsilon = 0.0075,\\
+\mathbf{P} &= \mathrm{blkdiag}\big(\mathrm{diag}(0.02,1,1,1),\\
+&\qquad\qquad 10^{-3}\,\mathrm{diag}(0.01,1,1,1)\big),
+\end{aligned}
+\end{equation}
+with $\Kp$, $\Kd$, $\hat{\mathbf{F}}_c$ and the viscous term shared by both controllers and $\rho$, $\varepsilon$, $\mathbf{P}$ used by the robust one. Inside the boundary layer, the robust term adds
+\begin{equation}
+\begin{aligned}
+\Delta\Kp &= \mathrm{diag}(0.9,\ 18.1,\ 13.7,\ 27.2),\\
+\Delta\Kd &= \mathrm{diag}(0.15,\ 0.88,\ 0.64,\ 2.25),
+\end{aligned}
+\end{equation}
+and \eqref{eq:jury} requires only $\varepsilon \ge 1.9\times10^{-4}$.
+
+\begin{table}[!t]
+\centering
+\caption{Measured initial configuration of each run [deg]}
+\label{tab:q0}
+\begin{tabular}{lcccc}
+\toprule
+Run & $q_1$ & $q_2$ & $q_3$ & $q_4$\\
+\midrule
+Task 1 & 5.80 & 6.33 & 7.12 & 0.35\\
+Task 2 & 5.80 & 6.33 & 7.21 & 0.26\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Task 1 on the Robot}
+Fig.~\ref{fig:task1_robot} shows the computed torque controller on the robot; the corresponding simulation is Fig.~\ref{fig:task1_sim}, with the simulation gains, since the gains were retuned for the hardware (Section~\ref{sec:retune}). Every joint reaches the set point and is at rest after 1.03\,s, no torque saturates (the largest is $-1.09$\,N\,m on joint~2), and the loop holds 100\,Hz throughout. Joints~1 and~2 settle (5\,\%) in 0.67 and 0.54\,s with 3 and 12\,\% overshoot and end 0.1 and 0.3\,mrad from the target, i.e.\ within one encoder count (1.5\,mrad). Joint~3 overshoots by 55\,\% (peak $22.7^\circ$ against $17.2^\circ$), settles in 0.63\,s and stops 7.0\,mrad short; joint~4 overshoots by 16\,\% and comes to rest 7.3\,mrad short after 0.6\,s. Table~\ref{tab:rmse} lists the RMSE and final errors. The torques obtained from the measured currents follow the commanded torques on all joints (Fig.~\ref{fig:task1_robot}d), within 0.003--0.014\,N\,m RMS after the first 0.5\,s, so the current loop delivers the commanded torque.
+
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}\fig{task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_q.png}{4.5cm}\caption{Joint positions $q_i$ and $q_{d,i}$}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\fig{task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_qdot.png}{4.5cm}\caption{Joint velocities $\dot q_i$}\end{subfigure}\\[4pt]
+\begin{subfigure}[t]{0.49\textwidth}\fig{task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_e.png}{4.5cm}\caption{Tracking errors $e_i$}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\fig{task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_tau.png}{4.5cm}\caption{Commanded torques and torques from the measured currents}\end{subfigure}
+\caption{Task 1 on the robot: computed torque control with the gains \eqref{eq:zw}, Coulomb and half viscous compensation, raw velocity reading.}
+\label{fig:task1_robot}
+\end{figure*}
+
+\subsection{Task 2 on the Robot}
+Fig.~\ref{fig:task2_robot} shows the robust controller on the robot, with the same gains, friction compensation and model as Task~1; the corresponding simulation, with the simulation gains, is Fig.~\ref{fig:task2_sim}. The sliding variable starts at $\|\mathbf{z}(0)\| = 0.0044$, as predicted, and never exceeds it ($\varepsilon = 0.0075$, Fig.~\ref{fig:task2_z}); after 1\,s it stays at about $6\times10^{-5}$, set by the residual errors in the friction band. The robust term is therefore the linear in-layer feedback throughout, with peaks of $0.35$, $8.3$, $2.4$ and $4.9$\,rad/s$^2$ on joints~1--4 during the approach. All joints settle (5\,\%) in 0.51--0.68\,s and are at rest after 1.0\,s, with 2, 10, 39 and 46\,\% overshoot. Joints~1 and~2 end 0.1 and 0.3\,mrad from the target, as in Task~1, joint~3 stops 2.4\,mrad short and joint~4 4.3\,mrad short. No torque saturates (the largest is $-1.20$\,N\,m on joint~2) and no oscillation appears.
+
+\begin{figure}[!t]
+\centering
+\fig{task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002505_z.png}{3cm}
+\caption{Task 2 on the robot: $\|\mathbf{z}\|$ against the boundary layer $\varepsilon$.}
+\label{fig:task2_z}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}\fig{task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002505_q.png}{4.5cm}\caption{Joint positions $q_i$ and $q_{d,i}$}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\fig{task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002505_qdot.png}{4.5cm}\caption{Joint velocities $\dot q_i$}\end{subfigure}\\[4pt]
+\begin{subfigure}[t]{0.49\textwidth}\fig{task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002505_e.png}{4.5cm}\caption{Tracking errors $e_i$}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\fig{task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002505_tau.png}{4.5cm}\caption{Commanded torques and torques from the measured currents}\end{subfigure}
+\caption{Task 2 on the robot: robust control, $\rho = 16.3$, $\varepsilon = 0.0075$, same gains and friction compensation as Task~1, raw velocity reading.}
+\label{fig:task2_robot}
+\end{figure*}
+
+% =====================================================================
+\section{Analysis and Discussion}
+
+\begin{table}[!t]
+\centering
+\caption{RMSE and final tracking error [rad], simulation vs robot}
+\label{tab:rmse}
+\begin{tabular}{llcccc}
+\toprule
+ & & $j_1$ & $j_2$ & $j_3$ & $j_4$\\
+\midrule
+\multicolumn{6}{l}{\emph{RMSE}}\\
+CTC & sim$^\ast$ & 0.0633 & 0.0717 & 0.0343 & 0.0223\\
+CTC & robot & 0.0592 & 0.0554 & 0.0267 & 0.0217\\
+Robust & sim$^\ast$ & 0.0562 & 0.0637 & 0.0294 & 0.0189\\
+Robust & robot & 0.0587 & 0.0520 & 0.0241 & 0.0209\\
+\midrule
+\multicolumn{6}{l}{\emph{Final error $e_i(t_f)$}}\\
+CTC & sim$^\ast$ & 0 & 0 & 0 & 0\\
+CTC & robot & $-$0.0001 & $-$0.0003 & 0.0070 & 0.0073\\
+Robust & sim$^\ast$ & 0 & 0 & 0 & 0\\
+Robust & robot & $-$0.0001 & $-$0.0003 & 0.0024 & 0.0043\\
+\bottomrule
+\end{tabular}
+
+\smallskip\footnotesize$^\ast$Simulation gains $\Kp = 25\mathbf{I}$, $\Kd = 10\mathbf{I}$ ($\zeta = 1$, $\omega_n = 5$\,rad/s); CTC on the nominal plant, robust on $\M_{\text{true}} = 2\Mh$. The robot gains were retuned for the hardware (Section~\ref{sec:retune}).
+\end{table}
+
+\subsection{Tracking Accuracy: Simulation vs Robot}
+In simulation, both controllers reach zero final error, and the RMSE values in Table~\ref{tab:rmse} are those of the transient alone (the simulations use other gains than the robot, see the table note). On the robot, the RMSE is dominated by the first second (the approach from $\vq(0)$), so it reflects the transient more than the final accuracy, while the final error reflects friction. In simulation the final errors are zero, since the simulated plant has no static friction. On the robot the joints stop wherever, close to the set point, the PD torque plus the Coulomb compensation no longer exceeds the static friction. Joints~1 and~2 end within one encoder count of the target with both controllers; joints~3 and~4 stop 2.4--7.3\,mrad short, inside the static-friction dead band derived in Section~\ref{sec:retune}, and where they stop inside it varies from run to run.
+
+\subsection{Computed Torque vs Robust Control on the Robot}
+With the same gains, model and friction compensation, the two controllers performed almost identically (Table~\ref{tab:rmse}): joints~1 and~2 reached the same final errors (0.1 and 0.3\,mrad) and RMSE within 6\,\%. The robust controller was somewhat better on joint~3 (RMSE 0.024 against 0.027\,rad, final error 2.4 against 7.0\,mrad) and ended joint~4 closer (4.3 against 7.3\,mrad), but overshot joint~4 more (46 against 16\,\%). Since $\|\mathbf{z}\| < \varepsilon$ throughout, $\mathbf{w}$ acts as additional proportional and derivative gain ($+18$ on $k_{p,2}$, $+14$ on $k_{p,3}$, $+27$ on $k_{p,4}$). The extra stiffness narrows the friction dead band of joint~3 and explains its smaller offset, and on joint~4, whose inertia is the smallest, the extra $k_p$ explains the larger overshoot. With one run per controller, part of the joint~3 difference is run-to-run scatter, since the stop can fall anywhere inside the dead band. The two controllers differ only by $\mathbf{w}$, which compensates the uncertainty of $\M$; the dominant model error on the robot is, however, friction, which enters $\tilde{\mathbf{n}}$ and is outside the inertia-mismatch design ($\Phi = 0$ in \eqref{eq:rho}). Without Coulomb compensation, both controllers stalled identically (final $e_2 \approx -0.27$\,rad), because $\mathbf{w}$, sized for the inertia error, is far below the 0.17\,N\,m static friction of joint~2. The approximate torque-to-current mapping ($I = 0.57\,\tau$) is consistent with the datasheet, and the measured current tracks the command within one sample, so a scale error in it would mainly rescale the identified parameters, which were obtained with the same mapping; its resolution (one current tick of 2.69\,mA is 0.0047\,N\,m) limits how finely joint~4 can be commanded near the target.
+
+\subsection{Other Differences Between Simulation and Experiment}
+The achieved sample time matches $T_s = 0.01$\,s (100.0\,Hz, longest sample 12\,ms). With the latency timer at its default of 16\,ms the loop runs at about 20\,Hz, too slow for these gains: in one run in which the setting had reset after a re-plug, joints~2--4 entered a slow oscillation of about $\pm30^\circ$ and the joint-limit stop ended the run after 8.4\,s. The main delays are elsewhere. The commanded current reaches the motor one sample later, and the velocity reported by the servos lags the derivative of the measured position by about 5 samples (50\,ms). This delay acts on the net velocity feedback $\hat M_{ii}k_{d,i} - 0.5 f_{v,i}$ and limits it: without the viscous term, $k_{d,2} \ge 18$ (0.26\,N\,m\,s/rad) produced a 7--8\,Hz oscillation, and on joint~1 the limit is about 0.06\,N\,m\,s/rad. The final gains keep it at 0.05, 0.21 and 0.12\,N\,m\,s/rad on joints~1--3. A velocity estimated from position differences (low-passed at 10\,Hz) removes most of this lag: in a pair of runs with the same gains and model, it gave final errors of 27 and 5.8\,mrad on joints~3--4 (RMSE 0.032 and 0.019\,rad) against 44 and 26\,mrad with the raw reading, at the price of torque ripple from encoder-count dither. We kept the raw reading, as the specification requires. Finally, the simulator has no static friction, so the stops of joints~3--4 inside the friction band have no counterpart in simulation.
+
+\subsection{Gain Retuning on the Robot}
+\label{sec:retune}The simulation gains could not be used directly, and we retuned on the robot in steps. Each run was judged from the error plots (whether each joint reached the set point and how far from it it stopped), the torque plots (saturation, buzzing or oscillation) and the logged sample time.
+
+\emph{1) Stiffness.} With $\Kp = 25\mathbf{I}$, $\Kd = 10\mathbf{I}$, joint~1 converged but joints~2--4 stalled on static friction: near the set point the PD torque $\M\Kp\ve$ is small, and on joint~2 the contributions of the joint~2 and joint~3 errors cancel through the coupling term $M_{23}$. Raising $\Kd$ was limited by the 7--8\,Hz oscillation from the velocity delay, so we raised $k_p$ on joints~2--4 to 60, 60 and 40 with $\Kd = \mathrm{diag}(6,11,11,10)$, keeping every $k_p < 80$ (above that the response was too aggressive for the arm).
+
+\emph{2) Coulomb compensation.} We added \eqref{eq:fc}, with its direction taken from the error, not the velocity, so that it also acts from standstill; a velocity-based direction cancelled the friction only during motion, and joints~2--3 hunted at about 2\,Hz. With $\hat{\mathbf{F}}_c = [0.01\ 0.17\ 0.13\ 0.08]$\,N\,m from the friction refit (Section~\ref{sec:model}), the joints reached the set point within 0.8\,s, but joints~1 and~3 stopped 23 and 33--113\,mrad short. Raising $\hat F_{c,1}$ to the identified 0.03\,N\,m and $\hat F_{c,3}$ to 0.16\,N\,m reduced these offsets to 1.5 and 18\,mrad.
+
+\emph{3) Viscous term.} With the full identified $\pi_f$ in $\mathbf{n}$, joint~2 overshot to $-77^\circ$ and hit the joint-limit stop within 0.5\,s. The term $+\mathbf{F}_v\dot\vq$ pushes along the motion; since the real arm has little viscous friction (the identified $\pi_f$ mostly stands in for Coulomb friction), it cancels part of the controller's damping. With the viscous term scaled by $s_v$, each joint follows approximately
+\begin{equation}
+\ddot e_i + \Big(k_{d,i} - \frac{s_v f_{v,i}}{\hat M_{ii}}\Big)\dot e_i + k_{p,i}\,e_i = 0,
+\label{eq:zeff}
+\end{equation}
+so the effective damping ratio is $\zeta_{\text{eff}} = (k_d - s_v f_v/\hat M_{ii})/(2\omega_n)$. At full scale $f_{v,2}/\hat M_{22} = 13.4$ exceeds $k_{d,2} = 11$, i.e.\ joint~2 had negative damping. At half scale, $s_v = 0.5$, the runs were stable, but joints~2 and~3 overshot by 40 and 26\,\%, close to the 40 and 31\,\% that \eqref{eq:zeff} predicts ($\zeta_{\text{eff}} = 0.28$ and 0.35).
+
+\emph{4) Design from $\zeta$ and $\omega_n$.} We then set the gains with \eqref{eq:zw}, keeping $\omega_n$ (the stiffness needed against friction) and choosing $\zeta$ so that $\zeta_{\text{eff}} \approx 1$: $\zeta = 1.4$ on joint~2 and 1.3 on joint~3 give $\zeta_{\text{eff}} = 0.97$ and 0.98, and $\zeta = 1$ on joint~4, which has no viscous term. Joint~1 keeps $\zeta = 0.6$: it overshoots by only 2--3\,\%, as its friction adds damping, and a larger $k_{d,1}$ exceeds its delay limit. As $\zeta_{\text{eff},2}$ was raised from 0.28 to 0.57 and then 0.97, the overshoot of joint~2 fell from 46 to 28 and then 12\,\%.
+
+\emph{5) Joint~3 offset.} Raising $k_{d,3}$ from 11 to 23 changed neither the overshoot of joint~3 (37--59\,\%), which comes from the Coulomb push during the approach (0.16\,N\,m against a sliding friction of about 0.11\,N\,m) and from the coupling to joint~2, nor its final offset. With PD control and Coulomb compensation, the joint stays stuck while the push is below the static friction $F_s$, i.e.\ anywhere in the dead band
+\begin{equation}
+|e_3| \lesssim \frac{F_s - \hat F_{c,3}}{\hat M_{33}\,k_{p,3}}.
+\label{eq:deadband}
+\end{equation}
+Since $\hat M_{33} = 0.0071$\,kg\,m$^2$, the PD torque grows by only 0.43\,N\,m/rad at $k_{p,3} = 60$, i.e.\ the band is 23\,mrad wide per 0.01\,N\,m of friction gap, and runs with the same $k_{p,3}$ and $\hat F_{c,3}$ stopped between 5.5 and 50\,mrad short. Raising $\omega_{n,3}$ to 8.9\,rad/s ($k_{p,3} = 79.2$, at the cap) narrows the band by 24\,\% to 18\,mrad per 0.01\,N\,m, and the final runs stop 7.0 and 2.4\,mrad short. Within the PD structure of the two laws, \eqref{eq:deadband} sets the remaining offset.
+
+For the robust controller we kept $\rho = 16.3$ and chose $\mathbf{P}$ and $\varepsilon$ for the hardware. $\mathbf{P}$ was scaled so that the gains added inside the boundary layer stay moderate (at most $+27$ on $k_p$ and $+2.3$ on $k_d$, so that $k_{d,\text{eff}}T_s \le 0.24$), with a small weight on joint~1, which converged without help. $\varepsilon = 0.0075$ lies above the initial $\|\mathbf{z}(0)\| = 0.0044$, so the robust term never enters its switching region and cannot chatter, and far above the bound \eqref{eq:jury}.
+
+\subsection{Model and Mapping Improvements}
+\label{sec:model}Two changes to the identification of Section~\ref{sec:sysid} were needed on our robot. At the default USB latency of 16\,ms the data are sampled at about 0.086\,s while the scripts assume 0.04\,s; this makes the estimated accelerations about 2.15 times too large and the identified inertias too small. We therefore set the latency timer to 1\,ms, after which every sample lasts the assumed 0.04\,s, and logged the measured time of each reading so that the differentiation uses the true sample time. In the identified model, the viscous coefficients of joints~1 and~4 are zero, which also keeps the simulated plant non-stiff: the fastest friction mode, $\max|\lambda(\M^{-1}\mathbf{F}_v)| = 122$\,s$^{-1}$, gives $h\lambda = 1.2$ for one RK4 step of 0.01\,s, inside the stability region (a fit with larger viscous coefficients, at 812\,s$^{-1}$, made the single-step simulation diverge). The residual of the fit is dominated by Coulomb friction: refitting the identification data with a Coulomb term gives $F_c \approx 0.03$, $0.16$, $0.11$ and $0.05$\,N\,m on joints~1--4 and drives the viscous coefficients of joints~2--3 to zero or negative, so the identified $\pi_f$ mostly stands in for Coulomb friction. This is the basis of the initial $\hat{\mathbf{F}}_c$ in \eqref{eq:fc} (joint~4 raised to 0.08\,N\,m for a small gravity offset); joints~1 and~3 were raised later (Section~\ref{sec:retune}). Its effect is decisive: without it, both controllers stall at final errors of $0.01$, $-0.27$, $0.16$ and $0.15$\,rad, and with it the final errors drop to a few hundredths of a radian. We checked the torque-to-current mapping against the measured currents and kept it unchanged.
+
+% =====================================================================
+\section{Bonus Tasks}
+
+\subsection{Bonus Task 1: Workspace Control}
+\TODO{to be written.}
+
+\subsection{Bonus Task 2: Admittance Control}
+\TODO{to be written.}
+
+\subsection{Bonus Task 3: Impedance Control}
+\label{sec:imp}
+\subsubsection{Control law}
+With $\mathbf{J}_a$ nonsingular and
+\begin{equation}
+\begin{aligned}
+\mathbf{x} &= \begin{bmatrix}\mathbf{p}\\ \phi\end{bmatrix}, \qquad \dot{\mathbf{x}} = \mathbf{J}_a\dot\vq,\\
+\mathbf{F}_{ext} &= \begin{bmatrix}\mathbf{f}_{ext}\\ 0\end{bmatrix},
+\end{aligned}
+\end{equation}
+the joint dynamics with the end-effector force,
+\begin{equation}
+\M\ddot\vq + \mathbf{C}\dot\vq + \mathbf{G} + \mathbf{F}_v\dot\vq = \vtau + \mathbf{J}_a^\top\mathbf{F}_{ext},
+\end{equation}
+become in workspace coordinates
+\begin{equation}
+\begin{aligned}
+\tilde\M\ddot{\mathbf{x}} + \tilde{\mathbf{C}}\dot{\mathbf{x}} + \tilde{\mathbf{N}} &= \mathbf{F} + \mathbf{F}_{ext}, \qquad \vtau = \mathbf{J}_a^\top\mathbf{F},\\
+\tilde\M &= \mathbf{J}_a^{-\top}\M\mathbf{J}_a^{-1},\\
+\tilde{\mathbf{C}} &= \mathbf{J}_a^{-\top}\big(\mathbf{C} - \M\mathbf{J}_a^{-1}\dot{\mathbf{J}}_a\big)\mathbf{J}_a^{-1},\\
+\tilde{\mathbf{N}} &= \mathbf{J}_a^{-\top}\big(\mathbf{G} + \mathbf{F}_v\dot\vq\big).
+\end{aligned}
+\label{eq:imp_ws}
+\end{equation}
+With $\ve = \mathbf{x}_d - \mathbf{x}$, the impedance controller uses only $\vq$ and $\dot\vq$, never $\mathbf{f}_{ext}$:
+\begin{equation}
+\mathbf{F} = \tilde\M\ddot{\mathbf{x}}_d + \tilde{\mathbf{C}}\dot{\mathbf{x}}_d + \tilde{\mathbf{N}} + \mathbf{D}\dot\ve + \mathbf{K}\ve,
+\label{eq:imp_law}
+\end{equation}
+with
+\begin{equation}
+\begin{aligned}
+\mathbf{K} &= \mathrm{diag}(100,\,100,\,100,\,1),\\
+\mathbf{D} &= \mathrm{diag}(2,\,2,\,2,\,0.01),
+\end{aligned}
+\end{equation}
+in N/m and N\,s/m on $\mathbf{p}$ and N\,m/rad and N\,m\,s/rad on $\phi$. Unlike the workspace computed torque law, \eqref{eq:imp_law} does not cancel $\tilde\M$: it uses $\tilde{\mathbf{C}}\dot{\mathbf{x}}_d$ instead of $\tilde{\mathbf{C}}\dot{\mathbf{x}}$, and keeps the robot's own apparent inertia.
+\subsubsection{Closed-loop dynamics}
+Substituting \eqref{eq:imp_law} in \eqref{eq:imp_ws} gives
+\begin{equation}
+\tilde\M\ddot\ve + (\tilde{\mathbf{C}} + \mathbf{D})\dot\ve + \mathbf{K}\ve = -\mathbf{F}_{ext},
+\label{eq:imp_cl}
+\end{equation}
+or, with the deviation $\tilde{\mathbf{x}} = -\ve$ (so $\tilde{\mathbf{p}} = \mathbf{p} - \mathbf{p}_d$),
+\begin{equation}
+\tilde\M\ddot{\tilde{\mathbf{x}}} + (\tilde{\mathbf{C}} + \mathbf{D})\dot{\tilde{\mathbf{x}}} + \mathbf{K}\tilde{\mathbf{x}} = \mathbf{F}_{ext}:
+\end{equation}
+the end effector responds to $\mathbf{f}_{ext}$ like the inertia $\tilde\M(\vq)$ attached to $\mathbf{x}_d$ through the spring $\mathbf{K}$ and the damper $\mathbf{D}$. For $\mathbf{f}_{ext} = \mathbf{0}$ the unique equilibrium is $\ve = \mathbf{0}$, so the law tracks $\mathbf{x}_d(t)$.
+\subsubsection{Lyapunov stability}
+For $\mathbf{f}_{ext} = \mathbf{0}$ and a constant $\mathbf{x}_d$, take
+\begin{equation}
+V = \tfrac12\dot\ve^\top\tilde\M(\vq)\dot\ve + \tfrac12\ve^\top\mathbf{K}\ve,
+\end{equation}
+which is positive definite because $\tilde\M > 0$ away from singularities and $\mathbf{K} > 0$. Along \eqref{eq:imp_cl},
+\begin{equation}
+\begin{aligned}
+\dot V &= \dot\ve^\top\tilde\M\ddot\ve + \tfrac12\dot\ve^\top\dot{\tilde\M}\dot\ve + \ve^\top\mathbf{K}\dot\ve\\
+&= -\dot\ve^\top\mathbf{D}\dot\ve + \tfrac12\dot\ve^\top\big(\dot{\tilde\M} - 2\tilde{\mathbf{C}}\big)\dot\ve
+= -\dot\ve^\top\mathbf{D}\dot\ve \le 0,
+\end{aligned}
+\end{equation}
+since
+\begin{equation}
+\begin{aligned}
+\dot{\tilde\M} - 2\tilde{\mathbf{C}} &= \mathbf{J}_a^{-\top}\big(\dot\M - 2\mathbf{C}\big)\mathbf{J}_a^{-1} + \mathbf{A} - \mathbf{A}^\top,\\
+\mathbf{A} &= \tilde\M\,\mathbf{J}_a^{-1}\dot{\mathbf{J}}_a\mathbf{J}_a^{-1},
+\end{aligned}
+\end{equation}
+is skew-symmetric. $\dot V = 0$ only for $\dot\ve = \mathbf{0}$; then $\ddot\ve = \mathbf{0}$ and \eqref{eq:imp_cl} gives $\mathbf{K}\ve = \mathbf{0}$. By LaSalle's invariance principle $\mathbf{x} = \mathbf{x}_d$ is asymptotically stable, within the region where $\mathbf{J}_a$ stays nonsingular. For constant $\mathbf{x}_d$, \eqref{eq:imp_law} reduces to
+\begin{equation}
+\vtau = \mathbf{G} + \mathbf{F}_v\dot\vq + \mathbf{J}_a^\top\big(\mathbf{K}\ve - \mathbf{D}\mathbf{J}_a\dot\vq\big),
+\end{equation}
+the PD control with gravity compensation of \cite[Sec.~8.6.2]{siciliano}.
+\subsubsection{Steady-state predictions}
+In Scenario A, $\mathbf{x}_d$ is constant and the push $\mathbf{f}_{ext} = [0\ 0\ {-2}]^\top$\,N is constant, so at rest \eqref{eq:imp_cl} gives $\mathbf{K}\tilde{\mathbf{x}} = \mathbf{F}_{ext}$:
+\begin{equation}
+\tilde{\mathbf{p}}_{ss} = \mathbf{K}_p^{-1}\mathbf{f}_{ext} = [0\ \ 0\ \ {-0.020}]^\top\ \text{m}, \qquad \tilde\phi_{ss} = 0,
+\label{eq:imp_ss}
+\end{equation}
+where $\mathbf{K}_p = 100\,\mathbf{I}_3$. In Scenario B, when the desired position lies $d = 0.02$\,m inside the wall, the controller spring and the wall act in series along $y$. With the penetration $\delta = p_y - 0.03$, the force balance $K(d - \delta) = k_e\delta$ gives
+\begin{equation}
+\begin{aligned}
+\delta &= \frac{K\,d}{K + k_e} = 1.82\ \text{mm},\\
+f_c &= k_e\,\delta = \frac{K\,k_e}{K + k_e}\,d = 1.82\ \text{N},
+\end{aligned}
+\label{eq:imp_contact}
+\end{equation}
+so the soft controller spring sets the contact force and the end effector stops almost at the wall.
+\subsubsection{Friction compensation}
+The law \eqref{eq:imp_law} includes $\mathbf{F}_v\dot\vq$ in $\tilde{\mathbf{N}}$ (compensated). If it is left out, the plant friction stays in \eqref{eq:imp_cl} as an extra damper
+\begin{equation}
+\begin{aligned}
+\tilde{\mathbf{D}}_v &= \mathbf{J}_a^{-\top}\mathbf{F}_v\mathbf{J}_a^{-1},\\
+\mathrm{diag}\,\tilde{\mathbf{D}}_v(\vq_d)\big|_{xyz} &= (11.3,\ 3.4,\ 5.7)\ \text{N\,s/m},
+\end{aligned}
+\end{equation}
+larger than $\mathbf{D}$. $V$ above still decreases, so stability is kept, and since the friction vanishes at rest, \eqref{eq:imp_ss} and \eqref{eq:imp_contact} are unchanged. The difference is in the transients and in tracking: the uncompensated damper also acts on the motion along the circle. We simulated both cases.
+\subsubsection{Simulation results}
+Fig.~\ref{fig:imp_A} shows Scenario A. The end effector holds $\mathbf{x}_d$ until the push, then drops to $-26.8$\,mm at $t = 2.27$\,s (34\,\% beyond the steady state, as expected for the lightly damped spring--inertia system with $\mathbf{D} = 2$) and settles at $\tilde{\mathbf{p}} = [-0.003\ \ {-0.002}\ \ {-19.97}]$\,mm over $5 \le t < 6$\,s, against $-20.0$\,mm from \eqref{eq:imp_ss}. After the push it returns to within 0.13\,mm of $\mathbf{p}_d$. The pitch deviates by at most 0.11\,rad, and the largest torque is 1.16\,N\,m. Fig.~\ref{fig:imp_B} shows Scenario B. While the circle is inside the wall, the end effector slides along it (Fig.~\ref{fig:imp_B}d); the largest penetration is 1.82\,mm with a peak contact force of 1.82\,N, as predicted by \eqref{eq:imp_contact}, and at the top of the second revolution ($t = 6.25$\,s, $d = 0.02$\,m) the force is 1.78\,N. Away from the wall, the position RMSE over $7.5 \le t \le 10$\,s is 0.33\,mm, and the largest torque is 0.57\,N\,m. Without friction compensation (Fig.~\ref{fig:imp_fric}), Scenario A has no overshoot and creeps to the same $-20.0$\,mm, and in Scenario B the friction damper drags the end effector behind the circle: the RMSE over $7.5 \le t \le 10$\,s rises from 0.33 to 8.6\,mm and the peak contact force to 1.97\,N. We therefore compensate $\mathbf{F}_v\dot\vq$ in simulation, where it is known exactly.
+\subsubsection{Larger damping and the sample time}
+With $\mathbf{D} = \mathrm{diag}(20,20,20,0.01)$, Scenario A diverges at $T_s = 0.01$\,s (the deviation reaches 0.37\,m and the torques saturate in 77\,\% of the samples) but behaves as expected at $T_s = 0.001$\,s, holding $-20.0$\,mm without saturation (Fig.~\ref{fig:imp_D20}). The cause is the damper held over one sample. Along an eigenvector of $\tilde\M^{-1}\mathbf{D}$ with eigenvalue $\lambda$, the held damping torque gives the velocity update $v_{k+1} \approx (1 - \lambda T_s)\,v_k$, which is stable only if
+\begin{equation}
+\lambda_{\max}\big(\tilde\M^{-1}\mathbf{D}\big)\,T_s < 2 .
+\label{eq:imp_ts}
+\end{equation}
+$\tilde\M(\vq_d)$ has eigenvalues $1.6\times10^{-4}$, $0.15$, $0.23$ and $0.53$; the smallest belongs to a direction that combines position and pitch, along which the end effector is almost massless. There $\lambda_{\max} = 863$\,s$^{-1}$ for $\mathbf{D} = 20$, so $\lambda_{\max}T_s = 8.6$ at $T_s = 0.01$\,s (unstable) and 0.86 at 0.001\,s (stable). With $\mathbf{D} = 2$, $\lambda_{\max} = 139$\,s$^{-1}$ and $\lambda_{\max}T_s = 1.4$, stable but with little margin. The damping that a sampled impedance controller can render is thus bounded by the smallest apparent inertia divided by the sample time.
+
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}\fig{bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_p.png}{4.5cm}\caption{$\mathbf{p}$, $\phi$ and their desired values}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\fig{bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_tau.png}{4.5cm}\caption{Control torques $\tau_i$}\end{subfigure}\\[4pt]
+\begin{subfigure}[t]{0.49\textwidth}\fig{bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_fext.png}{2.5cm}\caption{External force $\mathbf{f}_{ext}$}\end{subfigure}
+\caption{Bonus Task 3, Scenario A in simulation: impedance control, $\mathbf{K} = \mathrm{diag}(100,100,100,1)$, $\mathbf{D} = \mathrm{diag}(2,2,2,0.01)$, $T_s = 0.01$\,s.}
+\label{fig:imp_A}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}\fig{bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_p.png}{4.5cm}\caption{$\mathbf{p}$, $\phi$ and their desired values}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.49\textwidth}\fig{bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_tau.png}{4.5cm}\caption{Control torques $\tau_i$}\end{subfigure}\\[4pt]
+\begin{subfigure}[t]{0.49\textwidth}\fig{bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_fext.png}{2.5cm}\caption{External (contact) force $\mathbf{f}_{ext}$}\end{subfigure}\hfill
+\begin{subfigure}[t]{0.40\textwidth}\fig{bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png}{4.5cm}\caption{Path in the $x$--$y$ plane with the wall}\end{subfigure}
+\caption{Bonus Task 3, Scenario B in simulation (same gains as Fig.~\ref{fig:imp_A}).}
+\label{fig:imp_B}
+\end{figure*}
+
+\begin{figure}[!t]
+\centering
+\fig{bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_friction.png}{4.5cm}
+\caption{Bonus Task 3: viscous friction compensated and not compensated, Scenarios A and B.}
+\label{fig:imp_fric}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\fig{bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_D20_rerun.png}{5cm}
+\caption{Bonus Task 3, Scenario A with $\mathbf{D} = \mathrm{diag}(20,20,20,0.01)$ at $T_s = 0.01$ and $0.001$\,s.}
+\label{fig:imp_D20}
+\end{figure}
+
+\subsubsection{On the robot}
+On the robot the arm held a constant pose with the gripper pointing down instead of $\vq_d$,
+\begin{equation}
+\begin{aligned}
+\vq &= [0.50\ \ 0.10\ \ {-0.10}\ \ 1.57]^\top\ \text{rad},\\
+\mathbf{x}_d &= [0.153\ \ 0.077\ \ 0.059\ \ 1.57]^\top,
+\end{aligned}
+\end{equation}
+and the external force was applied by pushing the end effector by hand along $x$, $y$ and $z$ after 5\,s of free holding. The loop ran at a mean sample time of 0.0100\,s with occasional samples up to 0.021\,s. At this pose the smallest apparent inertia is three times larger than at $\vq_d$ ($4.9\times10^{-4}$), so \eqref{eq:imp_ts} gives $\lambda_{\max}T_s = 0.68$ at 0.01\,s and 1.4 even for a 0.021\,s sample, whereas at $\vq_d$ such a sample would give 2.9. Before the run, the gains were simulated at $T_s = 0.0101$\,s and gave a stable response with $\tilde{\mathbf{p}}_{ss} = -20.0$\,mm in Scenario A. On the hardware the viscous term was not compensated, since the identified $\pi_f$ mostly stands in for Coulomb friction (Section~\ref{sec:model}); instead, a Coulomb term in the direction of the spring torque was added to $\vtau$,
+\begin{equation}
+\begin{aligned}
+\vtau_c &= \hat{\mathbf{F}}_c \tanh\!\big(\mathbf{J}_a^\top\mathbf{K}\ve/\tau_0\big),\\
+\hat{\mathbf{F}}_c &= [0.01\ \ 0.17\ \ 0.13\ \ 0.08]^\top\ \text{N\,m},\\
+\tau_0 &= 0.3\ \text{N\,m},
+\end{aligned}
+\end{equation}
+and the torque was limited to $\pm1.5$\,N\,m.
+
+Without a force sensor, we estimate the applied force from the measured currents,
+\begin{equation}
+\begin{bmatrix}\hat{\mathbf{f}}_{ext}\\ \hat m_\phi\end{bmatrix} = \mathbf{J}_a^{-\top}\big(\mathbf{G} - \hat\vtau\big),
+\end{equation}
+and compare the measured deviation with the prediction $\mathbf{K}_p^{-1}\hat{\mathbf{f}}_{ext}$ from \eqref{eq:imp_ss} over the quasi-static parts of the pushes (end-effector speed below 0.01\,m/s). Fig.~\ref{fig:imp_robot} shows $\tilde{\mathbf{p}}(t)$. Without contact the arm holds $\mathbf{x}_d$ within 0.22\,mm; the pushes reach 16.6, 26.3 and 24.6\,mm on $x$, $y$ and $z$ with quasi-static force estimates up to 1.9, 2.8 and 3.1\,N. After the first push the arm returned to within 1.1\,mm of $\mathbf{x}_d$ one second after release; at the end of the run it was still 11, 5 and 7\,mm off. Since $\hat{\mathbf{f}}_{ext}$ is computed from the commanded spring torque, it cannot tell a light remaining hand contact from static friction holding the arm away from $\mathbf{x}_d$. The deviation follows the estimated force (correlation 0.98, 1.00 and 1.00), and a line fit of $\hat f$ against $\tilde p$ gives a stiffness of 104.5, 101.7 and 136.5\,N/m, against $K = 100$\,N/m; the RMS difference between $\tilde{\mathbf{p}}$ and $\mathbf{K}_p^{-1}\hat{\mathbf{f}}_{ext}$ is 1.2, 0.7 and 3.8\,mm. Along $x$ and $y$ the robot therefore renders the commanded stiffness within 5\,\%. Along $z$ it feels 37\,\% stiffer. The $z$ direction loads joints~2 and~3, which have the largest friction; the static friction they keep after the Coulomb compensation resists the push in addition to the spring, and errors in the identified gravity model enter $\hat{\mathbf{f}}_{ext}$ directly (0.06\,N in $z$ already at rest). The estimate also assumes quasi-static motion, so it does not hold during the fast parts of a push and release.
+
+\begin{figure}[!t]
+\centering
+\fig{bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_20261211_003947_ptil.png}{5cm}
+\caption{Bonus Task 3 on the robot: deviation $\tilde{\mathbf{p}}(t)$ (rest value removed) under pushes by hand from 5\,s on, $\mathbf{K} = \mathrm{diag}(100,100,100,1)$, $\mathbf{D} = \mathrm{diag}(2,2,2,0.01)$.}
+\label{fig:imp_robot}
+\end{figure}
+
+
+\subsection{Comparison of Admittance and Impedance Control}
+\TODO{to be written.}
+
+% =====================================================================
+\section{Contribution of Each Group Member}
+All three members contributed to the documentation and the report.
+\begin{itemize}
+\item \textbf{Shreehan Santosh Kate:} friction modeling; Task~2 (robust control) in simulation and on the hardware; impedance controller implementation.
+\item \textbf{Charan Bharadhwaj Ramesh:} Task~1 (computed torque control) in simulation; admittance control in simulation and on the hardware.
+\item \textbf{Nilutpol Kashyap:} Task~1 (computed torque control) on the hardware; workspace control in simulation and on the hardware.
+\end{itemize}
+
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{1}
+\bibitem{siciliano}
+B.~Siciliano, L.~Sciavicco, L.~Villani, and G.~Oriolo, \emph{Robotics: Modelling, Planning and Control}. London, U.K.: Springer, 2009.
+\bibitem{mls}
+R.~M. Murray, Z.~Li, and S.~S. Sastry, \emph{A Mathematical Introduction to Robotic Manipulation}. Boca Raton, FL, USA: CRC Press, 1994.
+\end{thebibliography}
+
+\end{document}
