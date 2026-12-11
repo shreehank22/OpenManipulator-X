@@ -24,8 +24,10 @@ qddot_d = [0;0;0;0];
 
 % gains
 
-Kp = diag([225;225;225;225]);
-Kd = diag([30;30;30;30]);
+zeta = [1;1;1;1];
+omega_n = [5;5;5;5];
+Kp = diag(omega_n.^2);
+Kd = diag(2*zeta.*omega_n);
 
 tau_max = 5;
 

@@ -42,8 +42,10 @@ qddot_d = [0;0;0;0];
 
 % gains (same as Task 1): Kp, Kd > 0 -> s^2 + 10 s + 25 = (s+5)^2, H Hurwitz
 
-Kp = diag([25;25;25;25]);
-Kd = diag([10;10;10;10]);
+zeta = [1;1;1;1];
+omega_n = [5;5;5;5];
+Kp = diag(omega_n.^2);
+Kd = diag(2*zeta.*omega_n);
 
 % robust term
 
