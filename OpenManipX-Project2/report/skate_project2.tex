@@ -713,6 +713,7 @@ While the circle is inside the wall, the end effector slides along it (Fig.~\ref
 Away from the wall, the position RMSE over $7.5 \le t \le 10$\,s is 0.23\,mm, and the largest torque is 0.54\,N\,m.
 Without friction compensation (Fig.~\ref{fig:imp_fric}), Scenario A has no overshoot and creeps to the same $-20.0$\,mm, and in Scenario B the friction damper drags the end effector behind the circle: the RMSE over $7.5 \le t \le 10$\,s rises from 0.23 to 6.3\,mm and the peak contact force to 1.93\,N.
 We therefore compensate $\mathbf{F}_v\dot\vq$ in simulation, where it is known exactly.
+
 \subsubsection{Larger damping and the sample time}
 With $\mathbf{D} = \mathrm{diag}(20,20,20,0.01)$, Scenario A diverges at $T_s = 0.01$\,s (the deviation reaches 0.51\,m and the torques saturate in 98\,\% of the samples) but behaves as expected at $T_s = 0.001$\,s, holding $-20.0$\,mm without saturation (Fig.~\ref{fig:imp_D20}).
 The cause is the damper held over one sample.
@@ -782,12 +783,17 @@ The damping that a sampled impedance controller can render is thus bounded by th
 \label{fig:imp_extra}
 \end{figure*}
 
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\fig{bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_20261211_014602_pred.png}{6cm}
-\caption{Bonus Task 3 on the robot, Scenario A with a downward push by hand: measured deviation $\tilde p_z$ and the prediction $K^{-1}\hat f_z$ from the force estimated from the motor currents, with and without the Coulomb compensation term (rest values removed), $\mathbf{K} = \mathrm{diag}(100,100,100,1)$, $\mathbf{D} = \mathrm{diag}(2,2,2,0.01)$.}
+\begin{minipage}[t]{0.56\textwidth}
+\fig{bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_20261211_023040_pred.png}{9cm}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.40\textwidth}
+\caption{Bonus Task 3 on the robot, Scenario A with pushes by hand along $-z$, $-x$ and $-y$: measured deviation $\tilde{\mathbf{p}}$ and the prediction $\mathbf{K}_p^{-1}\hat{\mathbf{f}}_{ext}$ from the force estimated from the motor currents, with and without the Coulomb compensation term (rest values removed), $\mathbf{K} = \mathrm{diag}(100,100,100,1)$, $\mathbf{D} = \mathrm{diag}(2,2,2,0.01)$.}
 \label{fig:imp_robot}
-\end{figure}
+\end{minipage}
+\end{figure*}
+
 
 \subsubsection{On the robot}
 On the robot the arm holds $\mathbf{x}_d$ of Scenario A, starting from $\vq(0) = \vq_d$ reached in position mode, with the same gains and $T_s = 0.01$\,s.
@@ -801,8 +807,8 @@ The friction compensation is the one used in Tasks~1 and~2 (Section~\ref{sec:set
 \end{equation}
 with the torque limited to $\pm1.5$\,N\,m.
 Before the run, the gains were simulated at $T_s = 0.0101$\,s, the mean sample time achieved on the robot, with this compensation in the controller and the full friction in the plant; the response was stable with $\tilde{\mathbf{p}}_{ss} = -20.0$\,mm, and \eqref{eq:imp_ts} gives $\lambda_{\max}T_s = 1.4$.
-On the robot the loop ran at a mean of 0.0100\,s (largest sample 0.021\,s) and no torque saturated (largest 1.15\,N\,m).
-The known force of the spec is replaced by a push by hand: the arm is left free for 2\,s, then pressed straight down and held, released at about 7\,s, and the run ends at 10\,s.
+On the robot the loop ran at a mean of 0.0100\,s (one sample of 0.059\,s) and no torque saturated (largest 1.34\,N\,m).
+The known force of the spec is replaced by pushes by hand: the arm is left free for 2\,s and then pushed in turn down along $z$, along $x$ toward the base and sideways along $y$, each push held for about 2--3\,s and released at once, and the run ends at 20\,s.
 
 Without a force sensor, we estimate the applied force from the measured currents.
 The quasi-static estimate of the spec, $\mathbf{J}_a^{-\top}(\mathbf{G} - \hat\vtau)$, attributes the Coulomb compensation torque, which balances joint friction, to the hand, so we add it back,
@@ -810,17 +816,36 @@ The quasi-static estimate of the spec, $\mathbf{J}_a^{-\top}(\mathbf{G} - \hat\v
 \begin{bmatrix}\hat{\mathbf{f}}_{ext}\\ \hat m_\phi\end{bmatrix} = \mathbf{J}_a^{-\top}\big(\mathbf{G} + \vtau_c - \hat\vtau\big),
 \end{equation}
 and compare the measured deviation with the prediction $\mathbf{K}_p^{-1}\hat{\mathbf{f}}_{ext}$ of \eqref{eq:imp_ss}.
-Both are taken relative to their rest values before the push, since in position mode the arm stops 1.6\,mm from $\mathbf{x}_d$ in $z$.
+Both are taken relative to their rest values before the first push, since in position mode the arm stops 1.2\,mm from $\mathbf{x}_d$ in $z$.
 Fig.~\ref{fig:imp_robot} shows the result.
-At rest the deviation varies by 0.2\,mm.
-During the hold ($4 \le t < 6$\,s) the measured deviation is $\tilde p_z = -11.7$\,mm, and the prediction from the estimated force of $-1.18$\,N is $-11.8$ to $-11.9$\,mm; the rendered stiffness is $1.18/0.0117 = 101$\,N/m, against $K = 100$\,N/m.
-The deviation in $x$ and $y$ stays within 2\,mm.
-On release the end effector overshoots by 4.3\,mm, as expected for the lightly damped spring--inertia system, and comes to rest within 0.6\,mm of its initial position, the remaining offset being held by static friction.
-A longer run with a deeper push gives the same result: $\tilde p_z = -27.4$\,mm against a prediction of $-27.3$\,mm, and a fitted stiffness of 99.8\,N/m.
+At rest the deviation varies by at most 0.4\,mm.
+Table~\ref{tab:imp_robot} lists the three holds, averaged after the push and before the release.
+The predicted deviation matches the measured one in every component, including the components the hand did not intend: the $x$ and $y$ pushes were diagonal, and the prediction follows both directions.
+The rendered stiffness $|\hat{\mathbf{f}}_{ext}|/|\tilde{\mathbf{p}}|$ is 99.8, 97.2 and 99.6\,N/m, against $K = 100$\,N/m.
+Over all quasi-static samples (speed below 0.01\,m/s, $|\tilde p_i| > 4$\,mm), a line fit of $\hat f_i$ against $\tilde p_i$ gives 99.0, 100.8 and 101.9\,N/m along $x$, $y$ and $z$, and the RMS difference between $\tilde{\mathbf{p}}$ and $\mathbf{K}_p^{-1}\hat{\mathbf{f}}_{ext}$ is 0.58, 0.47 and 0.63\,mm.
+On each release the end effector overshoots by 5.3--7.5\,mm, as expected for the lightly damped spring--inertia system, and comes to rest within 1.3\,mm of its initial position, the remaining offset being held by static friction.
 
-The prediction from the estimate of the spec without $\vtau_c$ is $-19.5$\,mm, 8\,mm too deep: during the push the Coulomb term contributes 0.77\,N in $z$, which the spec estimate counts as hand force.
+\begin{table}[!t]
+\centering
+\caption{Holds on the robot: measured deviation and prediction from the estimated force (mm)}
+\label{tab:imp_robot}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccc}
+\toprule
+Push & $\tilde{\mathbf{p}}$ & $\mathbf{K}_p^{-1}\hat{\mathbf{f}}_{ext}$ & spec estimate\\
+\midrule
+$-z$ & $[-0.4,\ 0.0,\ -15.6]$ & $[-0.5,\ -0.1,\ -15.6]$ & $[1.3,\ 0.9,\ -23.3]$\\
+$-x$ & $[-13.0,\ -7.7,\ 4.2]$ & $[-12.7,\ -7.3,\ 4.3]$ & $[-18.0,\ -10.3,\ 6.7]$\\
+$-y$ & $[11.1,\ -21.4,\ 2.3]$ & $[11.1,\ -21.3,\ 2.5]$ & $[12.1,\ -22.1,\ 4.9]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The estimate of the spec without $\vtau_c$ overestimates the deviation, most in $z$ (by 7.7\,mm) and least in $y$ (by 0.7\,mm), and its RMS difference rises to 3.9, 2.0 and 7.1\,mm along $x$, $y$ and $z$.
+The size of the error follows the friction of the joints each push loads: a push along $z$ loads joints~2 and~3, whose Coulomb compensation (0.17 and 0.16\,N\,m) contributes 0.77\,N in $z$, while a push along $y$ mainly turns joint~1, with only 0.03\,N\,m.
 The estimate is therefore only as accurate as the friction model, and on this robot friction is the largest error source.
-The estimate also assumes quasi-static motion, so it does not hold during the fast parts of the push and release, and a line fit over all samples of the push, ramps included, gives a lower 93\,N/m.
+It also assumes quasi-static motion, so it does not hold during the fast parts of the pushes and releases, which are excluded above.
 
 
 
