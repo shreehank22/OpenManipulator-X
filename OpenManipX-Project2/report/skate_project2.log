@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.9.21)  11 DEC 2026 02:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.9.21)  11 DEC 2026 02:36
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -670,7 +670,7 @@ File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_p.png Graphic file
 (type png)
 <use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_p.png>
 Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_
-p.png  used on input line 732.
+p.png  used on input line 733.
 (pdftex.def)             Requested size: 190.91748pt x 133.6011pt.
 <figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_tau.png, id=75, 432.6564
 pt x 303.7749pt>
@@ -678,7 +678,7 @@ File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_tau.png Graphic fil
 e (type png)
 <use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_tau.png>
 Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_
-tau.png  used on input line 736.
+tau.png  used on input line 737.
 (pdftex.def)             Requested size: 190.91748pt x 134.05072pt.
 <figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_fext.png, id=76, 434.824
 5pt x 211.992pt>
@@ -686,7 +686,7 @@ File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_fext.png Graphic fi
 le (type png)
 <use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_fext.png>
 Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_
-fext.png  used on input line 740.
+fext.png  used on input line 741.
 (pdftex.def)             Requested size: 123.84283pt x 60.37628pt.
 <figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_p.png, id=77, 434.1018pt
  x 303.7749pt>
@@ -694,7 +694,7 @@ File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_p.png Graphic file
 (type png)
 <use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_p.png>
 Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_
-p.png  used on input line 750.
+p.png  used on input line 751.
 (pdftex.def)             Requested size: 252.84283pt x 176.93584pt.
 <figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_tau.png, id=78, 432.6564
 pt x 303.7749pt>
@@ -702,7 +702,7 @@ File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_tau.png Graphic fil
 e (type png)
 <use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_tau.png>
 Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_
-tau.png  used on input line 754.
+tau.png  used on input line 755.
 (pdftex.def)             Requested size: 252.84283pt x 177.52914pt.
 <figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_fext.png, id=79, 434.824
 5pt x 211.992pt>
@@ -710,7 +710,7 @@ File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_fext.png Graphic fi
 le (type png)
 <use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_fext.png>
 Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_
-fext.png  used on input line 758.
+fext.png  used on input line 759.
 (pdftex.def)             Requested size: 252.84283pt x 123.27243pt.
 <figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png, id=80, 300.8841p
 t x 306.6657pt>
@@ -718,7 +718,7 @@ File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png Graphic file
  (type png)
 <use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png>
 Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_
-xy.png  used on input line 762.
+xy.png  used on input line 763.
 (pdftex.def)             Requested size: 206.39685pt x 210.3642pt.
 <figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_friction.png, id=81, 434.1
 018pt x 303.7749pt>
@@ -726,7 +726,7 @@ File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_friction.png Graphic
 file (type png)
 <use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_friction.png>
 Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_fr
-iction.png  used on input line 772.
+iction.png  used on input line 773.
 (pdftex.def)             Requested size: 252.84283pt x 176.93584pt.
 <figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_D20_rerun.png, id=82, 42
 8.0793pt x 400.3758pt>
@@ -734,21 +734,21 @@ File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_D20_rerun.png Graph
 ic file (type png)
 <use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_D20_rerun.png>
 Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_
-D20_rerun.png  used on input line 777.
+D20_rerun.png  used on input line 778.
 (pdftex.def)             Requested size: 206.39685pt x 193.03958pt.
 <figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf
 0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_2
-0261211_014602_pred.png, id=83, 431.4519pt x 342.5598pt>
+0261211_023040_pred.png, id=83, 428.3202pt x 535.2798pt>
 File: figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultr
 ue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf
-0.5_20261211_014602_pred.png Graphic file (type png)
+0.5_20261211_023040_pred.png Graphic file (type png)
 <use figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultru
 e_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0
-.5_20261211_014602_pred.png>
+.5_20261211_023040_pred.png>
 Package pdftex.def Info: figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01
 _vdiff_fvInf_coultrue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdif
-f_fvInf_coultrue_pf0.5_20261211_014602_pred.png  used on input line 787.
-(pdftex.def)             Requested size: 252.0pt x 200.08565pt.
+f_fvInf_coultrue_pf0.5_20261211_023040_pred.png  used on input line 789.
+(pdftex.def)             Requested size: 288.95874pt x 361.11858pt.
  [10]
 
 LaTeX Warning: Text page 11 contains only floats.
@@ -769,12 +769,14 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 /figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_p.png (PNG copy)> <./fig
 ures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_tau.png (PNG copy)> <./figur
 es/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_fext.png (PNG copy)> <./figure
-s/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png (PNG copy)>] [12 <./figu
-res/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_friction.png (PNG copy)> <./fig
-ures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_D20_rerun.png (PNG copy)> <.
-/figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf
-0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_2
-0261211_014602_pred.png (PNG copy)>]
+s/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png (PNG copy)>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [12 <./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_friction.png (PNG c
+opy)> <./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_D20_rerun.png (P
+NG copy)> <./figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf
+_coultrue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coul
+true_pf0.5_20261211_023040_pred.png (PNG copy)>]
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -786,19 +788,17 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[13
-
-] (./skate_project2.aux)
+[13] (./skate_project2.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 5933 strings out of 476182
- 120420 string characters out of 5795595
+ 5936 strings out of 476182
+ 120495 string characters out of 5795595
  1960975 words of memory out of 5000000
- 27869 multiletter control sequences out of 15000+600000
+ 27872 multiletter control sequences out of 15000+600000
  603450 words of font info for 128 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  67i,20n,77p,572b,530s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -826,7 +826,7 @@ sfonts/symbols/msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/
 utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></u
 sr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texliv
 e/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on skate_project2.pdf (13 pages, 2990253 bytes).
+Output written on skate_project2.pdf (13 pages, 3109354 bytes).
 PDF statistics:
  207 PDF objects out of 1000 (max. 8388607)
  110 compressed objects within 2 object streams
