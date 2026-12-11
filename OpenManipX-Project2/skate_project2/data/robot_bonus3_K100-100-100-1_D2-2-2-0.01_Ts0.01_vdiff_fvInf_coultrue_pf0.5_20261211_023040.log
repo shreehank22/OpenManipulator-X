@@ -1,0 +1,55 @@
+Run 20261211_023040, K = [100  100  100    1], D = [2           2           2        0.01], hand pushes until STOP, Ts = 0.01, tau_max = 1.5
+Simulation check at Ts = 0.0101 s: stable = 1, p~ (5-6 s) = [0.0   0.0 -20.0] mm, predicted K^-1 f = [0.0   0.0 -20.0] mm
+devices:
+/dev/ttyUSB0
+ttyDevs: 
+/dev/ttyUSB0
+SUPPORT THE ARM, then press Enter to move to the hold pose (position mode)... 
+time
+        3000
+
+acc time
+        1000
+
+time
+        3000
+
+acc time
+        1000
+
+SUPPORT THE ARM, then press Enter to switch to current mode and start (hands off until told)... 
+time
+        3000
+
+acc time
+        1000
+
+t =   0.0 s: free (do not touch)
+Measured q(0) = [28.56 -18.54  17.75   8.88] deg
+t =   2.0 s: PUSH DOWN (-z) by hand about 2 cm and hold steady
+t =   5.0 s: RELEASE at once (free return)
+t =   7.0 s: PUSH along x (toward the base) about 2 cm and hold steady
+t =  10.0 s: RELEASE at once (free return)
+t =  12.0 s: PUSH sideways along y about 2 cm and hold steady
+t =  15.0 s: RELEASE at once (free return), run ends at 20 s
+Run ended (tmax): holding the present position in position mode
+time
+        3000
+
+acc time
+        1000
+
+Moving to the reference pose q_ref = [0.50 -0.35  0.30  0.15] rad
+time
+        3000
+
+acc time
+        1000
+
+Stopped (tmax). Saved 2000 samples (2000 commanded) to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_bonus3_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_tmax_20261211_023040.mat
+  p~ baseline (0.5-2 s) = [-0.94 -0.59  1.19] mm
+  max |p~| during pushes (after 2 s) = [13.1 22.3 15.8] mm
+  max |tau| = [0.616 1.310 1.342 0.608] N m, dt mean = 0.0100 s, max = 0.0585 s
+[Warning: Graphics acceleration hardware is unavailable. Graphics quality and performance might be diminished. See <a href="https://www.mathworks.com/support/requirements/matlab-system-requirements.html">MATLAB System Requirements</a>.] 
+  figure saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../../report/figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5
+  console log saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_bonus3_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_20261211_023040.log
