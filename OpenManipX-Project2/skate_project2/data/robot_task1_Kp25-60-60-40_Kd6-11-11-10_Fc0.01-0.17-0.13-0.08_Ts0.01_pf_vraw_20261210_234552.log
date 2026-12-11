@@ -1,0 +1,36 @@
+Run 20261210_234552, Kp = [25  60  60  40], Kd = [6  11  11  10], Ts = 0.01, tau_max = 1.5, friction comp = [-0.000  0.190  0.081 -0.000]
+devices:
+/dev/ttyUSB0
+ttyDevs: 
+/dev/ttyUSB0
+SUPPORT THE ARM, then press Enter to move to q(0) (position mode)... 
+time
+     0
+
+acc time
+     0
+
+time
+        3000
+
+acc time
+        1000
+
+SUPPORT THE ARM, then press Enter to switch to current mode and start... 
+time
+        3000
+
+acc time
+        1000
+
+Measured q(0) = [5.62 6.59 7.21 0.18] deg
+[Warning: Error too large at t = 1.00 s, stopping.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('problem_1_robot', '/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/problem_1_robot.m', 130)" style="font-weight:bold">problem_1_robot</a> (<a href="matlab: opentoline('/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/problem_1_robot.m',130,0)">line 130</a>)] 
+Run ended (error_limit): holding the present position in position mode
+time
+        3000
+
+acc time
+        1000
+
+Stopped (error_limit). Saved 98 samples (97 commanded) to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_task1_Kp25-60-60-40_Kd6-11-11-10_Fc0.01-0.17-0.13-0.08_Ts0.01_pf_vraw_error_limit_20261210_234552.mat

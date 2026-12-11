@@ -1,0 +1,35 @@
+Run 20261210_234614, Kp = [25  60  60  40], Kd = [6  11  11  10], Ts = 0.01, tau_max = 1.5, friction comp = [-0.000  0.190  0.081 -0.000]
+devices:
+/dev/ttyUSB0
+ttyDevs: 
+/dev/ttyUSB0
+SUPPORT THE ARM, then press Enter to move to q(0) (position mode)... 
+time
+        3000
+
+acc time
+        1000
+
+time
+        3000
+
+acc time
+        1000
+
+SUPPORT THE ARM, then press Enter to switch to current mode and start... 
+time
+        3000
+
+acc time
+        1000
+
+Measured q(0) = [5.71 7.82 6.15 0.26] deg
+Joint limit reached at t = 0.496 s, q = [16.79 -76.99  50.36   8.26] deg
+Run ended (joint_limit): holding the present position in position mode
+time
+        3000
+
+acc time
+        1000
+
+Stopped (joint_limit). Saved 50 samples (49 commanded) to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_task1_Kp25-60-60-40_Kd6-11-11-10_Fc0.01-0.17-0.13-0.08_Ts0.01_pf_vraw_joint_limit_20261210_234614.mat

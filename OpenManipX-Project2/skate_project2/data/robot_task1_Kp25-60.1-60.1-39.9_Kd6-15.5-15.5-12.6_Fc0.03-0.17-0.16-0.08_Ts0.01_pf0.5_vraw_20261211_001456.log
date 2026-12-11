@@ -1,0 +1,25 @@
+Run 20261211_001456, Kp = [25         60.1         60.1         39.9], Kd = [6         15.5         15.5         12.6], Ts = 0.01, tau_max = 1.5, friction comp = [-0.000  0.095  0.040 -0.000]
+devices:
+/dev/ttyUSB1
+ttyDevs: 
+/dev/ttyUSB1
+[addr:64] [TxRxResult] There is no status packet!
+{Error using <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('DX_XM430_W350/checkPacket', '/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/Communication_Code/DX_XM430_W350.m', 230)" style="font-weight:bold">DX_XM430_W350/checkPacket</a> (<a href="matlab: opentoline('/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/Communication_Code/DX_XM430_W350.m',230,0)">line 230</a>)
+Communication Error: See above.
+
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('DX_XM430_W350/readWriteByte', '/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/Communication_Code/DX_XM430_W350.m', 276)" style="font-weight:bold">DX_XM430_W350/readWriteByte</a> (<a href="matlab: opentoline('/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/Communication_Code/DX_XM430_W350.m',276,0)">line 276</a>)
+                self.checkPacket(addr);
+                ^^^^^^^^^^^^^^^^^^^^^^
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('DX_XM430_W350/setOperatingMode', '/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/Communication_Code/DX_XM430_W350.m', 190)" style="font-weight:bold">DX_XM430_W350/setOperatingMode</a> (<a href="matlab: opentoline('/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/Communication_Code/DX_XM430_W350.m',190,0)">line 190</a>)
+            currentMode = self.readWriteByte(self.TORQUE_ENABLE_LEN, self.TORQUE_ENABLE);
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('OM_X_arm', '/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/Communication_Code/OM_X_arm.m', 81)" style="font-weight:bold">OM_X_arm</a> (<a href="matlab: opentoline('/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/Communication_Code/OM_X_arm.m',81,0)">line 81</a>)
+            self.gripper.setOperatingMode('p');
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('Robot')" style="font-weight:bold">Robot</a>
+
+Error in <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('problem_1_robot', '/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/problem_1_robot.m', 82)" style="font-weight:bold">problem_1_robot</a> (<a href="matlab: opentoline('/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/problem_1_robot.m',82,0)">line 82</a>)
+    robot = Robot();
+            ^^^^^^^
+} 
+problem_1_robot
