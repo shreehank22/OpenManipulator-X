@@ -1,0 +1,45 @@
+Run 20261211_003905, K = [100  100  100    1], D = [2           2           2        0.01], hand pushes until STOP, Ts = 0.01, tau_max = 1.5
+Simulation check at Ts = 0.0101 s: stable = 1, p~ (5-6 s) = [0.0   0.0 -20.0] mm, predicted K^-1 f = [0.0   0.0 -20.0] mm
+devices:
+/dev/ttyUSB1
+ttyDevs: 
+/dev/ttyUSB1
+SUPPORT THE ARM, then press Enter to move to the hold pose (position mode)... 
+time
+        3000
+
+acc time
+        1000
+
+time
+        3000
+
+acc time
+        1000
+
+SUPPORT THE ARM, then press Enter to switch to current mode and start (hands off until told)... 
+time
+        3000
+
+acc time
+        1000
+
+t =   0.0 s: free (do not touch)
+Measured q(0) = [28.65 25.40  1.76 90.62] deg
+[Warning: |p~| = 69.8 mm at t = 0.00 s, stopping.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('bonus_3_robot', '/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/bonus_3_robot.m', 161)" style="font-weight:bold">bonus_3_robot</a> (<a href="matlab: opentoline('/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/bonus_3_robot.m',161,0)">line 161</a>)] 
+Run ended (ptil_limit): holding the present position in position mode
+time
+        3000
+
+acc time
+        1000
+
+Moving to the reference pose q_ref = [0.50  0.10 -0.10  1.57] rad
+time
+        3000
+
+acc time
+        1000
+
+Stopped (ptil_limit). Saved 1 samples (0 commanded) to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_bonus3_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_ptil_limit_20261211_003905.mat

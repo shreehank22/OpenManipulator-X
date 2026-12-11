@@ -1,0 +1,27 @@
+Run 20261211_011449, K = [100  100  100    1], D = [2           2           2        0.01], hand pushes until STOP, Ts = 0.01, tau_max = 1.5
+Simulation check at Ts = 0.0101 s: stable = 1, p~ (5-6 s) = [-0.0  -0.0 -20.0] mm, predicted K^-1 f = [0.0   0.0 -20.0] mm
+devices:
+/dev/ttyUSB1
+ttyDevs: 
+/dev/ttyUSB1
+SUPPORT THE ARM, then press Enter to move to the hold pose (position mode)... 
+time
+     0
+
+acc time
+     0
+
+time
+        3000
+
+acc time
+        1000
+
+SUPPORT THE ARM, then press Enter to switch to current mode and start (hands off until told)... time
+        3000
+
+acc time
+        1000
+
+{Operation terminated by user during <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('bonus_3_robot', '/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/bonus_3_robot.m', 112)" style="font-weight:bold">bonus_3_robot</a> (<a href="matlab: opentoline('/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/bonus_3_robot.m',112,0)">line 112</a>)
+} 
