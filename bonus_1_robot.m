@@ -1,12 +1,10 @@
 %% Bonus Task 1: workspace control on the real robot
-% Support the arm during mode changes and shutdown. Check clearance and keep
-% the emergency power cutoff within reach. Do not run without lab supervision.
+
 clear; clc;
 root = fileparts(mfilename('fullpath'));
 addpath(fullfile(root,'Communication_Code'), fullfile(root,'generated_dynamics'));
 
-%% Configure and verify before connecting
-Ts = 0.01; tf = 10; % Match the simulation; actual loop timing is logged.
+Ts = 0.01; tf = 10; 
 
 omega_n = 15;    % Natural frequency (rad/s)
 zeta = 0.7;       % Damping ratio
@@ -37,21 +35,36 @@ data_dir = fullfile(root,'data');
 if ~exist(data_dir,'dir'), mkdir(data_dir); end
 log_file = fullfile(data_dir,['bonus_1_new_' datestr(now,'yyyymmdd_HHMMSS_FFF') '.mat']);
 
-% Move to q_start separately in position control before running this script.
+% Check the complete path and support the arm while changing modes.
 init_libraries;
 robot = Robot();
+readings = robot.getJointsReadings();
+if any(~isfinite(readings(:)))
+    error('Invalid initial joint readings.');
+end
+fprintf('Current joint positions (rad): %s\n',mat2str(deg2rad(readings(1,:)),4));
+fprintf('Moving to starting pose. Support the arm during the mode switch.\n');
+robot.writeMode('p');
+robot.writeTime(3);
+robot.writeJoints(rad2deg(q_start).');
+pause(4);
+readings = robot.getJointsReadings();
+q0 = deg2rad(readings(1,:).');
+fprintf('Position after move (rad): %s\n',mat2str(q0.',4));
+if any(~isfinite(readings(:))) || any(q0 <= q_min | q0 >= q_max) || ...
+        any(abs(q0-q_start) > start_tolerance)
+    error('Starting pose was not reached or joint readings are invalid.');
+end
+fprintf('Support the arm during the next mode switch and at shutdown.\n');
+input('With clearance checked and emergency cutoff ready, press Enter to start: ','s');
+% Recheck after waiting, before switching to current control.
 readings = robot.getJointsReadings();
 q0 = deg2rad(readings(1,:).');
 if any(~isfinite(readings(:))) || any(q0 <= q_min | q0 >= q_max) || ...
         any(abs(q0-q_start) > start_tolerance)
-    error('Initial joint readings are invalid, unsafe, or too far from the required start.');
+    error('Initial joint readings are invalid, outside bounds, or too far from the start.');
 end
-fprintf('Initial joint positions (rad): %s\n',mat2str(q0,4));
-% Position mode droops under gravity, so report how far the start is from xd(0).
-x_start = workspace_kinematics(q0,zeros(4,1),p);
-fprintf('Start offset x(q0)-xd(0) (m, m, m, rad): %s\n',mat2str((x_start-[0.25;0;0.10;pi/4]).',3));
-fprintf('Support the arm during the mode change and at shutdown.\n');
-input('With clearance checked and the emergency cutoff ready, press Enter: ','s');
+fprintf('Initial joint positions (rad): %s\n',mat2str(q0.',4));
 
 %% Control and log at every sample
 N = ceil(tf/Ts)+2;
