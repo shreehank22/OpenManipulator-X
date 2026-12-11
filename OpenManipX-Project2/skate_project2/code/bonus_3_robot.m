@@ -29,15 +29,19 @@ function bonus_3_robot()
 
     t_sample = 0.01;
     Ts_robot = 0.0101;          
-    T_max = 10;                 
+    T_max = 20;                 
     N = round(T_max/t_sample);
     f_v = Inf;                   
     a_v = exp(-2*pi*f_v*t_sample);
 
-    phase_t = [0 2 6];
+    phase_t = [0 2 5 7 10 12 15];
     phase_msg = ["free (do not touch)", ...
-        "PUSH DOWN by hand about 2 cm and hold steady", ...
-        "RELEASE at once (free return), run ends at 10 s"];
+        "PUSH DOWN (-z) by hand about 2 cm and hold steady", ...
+        "RELEASE at once (free return)", ...
+        "PUSH along x (toward the base) about 2 cm and hold steady", ...
+        "RELEASE at once (free return)", ...
+        "PUSH sideways along y about 2 cm and hold steady", ...
+        "RELEASE at once (free return), run ends at 20 s"];
     win_base = [0.5 2];
 
 
