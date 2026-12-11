@@ -1,0 +1,835 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.9.21)  11 DEC 2026 02:05
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**skate_project2.tex
+(./skate_project2.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(./IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+\@IEEEtrantmpdimenA=\dimen140
+\@IEEEtrantmpdimenB=\dimen141
+\@IEEEtrantmpdimenC=\dimen142
+\@IEEEtrantmpcountA=\count187
+\@IEEEtrantmpcountB=\count188
+\@IEEEtrantmpcountC=\count189
+\@IEEEtrantmptoksA=\toks17
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 5
+03.
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptm.fd
+File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
+)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+\@IEEEnormalsizeunitybaselineskip=\dimen143
+-- This is a 10 point document.
+\CLASSINFOnormalsizebaselineskip=\dimen144
+\CLASSINFOnormalsizeunitybaselineskip=\dimen145
+\IEEEnormaljot=\dimen146
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <5> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <9> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <10> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <11> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <11> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <17> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <17> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <20> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <20> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <24> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <24> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+\IEEEquantizedlength=\dimen147
+\IEEEquantizedlengthdiff=\dimen148
+\IEEEquantizedtextheightdiff=\dimen149
+\IEEEilabelindentA=\dimen150
+\IEEEilabelindentB=\dimen151
+\IEEEilabelindent=\dimen152
+\IEEEelabelindent=\dimen153
+\IEEEdlabelindent=\dimen154
+\IEEElabelindent=\dimen155
+\IEEEiednormlabelsep=\dimen156
+\IEEEiedmathlabelsep=\dimen157
+\IEEEiedtopsep=\skip48
+\c@section=\count190
+\c@subsection=\count191
+\c@subsubsection=\count192
+\c@paragraph=\count193
+\c@IEEEsubequation=\count194
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\c@figure=\count195
+\c@table=\count196
+\@IEEEeqnnumcols=\count197
+\@IEEEeqncolcnt=\count198
+\@IEEEsubeqnnumrollback=\count199
+\@IEEEquantizeheightA=\dimen158
+\@IEEEquantizeheightB=\dimen159
+\@IEEEquantizeheightC=\dimen160
+\@IEEEquantizeprevdepth=\dimen161
+\@IEEEquantizemultiple=\count266
+\@IEEEquantizeboxA=\box51
+\@IEEEtmpitemindent=\dimen162
+\IEEEPARstartletwidth=\dimen163
+\c@IEEEbiography=\count267
+\@IEEEtranrubishbin=\box52
+) (/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty
+Package: inputenc 2021/02/14 v1.3d Input encoding file
+\inpenc@prehook=\toks18
+\inpenc@posthook=\toks19
+)
+(/usr/share/texlive/texmf-dist/tex/latex/cite/cite.sty
+LaTeX Info: Redefining \cite on input line 302.
+LaTeX Info: Redefining \nocite on input line 332.
+Package: cite 2015/02/27  v 5.5
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2023/05/13 v2.17o AMS math features
+\@mathmargin=\skip51
+
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks20
+\ex@=\dimen164
+))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen165
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count268
+LaTeX Info: Redefining \frac on input line 234.
+\uproot@=\count269
+\leftroot@=\count270
+LaTeX Info: Redefining \overline on input line 399.
+LaTeX Info: Redefining \colon on input line 410.
+\classnum@=\count271
+\DOTSCASE@=\count272
+LaTeX Info: Redefining \ldots on input line 496.
+LaTeX Info: Redefining \dots on input line 499.
+LaTeX Info: Redefining \cdots on input line 620.
+\Mathstrutbox@=\box53
+\strutbox@=\box54
+LaTeX Info: Redefining \big on input line 722.
+LaTeX Info: Redefining \Big on input line 723.
+LaTeX Info: Redefining \bigg on input line 724.
+LaTeX Info: Redefining \Bigg on input line 725.
+\big@size=\dimen166
+LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
+\macc@depth=\count273
+LaTeX Info: Redefining \bmod on input line 905.
+LaTeX Info: Redefining \pmod on input line 910.
+LaTeX Info: Redefining \smash on input line 940.
+LaTeX Info: Redefining \relbar on input line 970.
+LaTeX Info: Redefining \Relbar on input line 971.
+\c@MaxMatrixCols=\count274
+\dotsspace@=\muskip16
+\c@parentequation=\count275
+\dspbrk@lvl=\count276
+\tag@help=\toks21
+\row@=\count277
+\column@=\count278
+\maxfields@=\count279
+\andhelp@=\toks22
+\eqnshift@=\dimen167
+\alignsep@=\dimen168
+\tagshift@=\dimen169
+\tagwidth@=\dimen170
+\totwidth@=\dimen171
+\lineht@=\dimen172
+\@envbody=\toks23
+\multlinegap=\skip52
+\multlinetaggap=\skip53
+\mathdisplay@stack=\toks24
+LaTeX Info: Redefining \[ on input line 2953.
+LaTeX Info: Redefining \] on input line 2954.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks25
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 107.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen173
+\Gin@req@width=\dimen174
+)
+(/usr/share/texlive/texmf-dist/tex/latex/base/textcomp.sty
+Package: textcomp 2020/02/02 v2.0n Standard LaTeX package
+)
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2023/11/15 v3.01 LaTeX color extensions (UK)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1350.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1354.
+Package xcolor Info: Model `RGB' extended on input line 1366.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1368.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1371.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1372.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1373.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen175
+\lightrulewidth=\dimen176
+\cmidrulewidth=\dimen177
+\belowrulesep=\dimen178
+\belowbottomsep=\dimen179
+\aboverulesep=\dimen180
+\abovetopsep=\dimen181
+\cmidrulesep=\dimen182
+\cmidrulekern=\dimen183
+\defaultaddspace=\dimen184
+\@cmidla=\count280
+\@cmidlb=\count281
+\@aboverulesep=\dimen185
+\@belowrulesep=\dimen186
+\@thisruleclass=\count282
+\@lastruleclass=\count283
+\@thisrulewidth=\dimen187
+)
+(/usr/share/texlive/texmf-dist/tex/latex/caption/subcaption.sty
+Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen188
+\captionmargin=\dimen189
+\caption@leftmargin=\dimen190
+\caption@rightmargin=\dimen191
+\caption@width=\dimen192
+\caption@indent=\dimen193
+\caption@parindent=\dimen194
+\caption@hangindent=\dimen195
+Package caption Info: Unknown document class (or package),
+(caption)             standard defaults will be used.
+Package caption Info: \@makecaption = \long macro:#1#2->\ifx \@captype \@IEEEta
+blestring \footnotesize \bgroup \par \centering \@IEEEtabletopskipstrut {\norma
+lfont \footnotesize #1}\\{\normalfont \footnotesize \scshape #2}\par \addvspace
+ {0.5\baselineskip }\egroup \@IEEEtablecaptionsepspace \else \@IEEEfigurecaptio
+nsepspace \setbox \@tempboxa \hbox {\normalfont \footnotesize {#1.}\nobreakspac
+e \nobreakspace #2}\ifdim \wd \@tempboxa >\hsize \setbox \@tempboxa \hbox {\nor
+malfont \footnotesize {#1.}\nobreakspace \nobreakspace }\parbox [t]{\hsize }{\n
+ormalfont \footnotesize \noindent \unhbox \@tempboxa #2}\else \ifCLASSOPTIONcon
+ference \hbox to\hsize {\normalfont \footnotesize \hfil \box \@tempboxa \hfil }
+\else \hbox to\hsize {\normalfont \footnotesize \box \@tempboxa \hfil }\fi \fi 
+\fi  on input line 1175.
+)
+
+Package caption Warning: Unknown document class (or package),
+(caption)                standard defaults will be used.
+See the caption package documentation for explanation.
+
+\c@caption@flags=\count284
+\c@continuedfloat=\count285
+)
+Package caption Info: New subtype `subfigure' on input line 238.
+\c@subfigure=\count286
+Package caption Info: New subtype `subtable' on input line 238.
+\c@subtable=\count287
+) (/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count288
+\l__pdf_internal_box=\box55
+)
+(./skate_project2.aux)
+\openout1 = `skate_project2.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+
+-- Lines per column: 56 (exact).
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count289
+\scratchdimen=\dimen196
+\scratchbox=\box56
+\nofMPsegments=\count290
+\nofMParguments=\count291
+\everyMPshowfont=\toks26
+\MPscratchCnt=\count292
+\MPscratchDim=\dimen197
+\MPnumerator=\count293
+\makeMPintoPDFobject=\count294
+\everyMPtoPDFconversion=\toks27
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: End \AtBeginDocument code.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 74.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 74.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+) [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texm
+f-dist/fonts/enc/dvips/base/8r.enc}
+
+
+] [2]
+<figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_q.png, id=24, 430.0065
+pt x 303.7749pt>
+File: figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_q.png Graphic fil
+e (type png)
+<use figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_q.png>
+Package pdftex.def Info: figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_1
+0_q.png  used on input line 231.
+(pdftex.def)             Requested size: 252.84283pt x 178.61842pt.
+<figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_qdot.png, id=25, 428.8
+02pt x 303.7749pt>
+File: figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_qdot.png Graphic 
+file (type png)
+<use figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_qdot.png>
+Package pdftex.def Info: figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_1
+0_qdot.png  used on input line 235.
+(pdftex.def)             Requested size: 252.84283pt x 179.11902pt.
+<figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_e.png, id=26, 433.1382
+pt x 303.7749pt>
+File: figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_e.png Graphic fil
+e (type png)
+<use figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_e.png>
+Package pdftex.def Info: figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_1
+0_e.png  used on input line 239.
+(pdftex.def)             Requested size: 252.84283pt x 177.32982pt.
+<figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_tau.png, id=27, 432.65
+64pt x 303.7749pt>
+File: figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_tau.png Graphic f
+ile (type png)
+<use figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_tau.png>
+Package pdftex.def Info: figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_1
+0_tau.png  used on input line 243.
+(pdftex.def)             Requested size: 252.84283pt x 177.52914pt.
+<figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_
+z.png, id=28, 439.6425pt x 212.2329pt>
+File: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p2
+0.04_z.png Graphic file (type png)
+<use figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20
+.04_z.png>
+Package pdftex.def Info: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rh
+o16.3_eps0.00087_p20.04_z.png  used on input line 330.
+(pdftex.def)             Requested size: 252.0pt x 121.64758pt.
+<figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_
+q.png, id=29, 430.0065pt x 303.7749pt>
+File: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p2
+0.04_q.png Graphic file (type png)
+<use figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20
+.04_q.png>
+Package pdftex.def Info: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rh
+o16.3_eps0.00087_p20.04_q.png  used on input line 338.
+(pdftex.def)             Requested size: 252.84283pt x 178.61842pt.
+<figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_
+qdot.png, id=30, 428.802pt x 303.7749pt>
+File: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p2
+0.04_qdot.png Graphic file (type png)
+<use figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20
+.04_qdot.png>
+Package pdftex.def Info: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rh
+o16.3_eps0.00087_p20.04_qdot.png  used on input line 342.
+(pdftex.def)             Requested size: 252.84283pt x 179.11902pt.
+<figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_
+e.png, id=31, 433.1382pt x 303.7749pt>
+File: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p2
+0.04_e.png Graphic file (type png)
+<use figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20
+.04_e.png>
+Package pdftex.def Info: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rh
+o16.3_eps0.00087_p20.04_e.png  used on input line 346.
+(pdftex.def)             Requested size: 252.84283pt x 177.32982pt.
+<figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_
+tau.png, id=32, 432.6564pt x 303.7749pt>
+File: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p2
+0.04_tau.png Graphic file (type png)
+<use figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20
+.04_tau.png>
+Package pdftex.def Info: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rh
+o16.3_eps0.00087_p20.04_tau.png  used on input line 350.
+(pdftex.def)             Requested size: 252.84283pt x 177.52914pt.
+ [3]
+Underfull \hbox (badness 2818) in paragraph at lines 370--372
+[]\OT1/ptm/m/n/10 For safety, the com-manded torques are sat-u-rated at
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [4 <./figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_q.png (PNG copy)
+> <./figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_qdot.png (PNG copy
+)> <./figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_e.png (PNG copy)>
+ <./figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_tau.png (PNG copy)>
+ <./figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.
+04_z.png (PNG copy)>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [5 <./figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p
+20.04_q.png (PNG copy)> <./figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_
+rho16.3_eps0.00087_p20.04_qdot.png (PNG copy)> <./figures/task2/d1_rho16.3_eps0
+.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_e.png (PNG copy)> <./figures/t
+ask2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_tau.png (P
+NG copy)>]
+<figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.
+08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-
+0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_q.png, id=45, 425.4294pt x 303
+.7749pt>
+File: figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.
+16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc
+0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_q.png Graphic file (type 
+png)
+<use figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.1
+6-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0
+.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_q.png>
+Package pdftex.def Info: figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-
+12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd
+6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_q.png 
+ used on input line 431.
+(pdftex.def)             Requested size: 252.84283pt x 180.54204pt.
+<figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.
+08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-
+0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_qdot.png, id=46, 425.6703pt x 
+303.7749pt>
+File: figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.
+16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc
+0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_qdot.png Graphic file (ty
+pe png)
+<use figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.1
+6-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0
+.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_qdot.png>
+Package pdftex.def Info: figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-
+12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd
+6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_qdot.p
+ng  used on input line 435.
+(pdftex.def)             Requested size: 252.84283pt x 180.44006pt.
+<figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.
+08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-
+0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_e.png, id=47, 428.5611pt x 303
+.7749pt>
+File: figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.
+16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc
+0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_e.png Graphic file (type 
+png)
+<use figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.1
+6-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0
+.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_e.png>
+Package pdftex.def Info: figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-
+12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd
+6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_e.png 
+ used on input line 439.
+(pdftex.def)             Requested size: 252.84283pt x 179.22563pt.
+<figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.
+08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-
+0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_tau.png, id=48, 428.0793pt x 3
+03.7749pt>
+File: figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.
+16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc
+0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_tau.png Graphic file (typ
+e png)
+<use figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.1
+6-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0
+.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_tau.png>
+Package pdftex.def Info: figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-
+12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd
+6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_tau.pn
+g  used on input line 443.
+(pdftex.def)             Requested size: 252.84283pt x 179.4203pt.
+<figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_F
+c0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-
+79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_0
+02505_z.png, id=49, 436.029pt x 212.2329pt>
+File: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-1
+2.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-
+60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261
+211_002505_z.png Graphic file (type png)
+<use figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12
+.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-6
+0.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_202612
+11_002505_z.png>
+Package pdftex.def Info: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-3
+9.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho1
+6.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.
+01_pf0.5_vraw_20261211_002505_z.png  used on input line 460.
+(pdftex.def)             Requested size: 252.0pt x 122.66121pt.
+<figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_F
+c0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-
+79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_0
+02505_q.png, id=50, 425.4294pt x 303.7749pt>
+File: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-1
+2.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-
+60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261
+211_002505_q.png Graphic file (type png)
+<use figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12
+.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-6
+0.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_202612
+11_002505_q.png>
+Package pdftex.def Info: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-3
+9.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho1
+6.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.
+01_pf0.5_vraw_20261211_002505_q.png  used on input line 468.
+(pdftex.def)             Requested size: 252.84283pt x 180.54204pt.
+<figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_F
+c0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-
+79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_0
+02505_qdot.png, id=51, 425.6703pt x 303.7749pt>
+File: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-1
+2.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-
+60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261
+211_002505_qdot.png Graphic file (type png)
+<use figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12
+.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-6
+0.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_202612
+11_002505_qdot.png>
+Package pdftex.def Info: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-3
+9.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho1
+6.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.
+01_pf0.5_vraw_20261211_002505_qdot.png  used on input line 472.
+(pdftex.def)             Requested size: 252.84283pt x 180.44006pt.
+<figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_F
+c0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-
+79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_0
+02505_e.png, id=52, 428.5611pt x 303.7749pt>
+File: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-1
+2.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-
+60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261
+211_002505_e.png Graphic file (type png)
+<use figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12
+.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-6
+0.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_202612
+11_002505_e.png>
+Package pdftex.def Info: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-3
+9.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho1
+6.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.
+01_pf0.5_vraw_20261211_002505_e.png  used on input line 476.
+(pdftex.def)             Requested size: 252.84283pt x 179.22563pt.
+<figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_F
+c0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-
+79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_0
+02505_tau.png, id=53, 428.0793pt x 303.7749pt>
+File: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-1
+2.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-
+60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261
+211_002505_tau.png Graphic file (type png)
+<use figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12
+.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-6
+0.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_202612
+11_002505_tau.png>
+Package pdftex.def Info: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-3
+9.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho1
+6.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.
+01_pf0.5_vraw_20261211_002505_tau.png  used on input line 480.
+(pdftex.def)             Requested size: 252.84283pt x 179.4203pt.
+
+[6] [7 <./figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.1
+7-0.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.
+6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_q.png (PNG copy)> <./
+figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.0
+8_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0
+.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_qdot.png (PNG copy)> <./figures
+/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.0
+1_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.1
+6-0.08_Ts0.01_pf0.5_vraw_20261211_002444_e.png (PNG copy)> <./figures/task1_rob
+ot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vr
+aw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0
+.01_pf0.5_vraw_20261211_002444_tau.png (PNG copy)> <./figures/task2_robot/rho16
+.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.0
+1_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12
+.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002505_z.png (PNG copy)>]
+Underfull \vbox (badness 7238) has occurred while \output is active []
+
+
+Underfull \hbox (badness 7468) in paragraph at lines 560--564
+\OT1/ptm/m/n/10 so the ef-fec-tive damp-ing ra-tio is $\OML/cmm/m/it/10 ^^P[] \
+OT1/cmr/m/n/10 = (\OML/cmm/m/it/10 k[] \OMS/cmsy/m/n/10 ^^@
+ []
+
+[8 <./figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-1
+2.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-
+60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261
+211_002505_q.png (PNG copy)> <./figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1
+-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_rob
+ot_rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.
+08_Ts0.01_pf0.5_vraw_20261211_002505_qdot.png (PNG copy)> <./figures/task2_robo
+t/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.0
+8_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-
+23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002505_e.png (PNG co
+py)> <./figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1
+-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp2
+5-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_202
+61211_002505_tau.png (PNG copy)>] [9]
+<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_p.png, id=74, 434.1018pt
+ x 303.7749pt>
+File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_p.png Graphic file 
+(type png)
+<use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_p.png>
+Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_
+p.png  used on input line 732.
+(pdftex.def)             Requested size: 190.91748pt x 133.6011pt.
+<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_tau.png, id=75, 432.6564
+pt x 303.7749pt>
+File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_tau.png Graphic fil
+e (type png)
+<use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_tau.png>
+Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_
+tau.png  used on input line 736.
+(pdftex.def)             Requested size: 190.91748pt x 134.05072pt.
+<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_fext.png, id=76, 434.824
+5pt x 211.992pt>
+File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_fext.png Graphic fi
+le (type png)
+<use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_fext.png>
+Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_
+fext.png  used on input line 740.
+(pdftex.def)             Requested size: 123.84283pt x 60.37628pt.
+<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_p.png, id=77, 434.1018pt
+ x 303.7749pt>
+File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_p.png Graphic file 
+(type png)
+<use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_p.png>
+Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_
+p.png  used on input line 750.
+(pdftex.def)             Requested size: 252.84283pt x 176.93584pt.
+<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_tau.png, id=78, 432.6564
+pt x 303.7749pt>
+File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_tau.png Graphic fil
+e (type png)
+<use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_tau.png>
+Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_
+tau.png  used on input line 754.
+(pdftex.def)             Requested size: 252.84283pt x 177.52914pt.
+<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_fext.png, id=79, 434.824
+5pt x 211.992pt>
+File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_fext.png Graphic fi
+le (type png)
+<use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_fext.png>
+Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_
+fext.png  used on input line 758.
+(pdftex.def)             Requested size: 252.84283pt x 123.27243pt.
+<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png, id=80, 300.8841p
+t x 306.6657pt>
+File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png Graphic file
+ (type png)
+<use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png>
+Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_
+xy.png  used on input line 762.
+(pdftex.def)             Requested size: 206.39685pt x 210.3642pt.
+<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_friction.png, id=81, 434.1
+018pt x 303.7749pt>
+File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_friction.png Graphic 
+file (type png)
+<use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_friction.png>
+Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_fr
+iction.png  used on input line 772.
+(pdftex.def)             Requested size: 252.84283pt x 176.93584pt.
+<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_D20_rerun.png, id=82, 42
+8.0793pt x 400.3758pt>
+File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_D20_rerun.png Graph
+ic file (type png)
+<use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_D20_rerun.png>
+Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_
+D20_rerun.png  used on input line 777.
+(pdftex.def)             Requested size: 206.39685pt x 193.03958pt.
+<figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf
+0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_2
+0261211_014602_pred.png, id=83, 431.4519pt x 342.5598pt>
+File: figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultr
+ue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf
+0.5_20261211_014602_pred.png Graphic file (type png)
+<use figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultru
+e_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0
+.5_20261211_014602_pred.png>
+Package pdftex.def Info: figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01
+_vdiff_fvInf_coultrue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdif
+f_fvInf_coultrue_pf0.5_20261211_014602_pred.png  used on input line 787.
+(pdftex.def)             Requested size: 252.0pt x 200.08565pt.
+ [10]
+
+LaTeX Warning: Text page 11 contains only floats.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+LaTeX Warning: Text page 11 contains only floats.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [11 <./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_p.png (PNG copy)>
+ <./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_tau.png (PNG copy)> <
+./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_fext.png (PNG copy)> <.
+/figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_p.png (PNG copy)> <./fig
+ures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_tau.png (PNG copy)> <./figur
+es/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_fext.png (PNG copy)> <./figure
+s/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png (PNG copy)>] [12 <./figu
+res/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_friction.png (PNG copy)> <./fig
+ures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_D20_rerun.png (PNG copy)> <.
+/figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf
+0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_2
+0261211_014602_pred.png (PNG copy)>]
+
+** Conference Paper **
+Before submitting the final camera ready copy, remember to:
+
+ 1. Manually equalize the lengths of two columns on the last page
+ of your paper;
+
+ 2. Ensure that any PostScript and/or PDF output post-processing
+ uses only Type 1 fonts and that every step in the generation
+ process uses the appropriate paper size.
+
+[13
+
+] (./skate_project2.aux)
+ ***********
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+ ***********
+ ) 
+Here is how much of TeX's memory you used:
+ 5933 strings out of 476182
+ 120420 string characters out of 5795595
+ 1960975 words of memory out of 5000000
+ 27869 multiletter control sequences out of 15000+600000
+ 603450 words of font info for 128 fonts, out of 8000000 for 9000
+ 14 hyphenation exceptions out of 8191
+ 67i,20n,77p,572b,530s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
+r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share
+/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/share/texliv
+e/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
+ublic/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmmib10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cmex
+tra/cmmib7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+r10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb>
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/sh
+are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texl
+ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
+ublic/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
+msfonts/symbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
+sfonts/symbols/msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/
+utmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></u
+sr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texliv
+e/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on skate_project2.pdf (13 pages, 2990253 bytes).
+PDF statistics:
+ 207 PDF objects out of 1000 (max. 8388607)
+ 110 compressed objects within 2 object streams
+ 0 named destinations out of 1000 (max. 500000)
+ 141 words of extra memory for PDF output out of 10000 (max. 10000000)
+
