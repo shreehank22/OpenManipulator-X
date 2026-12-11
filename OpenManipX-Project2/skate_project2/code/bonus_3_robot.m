@@ -277,6 +277,7 @@ function bonus_3_robot()
             nexttile(tl);
             plot(t,1e3*dp(i,:),'LineWidth',1.2); hold on;
             xline(phase_t(2:end),':','Color',[0.4 0.4 0.4]);
+            xlim([0 t(end)]);
             grid on; set(gca,'TickLabelInterpreter','latex');
             ylabel("$\tilde p_" + axs(i) + "$ [mm]",'Interpreter','latex');
         end
