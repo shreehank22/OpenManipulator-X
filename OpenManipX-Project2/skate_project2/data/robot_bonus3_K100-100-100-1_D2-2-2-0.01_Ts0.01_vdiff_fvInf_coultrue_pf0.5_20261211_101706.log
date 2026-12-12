@@ -1,0 +1,50 @@
+Run 20261211_101706, K = [100  100  100    1], D = [2           2           2        0.01], hand pushes until STOP, Ts = 0.01, tau_max = 1.5
+devices:
+/dev/ttyUSB1
+ttyDevs: 
+/dev/ttyUSB1
+SUPPORT THE ARM, then press Enter to move to the hold pose (position mode)... 
+time
+     0
+
+acc time
+     0
+
+time
+        3000
+
+acc time
+        1000
+
+SUPPORT THE ARM, then press Enter to switch to current mode and start (hands off until told)... 
+time
+        3000
+
+acc time
+        1000
+
+t =   0.0 s: free (do not touch)
+Measured q(0) = [28.56 -19.69  18.72   8.79] deg
+[Warning: |p~| = 90.0 mm at t = 0.21 s, stopping.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('bonus_3_robot', '/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/bonus_3_robot.m', 169)" style="font-weight:bold">bonus_3_robot</a> (<a href="matlab: opentoline('/home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/bonus_3_robot.m',169,0)">line 169</a>)] 
+Run ended (ptil_limit): holding the present position in position mode
+time
+        3000
+
+acc time
+        1000
+
+Moving to the reference pose q_ref = [0.50 -0.35  0.30  0.15] rad
+time
+        3000
+
+acc time
+        1000
+
+Stopped (ptil_limit). Saved 5 samples (4 commanded) to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_bonus3_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_ptil_limit_20261211_101706.mat
+  p~ baseline (0.5-2 s) = [NaN NaN NaN] mm
+  max |p~| during pushes (after 2 s) = [] mm
+  max |tau| = [0.008 1.257 1.340 0.610] N m, dt mean = 0.0513 s, max = 0.0649 s
+  the loop did not keep up with Ts = 0.01 s (mean dt 0.0513 s)
+  figure saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../../report/figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5
+  console log saved to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_bonus3_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_20261211_101706.log
