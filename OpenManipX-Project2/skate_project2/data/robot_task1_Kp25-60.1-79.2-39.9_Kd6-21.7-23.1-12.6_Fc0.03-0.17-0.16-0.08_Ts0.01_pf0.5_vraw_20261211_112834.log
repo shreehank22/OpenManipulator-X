@@ -1,0 +1,33 @@
+Run 20261211_112834, Kp = [25         60.1         79.2         39.9], Kd = [6         21.7         23.1         12.6], Ts = 0.01, tau_max = 1.5, friction comp = [-0.000  0.095  0.040 -0.000]
+devices:
+/dev/ttyUSB0
+ttyDevs: 
+/dev/ttyUSB0
+SUPPORT THE ARM, then press Enter to move to q(0) (position mode)... 
+time
+     0
+
+acc time
+     0
+
+time
+        3000
+
+acc time
+        1000
+
+time
+        3000
+
+acc time
+        1000
+
+Measured q(0) = [5.62 6.42 7.21 0.18] deg
+Run ended (complete): holding the present position in position mode
+time
+        3000
+
+acc time
+        1000
+
+Stopped (complete). Saved 1000 samples (1000 commanded) to /home/shreehank1906/OpenManipulator-X/OpenManipX-Project2/skate_project2/code/../data/robot_task1_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_complete_20261211_112834.mat
