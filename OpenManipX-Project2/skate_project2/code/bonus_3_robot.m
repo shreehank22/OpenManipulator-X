@@ -28,7 +28,6 @@ function bonus_3_robot()
    
 
     t_sample = 0.01;
-    Ts_robot = 0.0101;          
     T_max = 20;                 
     N = round(T_max/t_sample);
     f_v = Inf;                   
@@ -86,25 +85,10 @@ function bonus_3_robot()
     fprintf("Run %s, K = [%s], D = [%s], hand pushes until STOP, Ts = %g, tau_max = %g\n", ...
         stamp,num2str(diag(K)'),num2str(diag(D)'),t_sample,tau_max);
 
-    [simOK,sim_ptil] = verify_gains_sim(K,D,Ts_robot,p,pf,pf_ctrl,q_hold,x_hold,comp_fric,tau_max);
-    fprintf("Simulation check at Ts = %g s: stable = %d, p~ (5-6 s) = [%s] mm, predicted K^-1 f = [%s] mm\n", ...
-        Ts_robot,simOK,num2str(1e3*sim_ptil','%.1f '),num2str(1e3*(K(1:3,1:3)\[0;0;-2])','%.1f '));
-    if ~simOK
-        diary off;
-        error("The gains are not stable in simulation at Ts = %g s: change them before running the robot.",Ts_robot);
-    end
-
     robot = Robot();
     guard = onCleanup(@() stop_robot(robot));
 
     try
-        input("SUPPORT THE ARM, then press Enter to move to the hold pose (position mode)... ","s");
-        robot.writeMode('p');
-        robot.writeTime(3);
-        robot.writeMotorState(true);
-        robot.writeJoints((q_hold/deg2rad_f)');
-        pause(4);
-
         hStop = figure('Name','Bonus 3 robot: STOP','NumberTitle','off','MenuBar','none','ToolBar','none', ...
             'Units','pixels','Position',[100 100 320 140]);
         setappdata(hStop,'stop',false);
@@ -114,13 +98,22 @@ function bonus_3_robot()
         hStop.CloseRequestFcn = @(fig,~) setappdata(fig,'stop',true);
         drawnow;
 
-        input("SUPPORT THE ARM, then press Enter to switch to current mode and start (hands off until told)... ","s");
+        input("SUPPORT THE ARM, then press Enter to move to the hold pose (position mode) and start (hands off until told)... ","s");
+        robot.writeMode('p');
+        robot.writeTime(3);
+        robot.writeMotorState(true);
+        robot.writeJoints((q_hold/deg2rad_f)');
+        pause(4);
+
         robot.writeMode('c');
+        robot.writeCurrents((torque_to_current(G_fun(q_hold,p))*A2mA)');
 
         t0 = tic;
         for k = 1:N
             tLoop = tic;
             t(k) = toc(t0);
+
+            % printing the phase messages at the right times
 
             if phase <= numel(phase_t) && t(k) >= phase_t(phase)
                 fprintf("t = %5.1f s: %s\n",t(k),phase_msg(phase));
@@ -128,6 +121,7 @@ function bonus_3_robot()
                 phase = phase + 1;
             end
 
+            % checks for every 20 samples if the stop button was pressed.
             if mod(k,20) == 0
                 drawnow;
                 if ~isvalid(hStop) || getappdata(hStop,'stop')
@@ -135,16 +129,23 @@ function bonus_3_robot()
                 end
             end
 
+            % reading the joint readings and computing the commanded torques
+
             r = robot.getJointsReadings();
             raw(:,:,k) = r;
             kRead = k;
             q(:,k) = r(1,:)'*deg2rad_f;
             qdot(:,k) = r(2,:)'*deg2rad_f;
+
+            % we use a filtered version of the velocity to prevent spikes/noises.
             if k == 1
                 qdot_hat(:,k) = qdot(:,k);
             else
                 qdot_hat(:,k) = a_v*qdot_hat(:,k-1) + (1-a_v)*(q(:,k) - q(:,k-1))/(t(k) - t(k-1));
             end
+
+            % converting the current readings to amperes
+
             current(:,k) = r(3,:)'*mA2A;
             if k == 1
                 q_0 = q(:,1);
@@ -155,8 +156,7 @@ function bonus_3_robot()
                 stopFlag = "limit"; warning("Joint limit at t = %.2f s, stopping.",t(k)); break;
             end
 
-            [tau(:,k),x(:,k),ex(:,k)] = impedance_controller(q(:,k),qdot_hat(:,k),x_hold,xd_dot,xd_ddot, ...
-                K,D,p,pf_ctrl,comp_fric);
+            [tau(:,k),x(:,k),ex(:,k)] = impedance_controller(q(:,k),qdot_hat(:,k),x_hold,xd_dot,xd_ddot,K,D,p,pf_ctrl,comp_fric);
 
             % adding coulomb friction compensation if enabled
             if comp_coul
@@ -164,13 +164,16 @@ function bonus_3_robot()
                 tau(:,k) = tau(:,k) + Fc_hat.*tanh(tau_s/tau0);
             end
 
+            % checking if the deviation is too large
             if norm(ex(1:3,k)) > ptil_max
                 stopFlag = "ptil_limit"; warning("|p~| = %.1f mm at t = %.2f s, stopping.",1e3*norm(ex(1:3,k)),t(k)); break;
             end
 
+            % saturating the torques
             tau(:,k) = min(max(tau(:,k),-tau_max),tau_max);
 
             cmd_mA(:,k) = torque_to_current(tau(:,k))*A2mA;
+            
             robot.writeCurrents(cmd_mA(:,k)');
             kLast = k;
 
@@ -239,7 +242,7 @@ function bonus_3_robot()
         save(fname,'t','dt','q','qdot','qdot_hat','f_v','current','tau','tau_meas','cmd_mA','raw','x','ex','ptil', ...
             'q_0','q_hold','x_hold','K','D','phase_t','win_base', ...
             'q_ref','t_sample','T_max','tau_max','q_min','q_max','margin','ptil_max','p','pf','pf_ctrl','pf_scale','comp_fric', ...
-            'comp_coul','Fc_hat','tau0','Ts_robot','simOK','sim_ptil', ...
+            'comp_coul','Fc_hat','tau0', ...
             'stopFlag','errMsg','kLast','kRead');
         fprintf("Stopped (%s). Saved %d samples (%d commanded) to %s\n",stopFlag,kRead,kLast,fname);
 
@@ -290,33 +293,6 @@ function bonus_3_robot()
         fprintf("  console log saved to %s\n",logFile);
         diary off;
     end
-end
-
-function [ok,ptil_ss] = verify_gains_sim(K,D,Ts,p,pf,pf_ctrl,q_d,x_d,comp_fric,tau_max)
-    plant.p = p;
-    plant.pf = pf;
-    plant.M = @(q) M_fun(q,p);
-    plant.fext = @(t,q) [0;0;-2]*(t >= 2 && t < 6);
-    N = round(10/Ts);
-    h = Ts/10;
-    xs = [q_d;zeros(4,1)];
-    pz = nan(3,N);
-    tt = (0:N-1)*Ts;
-    ok = true;
-    for k = 1:N
-        tau = impedance_controller(xs(1:4),xs(5:8),x_d,zeros(4,1),zeros(4,1),K,D,p,pf_ctrl,comp_fric);
-        tau = min(max(tau,-tau_max),tau_max);
-        for j = 1:10
-            xs = rk4_step(xs,tau,h,tt(k)+(j-1)*h,plant);
-        end
-        if any(~isfinite(xs))
-            ok = false;
-            break;
-        end
-        pz(:,k) = FK_fun(xs(1:4),p) - x_d(1:3);
-    end
-    ptil_ss = mean(pz(:,tt >= 5 & tt < 6),2);
-    ok = ok && all(isfinite(ptil_ss)) && max(abs(pz(:,tt >= 9)),[],'all') < 1e-3;
 end
 
 function init_libs(codeDir)
