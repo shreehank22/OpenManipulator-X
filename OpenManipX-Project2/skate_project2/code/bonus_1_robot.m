@@ -29,11 +29,11 @@ q_min = [-1.5; -1.5; -1.5; -1.7] + margin;
 q_max = [ 1.5;  1.5;  1.4;  1.97] - margin;
 tau_max = 1.5; % N m
 current_limit_mA = 1000*torque_to_current(tau_max)*ones(4,1);
-R = load(fullfile(root,'Identification','identification_result.mat'));
+R = load(fullfile(root,'identification_result.mat'));
 a = R.x_opt_vec(:);
 p = [R.p(1:6); a(1:16); R.id_info.g];
 pf = zeros(4,1); % Reference disables modeled viscous compensation on hardware.
-data_dir = fullfile(root,'data');
+data_dir = fullfile(root,'..','data');
 if ~exist(data_dir,'dir'), mkdir(data_dir); end
 log_file = fullfile(data_dir,['bonus_1_new_' datestr(now,'yyyymmdd_HHMMSS_FFF') '.mat']);
 
@@ -48,7 +48,7 @@ if any(~isfinite(readings(:))) || any(q0 <= q_min | q0 >= q_max) || ...
 end
 fprintf('Initial joint positions (rad): %s\n',mat2str(q0,4));
 % Position mode droops under gravity, so report how far the start is from xd(0).
-x_start = workspace_kinematics(q0,zeros(4,1),p);
+[~, x_start] = workspace_controller(q0,zeros(4,1),[0.25;0;0.10;pi/4],zeros(4,1),zeros(4,1),p,pf,Kp,Kd);
 fprintf('Start offset x(q0)-xd(0) (m, m, m, rad): %s\n',mat2str((x_start-[0.25;0;0.10;pi/4]).',3));
 fprintf('Support the arm during the mode change and at shutdown.\n');
 input('With clearance checked and the emergency cutoff ready, press Enter: ','s');
