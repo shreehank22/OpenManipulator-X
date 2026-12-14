@@ -646,9 +646,103 @@ Second, the restoring force on the end effector is $\tilde\M\,\Kp\ve$, i.e.\ the
 At $\vq(0)$ and $\Kp = 25\mathbf{I}$, with the pitch held, the position stiffness has eigenvalues of only 0.9, 4.6 and 7.3\,N/m.
 In the ideal model this is irrelevant, since nothing but the controller acts on the arm, but it governs the behavior under unmodeled friction (below).
 \subsubsection{Simulation results}
-\TODO{simulation results (circle tracking, RMSE over the second revolution, $\det\mathbf{J}_a$ along the motion, torques).}
+The simulation uses the specified circular reference, $T_s=0.01$\,s, and $\Kp=25\mathbf I$, $\Kd=10\mathbf I$. Figure~\ref{fig:bonus1_sim} shows the desired and actual workspace coordinates, the $x$--$y$ path and errors; Fig.~\ref{fig:bonus1_sim2} shows the corresponding joint torques and Jacobian determinant. The arm follows the two-revolution circle closely, with bounded joint positions and torques. The determinant stays away from zero on this plotted trajectory, so the controller does not encounter a singular configuration at the sampled points. An earlier separate run gave a position RMSE of 0.863\,mm over $5\leq t\leq10$\,s; its model parameters have not been matched to this archived figure set, so it is not attributed to the plotted run.
+
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_x.png}{4.0cm}
+\caption{Workspace coordinates}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_xy.png}{4.0cm}
+\caption{End-effector path}
+\end{subfigure}
+\medskip
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_e.png}{4.0cm}
+\caption{Workspace errors}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_q.png}{4.0cm}
+\caption{Joint positions}
+\end{subfigure}
+\caption{Bonus Task 1 simulation with $T_s=0.01$ s and $\Kp=25\mathbf I$, $\Kd=10\mathbf I$.}
+\label{fig:bonus1_sim}
+\end{figure*}
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_tau.png}{4.0cm}
+\caption{Joint torques}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_detJ.png}{4.0cm}
+\caption{Jacobian determinant}
+\end{subfigure}
+\caption{Bonus Task 1 simulation with $T_s=0.01$ s and $\Kp=25\mathbf I$, $\Kd=10\mathbf I$ (continued).}
+\label{fig:bonus1_sim2}
+\end{figure*}
+
 \subsubsection{On the robot}
-\TODO{primary robot results.}
+We report the complete hardware run saved as \texttt{bonus\_1\_new\_20261211\_071925\_313.mat}. It used $\Kp=225\mathbf I$, $\Kd=21\mathbf I$, a 0.01\,s target period and error-directed friction assistance scaled by 0.6. Its measured initial configuration was $[-0.0015,\ 0.0307,\ 0.0199,\ 0.7869]^\top$\,rad. The mean interval between samples was 10.0015\,ms. Over the second revolution, the Euclidean position RMSE was 15.09\,mm; the maximum absolute pitch error over the run was 0.150\,rad. The minimum sampled $|\det\mathbf J_a|$ was 0.00214. Figures~\ref{fig:bonus1_hw}--\ref{fig:bonus1_hw2} show the measured results, including commanded torques and torques estimated from motor currents. The estimated torques use the approximate current mapping, not a joint torque sensor.
+
+The hardware path is less accurate than the nominal simulation, with particularly visible errors in height and pitch. Friction, model mismatch, and servo/current-mapping limitations are plausible contributors, but these plots alone do not isolate their effects. The simulation figures above use different gains and do not serve as the required same-gain overlay; a simulation with this run's gains, friction-assistance law, model and measured initial state must still be produced for a direct comparison.
+
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus1_robot/20261211_071925/workspace.png}{4.0cm}
+\caption{Workspace coordinates}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus1_robot/20261211_071925/path.png}{4.0cm}
+\caption{End-effector path}
+\end{subfigure}
+\medskip
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus1_robot/20261211_071925/error.png}{4.0cm}
+\caption{Workspace errors}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus1_robot/20261211_071925/joints.png}{4.0cm}
+\caption{Joint positions}
+\end{subfigure}
+\caption{Bonus Task 1 hardware run at $\Kp=225\mathbf I$, $\Kd=21\mathbf I$; no simulation overlay is shown.}
+\label{fig:bonus1_hw}
+\end{figure*}
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus1_robot/20261211_071925/torques.png}{4.0cm}
+\caption{Commanded and current-estimated torques}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus1_robot/20261211_071925/determinant.png}{4.0cm}
+\caption{Jacobian determinant}
+\end{subfigure}
+\caption{Bonus Task 1 hardware run at $\Kp=225\mathbf I$, $\Kd=21\mathbf I$; no simulation overlay is shown (continued).}
+\label{fig:bonus1_hw2}
+\end{figure*}
+
 \subsubsection{Observations on a second unit}
 \label{sec:ws_second}
 We also ran \eqref{eq:ws_law} on a second OpenManipulator-X with its own identified model.
@@ -675,16 +769,16 @@ with the specified
 \mathbf{M}_d = \mathbf{I}\ \text{kg}, \quad \mathbf{D}_d = 20\,\mathbf{I}\ \text{N\,s/m}, \quad \mathbf{K}_d = 100\,\mathbf{I}\ \text{N/m}
 \end{equation}
 (not to be confused with the controller gains $\Kp$, $\Kd$), i.e.\ $\omega_n = \sqrt{K_d/M_d} = 10$\,rad/s and $\zeta = D_d/(2\sqrt{K_dM_d}) = 1$ on each axis.
-The model is integrated once per sample with the semi-implicit Euler step
+The model is integrated once per sample using a constant-acceleration step
 \begin{equation}
 \begin{aligned}
 \ddot{\mathbf{p}}_{c,k} &= \ddot{\mathbf{p}}_{d,k} + \mathbf{M}_d^{-1}\big(\mathbf{f}_{ext,k} - \mathbf{D}_d\dot{\tilde{\mathbf{p}}}_{c,k} - \mathbf{K}_d\tilde{\mathbf{p}}_{c,k}\big),\\
-\dot{\mathbf{p}}_{c,k+1} &= \dot{\mathbf{p}}_{c,k} + T_s\ddot{\mathbf{p}}_{c,k}, \qquad
-\mathbf{p}_{c,k+1} = \mathbf{p}_{c,k} + T_s\dot{\mathbf{p}}_{c,k+1},
+\dot{\mathbf{p}}_{c,k+1} &= \dot{\mathbf{p}}_{c,k} + T_s\ddot{\mathbf{p}}_{c,k},\\
+\mathbf{p}_{c,k+1} &= \mathbf{p}_{c,k} + T_s\dot{\mathbf{p}}_{c,k} + \tfrac12T_s^2\ddot{\mathbf{p}}_{c,k}.
 \end{aligned}
 \end{equation}
 from $\mathbf{p}_c(0) = \mathbf{p}(0)$ and $\dot{\mathbf{p}}_c(0) = \mathbf{0}$.
-For an undamped mode of frequency $\omega$ this step is stable for $\omega T_s < 2$; the stiffest case below, contact with the wall, has $\omega = 33$\,rad/s, so $\omega T_s \le 0.33$ for $T_s \le 0.01$\,s.
+The update is an approximation over each sample; its sampled contact stability depends on the coupled robot, wall and controller and must be checked numerically.
 
 The inner loop is \eqref{eq:ws_law} with $\mathbf{x}_d$ replaced by $\mathbf{x}_c = [\mathbf{p}_c;\ \phi_d]$ and its derivatives, and with the measured force cancelled:
 \begin{equation}
@@ -708,9 +802,59 @@ In Scenario A this is the deviation $\tilde{\mathbf{p}}_{ss} = \mathbf{K}_d^{-1}
 In Scenario B, the spring $\mathbf{K}_d$ and the wall act in series as for impedance control, and since $K_d = K = 100$\,N/m, \eqref{eq:imp_contact} applies unchanged: a penetration of 1.82\,mm and a contact force of 1.82\,N when the desired position lies 0.02\,m inside the wall.
 Both predictions hold for exact inner tracking; the inner error $\mathbf{p} - \mathbf{p}_c$ is the measure of how well the inner loop realizes the model.
 \subsubsection{Simulation results}
-\TODO{simulation results: Scenario A (deviation against 20\,mm, return after release), Scenario B (penetration and contact force against 1.82\,mm and 1.82\,N), inner error $\mathbf{p} - \mathbf{p}_c$.}
-\subsubsection{On the robot}
-\TODO{primary robot results.}
+Figures~\ref{fig:bonus2_sim}--\ref{fig:bonus2_sim2} show both scenarios at $T_s=0.01$\,s. In Scenario A, the $-2$\,N push produces an approximately $-20$\,mm vertical displacement, in agreement with the static prediction, and the end effector returns toward its starting position after release. Small horizontal and pitch transients remain during force changes. In Scenario B the path follows the circle in free space and flattens near the wall. The force is directed along negative $y$ during contact. In a separately recorded run of \texttt{bonus\_2.m}, the maximum penetration was 1.795\,mm, the peak contact-force magnitude was 1.795\,N, and the force at $t=6.25$\,s was $-1.765$\,N, close to the quasistatic prediction $-1.818$\,N. These numerical values are from that recorded run; the archived figure files should be regenerated from the same saved arrays before claiming exact numerical correspondence. The transient difference between the actual and compliant curves illustrates the finite inner-loop tracking error.
+
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_A_p.png}{4.0cm}
+\caption{Scenario A: position and pitch}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_A_fext.png}{4.0cm}
+\caption{Scenario A: external force}
+\end{subfigure}
+\medskip
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_A_tau.png}{4.0cm}
+\caption{Scenario A: joint torques}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_p.png}{4.0cm}
+\caption{Scenario B: position and pitch}
+\end{subfigure}
+\caption{Bonus Task 2 simulation: compliant reference, actual response, external force and torque.}
+\label{fig:bonus2_sim}
+\end{figure*}
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_fext.png}{4.0cm}
+\caption{Scenario B: external force}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_tau.png}{4.0cm}
+\caption{Scenario B: joint torques}
+\end{subfigure}
+\medskip
+\begin{subfigure}[t]{0.49\textwidth}
+\centering
+\fig{bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_xy.png}{4.0cm}
+\caption{Scenario B: path and wall}
+\end{subfigure}
+\caption{Bonus Task 2 simulation: compliant reference, actual response, external force and torque (continued).}
+\label{fig:bonus2_sim2}
+\end{figure*}
+
 \subsubsection{Observations on a second unit}
 \label{sec:adm_second}
 The OpenManipulator-X has no force sensor.
