@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.9.21)  13 DEC 2026 22:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.9.21)  13 DEC 2026 22:32
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -975,7 +975,7 @@ _vdiff_fvInf_coultrue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdif
 f_fvInf_coultrue_pf0.5_20261211_023040_pred.png  used on input line 1092.
 (pdftex.def)             Requested size: 216.71906pt x 270.84097pt.
  [17]
-Underfull \hbox (badness 2302) in paragraph at lines 1187--1190
+Underfull \hbox (badness 2302) in paragraph at lines 1195--1198
 []\OT1/ptm/m/it/10 Scenario B. \OT1/ptm/m/n/10 The or-der re-verses in free mo-
 tion: the
  []
@@ -983,10 +983,12 @@ tion: the
 [18 <./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_p.png (PNG copy)> 
 <./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_tau.png (PNG copy)> <.
 /figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_fext.png (PNG copy)>]
-[19 <./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_p.png (PNG copy)> 
-<./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_tau.png (PNG copy)> <.
-/figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_fext.png (PNG copy)> <./
-figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png (PNG copy)>]
+[19
+
+ <./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_p.png (PNG copy)> <./
+figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_tau.png (PNG copy)> <./fi
+gures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_fext.png (PNG copy)> <./fig
+ures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png (PNG copy)>]
 [20 <./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_friction.png (PNG co
 py)> <./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_D20_rerun.png (PN
 G copy)> <./figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_
@@ -1010,6 +1012,7 @@ Before submitting the final camera ready copy, remember to:
 
 
 
+
 ] (./skate_project2.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
@@ -1019,7 +1022,7 @@ L3 programming layer <2024-01-22>
 Here is how much of TeX's memory you used:
  6212 strings out of 476182
  133452 string characters out of 5795595
- 1958975 words of memory out of 5000000
+ 1959975 words of memory out of 5000000
  28140 multiletter control sequences out of 15000+600000
  602380 words of font info for 128 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
@@ -1049,7 +1052,7 @@ r/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></
 usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texl
 ive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/
 fonts/type1/urw/times/utmri8a.pfb>
-Output written on skate_project2.pdf (21 pages, 5931247 bytes).
+Output written on skate_project2.pdf (21 pages, 5932043 bytes).
 PDF statistics:
  262 PDF objects out of 1000 (max. 8388607)
  131 compressed objects within 2 object streams
