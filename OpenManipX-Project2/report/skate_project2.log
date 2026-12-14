@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2026.12.12)  14 DEC 2026 01:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022/Debian) (preloaded format=pdflatex 2026.12.12)  14 DEC 2026 02:56
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -267,6 +267,14 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@lastruleclass=\count281
 \@thisrulewidth=\dimen187
 )
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count282
+\float@exts=\toks25
+\float@box=\box55
+\@float@everytoks=\toks26
+\@floatcapt=\box56
+)
 (/usr/share/texlive/texmf-dist/tex/latex/caption/subcaption.sty
 Package: subcaption 2022/01/07 v1.5 Sub-captions (AR)
 
@@ -302,52 +310,53 @@ Package caption Warning: Unknown document class (or package),
 (caption)                standard defaults will be used.
 See the caption package documentation for explanation.
 
-\c@caption@flags=\count282
-\c@continuedfloat=\count283
+\c@caption@flags=\count283
+\c@continuedfloat=\count284
+Package caption Info: float package is loaded.
 )
-\c@subfigure=\count284
-\c@subtable=\count285
+\c@subfigure=\count285
+\c@subtable=\count286
 ) (/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2023-01-16 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count286
-\l__pdf_internal_box=\box55
+\l__color_backend_stack_int=\count287
+\l__pdf_internal_box=\box57
 )
 (./skate_project2.aux)
 \openout1 = `skate_project2.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 44.
-LaTeX Font Info:    ... okay on input line 44.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 44.
-LaTeX Font Info:    ... okay on input line 44.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 44.
-LaTeX Font Info:    ... okay on input line 44.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 44.
-LaTeX Font Info:    ... okay on input line 44.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 44.
-LaTeX Font Info:    ... okay on input line 44.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 44.
-LaTeX Font Info:    ... okay on input line 44.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 44.
-LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 45.
+LaTeX Font Info:    ... okay on input line 45.
 
 -- Lines per column: 56 (exact).
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count287
+\scratchcounter=\count288
 \scratchdimen=\dimen196
-\scratchbox=\box56
-\nofMPsegments=\count288
-\nofMParguments=\count289
-\everyMPshowfont=\toks25
-\MPscratchCnt=\count290
+\scratchbox=\box58
+\nofMPsegments=\count289
+\nofMParguments=\count290
+\everyMPshowfont=\toks27
+\MPscratchCnt=\count291
 \MPscratchDim=\dimen197
-\MPnumerator=\count291
-\makeMPintoPDFobject=\count292
-\everyMPtoPDFconversion=\toks26
+\MPnumerator=\count292
+\makeMPintoPDFobject=\count293
+\everyMPtoPDFconversion=\toks28
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
@@ -359,123 +368,150 @@ e
 ))
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 74.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 76.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 74.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 76.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}
+)
+<figures/identification/joint_positions.png, id=1, 722.7pt x 433.62pt>
+File: figures/identification/joint_positions.png Graphic file (type png)
+<use figures/identification/joint_positions.png>
+Package pdftex.def Info: figures/identification/joint_positions.png  used on in
+put line 101.
+(pdftex.def)             Requested size: 232.19843pt x 139.31702pt.
+<figures/identification/estimated_torques.png, id=3, 722.7pt x 433.62pt>
+File: figures/identification/estimated_torques.png Graphic file (type png)
+<use figures/identification/estimated_torques.png>
+Package pdftex.def Info: figures/identification/estimated_torques.png  used on 
+input line 107.
+(pdftex.def)             Requested size: 232.19843pt x 139.31702pt.
+ [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}
 
 
-] [2]
-<figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_q.png, id=24, 430.0065
+]
+Underfull \hbox (badness 1496) in paragraph at lines 188--189
+\OT1/ptm/m/n/10 manded ex-ci-ta-tion is $\OT1/cmr/m/n/10 [0\OML/cmm/m/it/10 :\O
+T1/cmr/m/n/10 244\OML/cmm/m/it/10 ;  \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cm
+r/m/n/10 051\OML/cmm/m/it/10 ;  \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n
+/10 055\OML/cmm/m/it/10 ;  \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 1
+51][]$\OT1/ptm/m/n/10 rad
+ []
+
+
+Underfull \hbox (badness 1521) in paragraph at lines 188--189
+\OT1/ptm/m/n/10 for joints 1--4. These are excitation-tracking er-rors, not
+ []
+
+
+Underfull \hbox (badness 4072) in paragraph at lines 188--189
+\OT1/ptm/m/n/10 er-rors of the iden-ti-fied dy-nam-ics model. The fil-tered
+ []
+
+
+Underfull \hbox (badness 2401) in paragraph at lines 188--189
+\OT1/ptm/m/n/10 iden-ti-fied model pa-ram-e-ters in-clude $\OML/cmm/m/it/10 m[]
+ \OT1/cmr/m/n/10 = 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 1821$\OT1/ptm/m/n/10 kg,
+ []
+
+[2 <./figures/identification/joint_positions.png> <./figures/identification/est
+imated_torques.png>]
+<figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_q.png, id=29, 430.0065
 pt x 303.7749pt>
 File: figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_q.png Graphic fil
 e (type png)
 <use figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_q.png>
 Package pdftex.def Info: figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_1
-0_q.png  used on input line 231.
+0_q.png  used on input line 257.
 (pdftex.def)             Requested size: 252.84283pt x 178.61842pt.
-<figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_qdot.png, id=25, 428.8
+<figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_qdot.png, id=30, 428.8
 02pt x 303.7749pt>
 File: figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_qdot.png Graphic 
 file (type png)
 <use figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_qdot.png>
 Package pdftex.def Info: figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_1
-0_qdot.png  used on input line 235.
+0_qdot.png  used on input line 261.
 (pdftex.def)             Requested size: 252.84283pt x 179.11902pt.
-<figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_e.png, id=26, 433.1382
+<figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_e.png, id=31, 433.1382
 pt x 303.7749pt>
 File: figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_e.png Graphic fil
 e (type png)
 <use figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_e.png>
 Package pdftex.def Info: figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_1
-0_e.png  used on input line 239.
+0_e.png  used on input line 265.
 (pdftex.def)             Requested size: 252.84283pt x 177.32982pt.
-<figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_tau.png, id=27, 432.65
+<figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_tau.png, id=32, 432.65
 64pt x 303.7749pt>
 File: figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_tau.png Graphic f
 ile (type png)
 <use figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_tau.png>
 Package pdftex.def Info: figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_1
-0_tau.png  used on input line 243.
+0_tau.png  used on input line 269.
 (pdftex.def)             Requested size: 252.84283pt x 177.52914pt.
+ [3] [4 <./figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_q.png (PNG c
+opy)> <./figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_qdot.png (PNG 
+copy)> <./figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_e.png (PNG co
+py)> <./figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_tau.png (PNG co
+py)>]
 <figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_
-z.png, id=28, 439.6425pt x 212.2329pt>
+z.png, id=42, 439.6425pt x 212.2329pt>
 File: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p2
 0.04_z.png Graphic file (type png)
 <use figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20
 .04_z.png>
 Package pdftex.def Info: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rh
-o16.3_eps0.00087_p20.04_z.png  used on input line 330.
+o16.3_eps0.00087_p20.04_z.png  used on input line 356.
 (pdftex.def)             Requested size: 252.0pt x 121.64758pt.
 <figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_
-q.png, id=29, 430.0065pt x 303.7749pt>
+q.png, id=43, 430.0065pt x 303.7749pt>
 File: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p2
 0.04_q.png Graphic file (type png)
 <use figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20
 .04_q.png>
 Package pdftex.def Info: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rh
-o16.3_eps0.00087_p20.04_q.png  used on input line 338.
+o16.3_eps0.00087_p20.04_q.png  used on input line 364.
 (pdftex.def)             Requested size: 252.84283pt x 178.61842pt.
 <figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_
-qdot.png, id=30, 428.802pt x 303.7749pt>
+qdot.png, id=44, 428.802pt x 303.7749pt>
 File: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p2
 0.04_qdot.png Graphic file (type png)
 <use figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20
 .04_qdot.png>
 Package pdftex.def Info: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rh
-o16.3_eps0.00087_p20.04_qdot.png  used on input line 342.
+o16.3_eps0.00087_p20.04_qdot.png  used on input line 368.
 (pdftex.def)             Requested size: 252.84283pt x 179.11902pt.
 <figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_
-e.png, id=31, 433.1382pt x 303.7749pt>
+e.png, id=45, 433.1382pt x 303.7749pt>
 File: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p2
 0.04_e.png Graphic file (type png)
 <use figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20
 .04_e.png>
 Package pdftex.def Info: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rh
-o16.3_eps0.00087_p20.04_e.png  used on input line 346.
+o16.3_eps0.00087_p20.04_e.png  used on input line 372.
 (pdftex.def)             Requested size: 252.84283pt x 177.32982pt.
 <figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_
-tau.png, id=32, 432.6564pt x 303.7749pt>
+tau.png, id=46, 432.6564pt x 303.7749pt>
 File: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p2
 0.04_tau.png Graphic file (type png)
 <use figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20
 .04_tau.png>
 Package pdftex.def Info: figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rh
-o16.3_eps0.00087_p20.04_tau.png  used on input line 350.
+o16.3_eps0.00087_p20.04_tau.png  used on input line 376.
 (pdftex.def)             Requested size: 252.84283pt x 177.52914pt.
- [3]
-Underfull \hbox (badness 2818) in paragraph at lines 370--372
+
+Underfull \hbox (badness 2818) in paragraph at lines 396--398
 []\OT1/ptm/m/n/10 For safety, the com-manded torques are sat-u-rated at
  []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [4 <./figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_q.png (PNG copy)
-> <./figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_qdot.png (PNG copy
-)> <./figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_e.png (PNG copy)>
- <./figures/task1/Kp25_Kd10_Kd34_10/task1_Kp25_Kd10_Kd34_10_tau.png (PNG copy)>
- <./figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.
-04_z.png (PNG copy)>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [5 <./figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p
-20.04_q.png (PNG copy)> <./figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_
-rho16.3_eps0.00087_p20.04_qdot.png (PNG copy)> <./figures/task2/d1_rho16.3_eps0
-.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_e.png (PNG copy)> <./figures/t
-ask2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_tau.png (P
-NG copy)>]
 <figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.
 08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-
-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp_q.png, id=45, 425.4294p
+0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp_q.png, id=47, 425.4294p
 t x 303.7749pt>
 File: figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.
 16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc
@@ -487,11 +523,11 @@ File: figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.
 Package pdftex.def Info: figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-
 12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd
 6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp
-_q.png  used on input line 431.
+_q.png  used on input line 457.
 (pdftex.def)             Requested size: 252.84283pt x 180.54204pt.
 <figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.
 08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-
-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp_qdot.png, id=46, 425.67
+0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp_qdot.png, id=48, 425.67
 03pt x 303.7749pt>
 File: figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.
 16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc
@@ -503,11 +539,11 @@ ile (type png)
 Package pdftex.def Info: figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-
 12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd
 6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp
-_qdot.png  used on input line 435.
+_qdot.png  used on input line 461.
 (pdftex.def)             Requested size: 252.84283pt x 180.44006pt.
 <figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.
 08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-
-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp_e.png, id=47, 428.5611p
+0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp_e.png, id=49, 428.5611p
 t x 303.7749pt>
 File: figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.
 16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc
@@ -519,11 +555,11 @@ File: figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.
 Package pdftex.def Info: figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-
 12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd
 6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp
-_e.png  used on input line 439.
+_e.png  used on input line 465.
 (pdftex.def)             Requested size: 252.84283pt x 179.22563pt.
 <figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.
 08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-
-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp_tau.png, id=48, 428.079
+0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp_tau.png, id=50, 428.079
 3pt x 303.7749pt>
 File: figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.
 16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc
@@ -535,12 +571,14 @@ le (type png)
 Package pdftex.def Info: figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-
 12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd
 6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp
-_tau.png  used on input line 443.
+_tau.png  used on input line 469.
 (pdftex.def)             Requested size: 252.84283pt x 179.4203pt.
+[5 <./figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p2
+0.04_z.png (PNG copy)>]
 <figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_F
 c0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-
 79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_0
-02505_z.png, id=49, 436.029pt x 212.2329pt>
+02505_z.png, id=56, 436.029pt x 212.2329pt>
 File: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-1
 2.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-
 60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261
@@ -552,12 +590,12 @@ File: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-1
 Package pdftex.def Info: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-3
 9.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho1
 6.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.
-01_pf0.5_vraw_20261211_002505_z.png  used on input line 460.
+01_pf0.5_vraw_20261211_002505_z.png  used on input line 486.
 (pdftex.def)             Requested size: 252.0pt x 122.66121pt.
 <figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_F
 c0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-
 79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_0
-02505_simcmp_q.png, id=50, 425.4294pt x 303.7749pt>
+02505_simcmp_q.png, id=57, 425.4294pt x 303.7749pt>
 File: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-1
 2.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-
 60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261
@@ -569,12 +607,12 @@ File: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-1
 Package pdftex.def Info: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-3
 9.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho1
 6.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.
-01_pf0.5_vraw_20261211_002505_simcmp_q.png  used on input line 468.
+01_pf0.5_vraw_20261211_002505_simcmp_q.png  used on input line 494.
 (pdftex.def)             Requested size: 252.84283pt x 180.54204pt.
 <figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_F
 c0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-
 79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_0
-02505_simcmp_qdot.png, id=51, 425.6703pt x 303.7749pt>
+02505_simcmp_qdot.png, id=58, 425.6703pt x 303.7749pt>
 File: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-1
 2.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-
 60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261
@@ -586,12 +624,12 @@ File: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-1
 Package pdftex.def Info: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-3
 9.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho1
 6.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.
-01_pf0.5_vraw_20261211_002505_simcmp_qdot.png  used on input line 472.
+01_pf0.5_vraw_20261211_002505_simcmp_qdot.png  used on input line 498.
 (pdftex.def)             Requested size: 252.84283pt x 180.44006pt.
 <figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_F
 c0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-
 79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_0
-02505_simcmp_e.png, id=52, 428.5611pt x 303.7749pt>
+02505_simcmp_e.png, id=59, 428.5611pt x 303.7749pt>
 File: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-1
 2.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-
 60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261
@@ -603,12 +641,12 @@ File: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-1
 Package pdftex.def Info: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-3
 9.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho1
 6.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.
-01_pf0.5_vraw_20261211_002505_simcmp_e.png  used on input line 476.
+01_pf0.5_vraw_20261211_002505_simcmp_e.png  used on input line 502.
 (pdftex.def)             Requested size: 252.84283pt x 179.22563pt.
 <figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_F
 c0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-
 79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_0
-02505_simcmp_tau.png, id=53, 428.0793pt x 303.7749pt>
+02505_simcmp_tau.png, id=60, 428.0793pt x 303.7749pt>
 File: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-1
 2.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-
 60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261
@@ -620,320 +658,296 @@ File: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-1
 Package pdftex.def Info: figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-3
 9.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho1
 6.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.
-01_pf0.5_vraw_20261211_002505_simcmp_tau.png  used on input line 480.
+01_pf0.5_vraw_20261211_002505_simcmp_tau.png  used on input line 506.
 (pdftex.def)             Requested size: 252.84283pt x 179.4203pt.
-
-[6] [7 <./figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.1
-7-0.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.
-6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp_q.png (PNG cop
-y)> <./figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0
-.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_F
-c0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp_qdot.png (PNG cop
-y)> <./figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0
-.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_F
-c0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp_e.png (PNG copy)>
- <./figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16
--0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.
-03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp_tau.png (PNG copy)> 
-<./figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6
-_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.
-1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211
-_002505_z.png (PNG copy)>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [8 <./figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-
-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25
--60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_2026
-1211_002505_simcmp_q.png (PNG copy)> <./figures/task2_robot/rho16.3_eps0.0075_K
+ [6 <./figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p
+20.04_q.png (PNG copy)> <./figures/task2/d1_rho16.3_eps0.00087_p20.04/task2_d1_
+rho16.3_eps0.00087_p20.04_qdot.png (PNG copy)> <./figures/task2/d1_rho16.3_eps0
+.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_e.png (PNG copy)> <./figures/t
+ask2/d1_rho16.3_eps0.00087_p20.04/task2_d1_rho16.3_eps0.00087_p20.04_tau.png (P
+NG copy)>] [7 <./figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0
+.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-2
+3.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp_q.png (
+PNG copy)> <./figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03
+-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1
+-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp_qdot.png (
+PNG copy)> <./figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03
+-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1
+-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp_e.png (PNG
+ copy)> <./figures/task1_robot/Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.
+17-0.16-0.08_Ts0.01_pf0.5_vraw/task1_robot_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12
+.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002444_simcmp_tau.png (PNG 
+copy)> <./figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23
+.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_K
+p25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_2
+0261211_002505_z.png (PNG copy)>] [8 <./figures/task2_robot/rho16.3_eps0.0075_K
 p25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/t
 ask2_robot_rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17
--0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002505_simcmp_qdot.png (PNG copy)> <./fig
-ures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.0
-3-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-79.2
--39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_00250
-5_simcmp_e.png (PNG copy)> <./figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-7
+-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002505_simcmp_q.png (PNG copy)> <./figure
+s/task2_robot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0
+.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-79.2-39
+.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002505_s
+imcmp_qdot.png (PNG copy)> <./figures/task2_robot/rho16.3_eps0.0075_Kp25-60.1-7
 9.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw/task2_robot
 _rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0.08
-_Ts0.01_pf0.5_vraw_20261211_002505_simcmp_tau.png (PNG copy)>]
-Underfull \hbox (badness 7468) in paragraph at lines 565--569
+_Ts0.01_pf0.5_vraw_20261211_002505_simcmp_e.png (PNG copy)> <./figures/task2_ro
+bot/rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.7-23.1-12.6_Fc0.03-0.17-0.16-0
+.08_Ts0.01_pf0.5_vraw/task2_robot_rho16.3_eps0.0075_Kp25-60.1-79.2-39.9_Kd6-21.
+7-23.1-12.6_Fc0.03-0.17-0.16-0.08_Ts0.01_pf0.5_vraw_20261211_002505_simcmp_tau.
+png (PNG copy)>]
+Underfull \hbox (badness 7468) in paragraph at lines 591--595
 \OT1/ptm/m/n/10 so the ef-fec-tive damp-ing ra-tio is $\OML/cmm/m/it/10 ^^P[] \
 OT1/cmr/m/n/10 = (\OML/cmm/m/it/10 k[] \OMS/cmsy/m/n/10 ^^@
  []
 
 [9]
-<figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_x.png, id=74, 438.6789
+<figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_x.png, id=79, 438.6789
 pt x 303.7749pt>
 File: figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_x.png Graphic fil
 e (type png)
 <use figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_x.png>
 Package pdftex.def Info: figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.0
-1_x.png  used on input line 655.
+1_x.png  used on input line 681.
 (pdftex.def)             Requested size: 252.84283pt x 175.08638pt.
-<figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_xy.png, id=75, 293.657
+<figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_xy.png, id=80, 293.657
 1pt x 305.943pt>
 File: figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_xy.png Graphic fi
 le (type png)
 <use figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_xy.png>
 Package pdftex.def Info: figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.0
-1_xy.png  used on input line 661.
+1_xy.png  used on input line 687.
 (pdftex.def)             Requested size: 252.84283pt x 263.41861pt.
-<figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_e.png, id=76, 429.2838
+<figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_e.png, id=81, 429.2838
 pt x 303.7749pt>
 File: figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_e.png Graphic fil
 e (type png)
 <use figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_e.png>
 Package pdftex.def Info: figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.0
-1_e.png  used on input line 667.
+1_e.png  used on input line 693.
 (pdftex.def)             Requested size: 252.84283pt x 178.91971pt.
-<figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_q.png, id=77, 428.5611
+<figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_q.png, id=82, 428.5611
 pt x 303.7749pt>
 File: figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_q.png Graphic fil
 e (type png)
 <use figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_q.png>
 Package pdftex.def Info: figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.0
-1_q.png  used on input line 673.
+1_q.png  used on input line 699.
 (pdftex.def)             Requested size: 252.84283pt x 179.22563pt.
-<figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_tau.png, id=78, 434.10
+<figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_tau.png, id=83, 434.10
 18pt x 303.7749pt>
 File: figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_tau.png Graphic f
 ile (type png)
 <use figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_tau.png>
 Package pdftex.def Info: figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.0
-1_tau.png  used on input line 683.
+1_tau.png  used on input line 709.
 (pdftex.def)             Requested size: 252.84283pt x 176.93584pt.
-<figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_detJ.png, id=79, 431.9
+<figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_detJ.png, id=84, 431.9
 337pt x 212.2329pt>
 File: figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_detJ.png Graphic 
 file (type png)
 <use figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_detJ.png>
 Package pdftex.def Info: figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.0
-1_detJ.png  used on input line 689.
+1_detJ.png  used on input line 715.
 (pdftex.def)             Requested size: 252.84283pt x 124.23831pt.
-LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 6
-97.
- (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1pcr.fd
-File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
-)
-Underfull \hbox (badness 10000) in paragraph at lines 697--698
-\OT1/ptm/m/n/10 It used $\OT1/cmr/bx/n/10 K[] \OT1/cmr/m/n/10 = 225\OT1/cmr/bx/
-n/10 I$\OT1/ptm/m/n/10 , $\OT1/cmr/bx/n/10 K[] \OT1/cmr/m/n/10 = 21\OT1/cmr/bx/
-n/10 I$\OT1/ptm/m/n/10 , a 0.01s
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 697--698
-\OT1/ptm/m/n/10 tar-get pe-riod and error-directed fric-tion as-sis-tance
- []
-
-
-Underfull \hbox (badness 4391) in paragraph at lines 697--698
-\OT1/ptm/m/n/10 scaled by 0.6. Its mea-sured ini-tial con-fig-u-ra-tion was
- []
-
-
-Underfull \hbox (badness 1715) in paragraph at lines 697--698
-\OT1/ptm/m/n/10 sam-pled $\OMS/cmsy/m/n/10 j [] \OT1/cmr/bx/n/10 J[]\OMS/cmsy/m
-/n/10 j$ \OT1/ptm/m/n/10 was 0.00214. Fig-ures 9[]--10[] show the
- []
-
-<figures/bonus1_robot/20261211_071925/workspace.png, id=80, 1304.875pt x 903.37
+<figures/bonus1_robot/20261211_071925/workspace.png, id=85, 1304.875pt x 903.37
 5pt>
 File: figures/bonus1_robot/20261211_071925/workspace.png Graphic file (type png
 )
 <use figures/bonus1_robot/20261211_071925/workspace.png>
 Package pdftex.def Info: figures/bonus1_robot/20261211_071925/workspace.png  us
-ed on input line 705.
+ed on input line 731.
 (pdftex.def)             Requested size: 252.84283pt x 175.03398pt.
-<figures/bonus1_robot/20261211_071925/path.png, id=81, 1304.875pt x 903.375pt>
+<figures/bonus1_robot/20261211_071925/path.png, id=86, 1304.875pt x 903.375pt>
 File: figures/bonus1_robot/20261211_071925/path.png Graphic file (type png)
 <use figures/bonus1_robot/20261211_071925/path.png>
 Package pdftex.def Info: figures/bonus1_robot/20261211_071925/path.png  used on
- input line 711.
+ input line 737.
 (pdftex.def)             Requested size: 252.84283pt x 175.03398pt.
-<figures/bonus1_robot/20261211_071925/error.png, id=82, 1304.875pt x 903.375pt>
+<figures/bonus1_robot/20261211_071925/error.png, id=87, 1304.875pt x 903.375pt>
 
 File: figures/bonus1_robot/20261211_071925/error.png Graphic file (type png)
 <use figures/bonus1_robot/20261211_071925/error.png>
 Package pdftex.def Info: figures/bonus1_robot/20261211_071925/error.png  used o
-n input line 717.
+n input line 743.
 (pdftex.def)             Requested size: 252.84283pt x 175.03398pt.
-<figures/bonus1_robot/20261211_071925/joints.png, id=83, 1304.875pt x 903.375pt
+<figures/bonus1_robot/20261211_071925/joints.png, id=88, 1304.875pt x 903.375pt
 >
 File: figures/bonus1_robot/20261211_071925/joints.png Graphic file (type png)
 <use figures/bonus1_robot/20261211_071925/joints.png>
 Package pdftex.def Info: figures/bonus1_robot/20261211_071925/joints.png  used 
-on input line 723.
+on input line 749.
 (pdftex.def)             Requested size: 252.84283pt x 175.03398pt.
-<figures/bonus1_robot/20261211_071925/torques.png, id=84, 1304.875pt x 903.375p
+<figures/bonus1_robot/20261211_071925/torques.png, id=89, 1304.875pt x 903.375p
 t>
 File: figures/bonus1_robot/20261211_071925/torques.png Graphic file (type png)
 <use figures/bonus1_robot/20261211_071925/torques.png>
 Package pdftex.def Info: figures/bonus1_robot/20261211_071925/torques.png  used
- on input line 733.
+ on input line 759.
 (pdftex.def)             Requested size: 252.84283pt x 175.03398pt.
-<figures/bonus1_robot/20261211_071925/determinant.png, id=85, 1304.875pt x 903.
+<figures/bonus1_robot/20261211_071925/determinant.png, id=90, 1304.875pt x 903.
 375pt>
 File: figures/bonus1_robot/20261211_071925/determinant.png Graphic file (type p
 ng)
 <use figures/bonus1_robot/20261211_071925/determinant.png>
 Package pdftex.def Info: figures/bonus1_robot/20261211_071925/determinant.png  
-used on input line 739.
+used on input line 765.
 (pdftex.def)             Requested size: 252.84283pt x 175.03398pt.
-[10] [11 <./figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_x.png (PNG 
-copy)> <./figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_xy.png (PNG c
-opy)> <./figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_e.png (PNG cop
-y)> <./figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_q.png (PNG copy)
->]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [12 <./figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_tau.png (PNG co
-py)> <./figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_detJ.png (PNG c
-opy)> <./figures/bonus1_robot/20261211_071925/workspace.png> <./figures/bonus1_
-robot/20261211_071925/path.png> <./figures/bonus1_robot/20261211_071925/error.p
-ng> <./figures/bonus1_robot/20261211_071925/joints.png>]
-<figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_A_p.png, id=96, 438.67
-89pt x 303.7749pt>
+ [10] [11 <./figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_x.png (PNG
+ copy)> <./figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_xy.png (PNG 
+copy)> <./figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_e.png (PNG co
+py)> <./figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_q.png (PNG copy
+)>] [12 <./figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_tau.png (PNG
+ copy)> <./figures/bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_detJ.png (PN
+G copy)> <./figures/bonus1_robot/20261211_071925/workspace.png> <./figures/bonu
+s1_robot/20261211_071925/path.png> <./figures/bonus1_robot/20261211_071925/erro
+r.png> <./figures/bonus1_robot/20261211_071925/joints.png>] [13 <./figures/bonu
+s1_robot/20261211_071925/torques.png> <./figures/bonus1_robot/20261211_071925/d
+eterminant.png>]
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 8
+31.
+ (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1pcr.fd
+File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
+)
+<figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_A_p.png, id=104, 438.6
+789pt x 303.7749pt>
 File: figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_A_p.png Graphic f
 ile (type png)
 <use figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_A_p.png>
 Package pdftex.def Info: figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.0
-1_A_p.png  used on input line 811.
+1_A_p.png  used on input line 837.
 (pdftex.def)             Requested size: 252.84283pt x 175.08638pt.
-<figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_A_fext.png, id=97, 434
-.8245pt x 211.992pt>
+<figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_A_fext.png, id=105, 43
+4.8245pt x 211.992pt>
 File: figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_A_fext.png Graphi
 c file (type png)
 <use figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_A_fext.png>
 Package pdftex.def Info: figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.0
-1_A_fext.png  used on input line 817.
+1_A_fext.png  used on input line 843.
 (pdftex.def)             Requested size: 252.84283pt x 123.27243pt.
-<figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_A_tau.png, id=98, 428.
-0793pt x 303.7749pt>
+<figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_A_tau.png, id=106, 428
+.0793pt x 303.7749pt>
 File: figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_A_tau.png Graphic
  file (type png)
 <use figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_A_tau.png>
 Package pdftex.def Info: figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.0
-1_A_tau.png  used on input line 823.
+1_A_tau.png  used on input line 849.
 (pdftex.def)             Requested size: 252.84283pt x 179.4203pt.
-<figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_p.png, id=99, 434.10
-18pt x 303.7749pt>
+<figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_p.png, id=107, 434.1
+018pt x 303.7749pt>
 File: figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_p.png Graphic f
 ile (type png)
 <use figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_p.png>
 Package pdftex.def Info: figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.0
-1_B_p.png  used on input line 829.
+1_B_p.png  used on input line 855.
 (pdftex.def)             Requested size: 252.84283pt x 176.93584pt.
-<figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_fext.png, id=100, 43
+<figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_fext.png, id=108, 43
 4.8245pt x 211.992pt>
 File: figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_fext.png Graphi
 c file (type png)
 <use figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_fext.png>
 Package pdftex.def Info: figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.0
-1_B_fext.png  used on input line 839.
+1_B_fext.png  used on input line 865.
 (pdftex.def)             Requested size: 252.84283pt x 123.27243pt.
-<figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_tau.png, id=101, 432
+<figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_tau.png, id=109, 432
 .6564pt x 303.7749pt>
 File: figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_tau.png Graphic
  file (type png)
 <use figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_tau.png>
 Package pdftex.def Info: figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.0
-1_B_tau.png  used on input line 845.
+1_B_tau.png  used on input line 871.
 (pdftex.def)             Requested size: 252.84283pt x 177.52914pt.
-<figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_xy.png, id=102, 293.
+<figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_xy.png, id=110, 293.
 6571pt x 305.943pt>
 File: figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_xy.png Graphic 
 file (type png)
 <use figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_xy.png>
 Package pdftex.def Info: figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.0
-1_B_xy.png  used on input line 851.
+1_B_xy.png  used on input line 877.
 (pdftex.def)             Requested size: 252.84283pt x 263.41861pt.
- [13 <./figures/bonus1_robot/20261211_071925/torques.png> <./figures/bonus1_rob
-ot/20261211_071925/determinant.png>] [14 <./figures/bonus2/Kp25_Kd10_Ts0.01/bon
-us2_Kp25_Kd10_Ts0.01_A_p.png (PNG copy)> <./figures/bonus2/Kp25_Kd10_Ts0.01/bon
-us2_Kp25_Kd10_Ts0.01_A_fext.png (PNG copy)> <./figures/bonus2/Kp25_Kd10_Ts0.01/
-bonus2_Kp25_Kd10_Ts0.01_A_tau.png (PNG copy)> <./figures/bonus2/Kp25_Kd10_Ts0.0
-1/bonus2_Kp25_Kd10_Ts0.01_B_p.png (PNG copy)>] [15 <./figures/bonus2/Kp25_Kd10_
-Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_fext.png (PNG copy)> <./figures/bonus2/Kp25_Kd
-10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_tau.png (PNG copy)> <./figures/bonus2/Kp25_
-Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_xy.png (PNG copy)>]
-<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_p.png, id=113, 434.1018p
+
+[14] [15 <./figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_A_p.png (PN
+G copy)> <./figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_A_fext.png 
+(PNG copy)> <./figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_A_tau.pn
+g (PNG copy)> <./figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B_p.pn
+g (PNG copy)>] [16 <./figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.01_B
+_fext.png (PNG copy)> <./figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0.0
+1_B_tau.png (PNG copy)> <./figures/bonus2/Kp25_Kd10_Ts0.01/bonus2_Kp25_Kd10_Ts0
+.01_B_xy.png (PNG copy)>]
+<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_p.png, id=121, 434.1018p
 t x 303.7749pt>
 File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_p.png Graphic file 
 (type png)
 <use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_p.png>
 Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_
-p.png  used on input line 1005.
+p.png  used on input line 1031.
 (pdftex.def)             Requested size: 190.91748pt x 133.6011pt.
-<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_tau.png, id=114, 432.656
+<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_tau.png, id=122, 432.656
 4pt x 303.7749pt>
 File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_tau.png Graphic fil
 e (type png)
 <use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_tau.png>
 Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_
-tau.png  used on input line 1009.
+tau.png  used on input line 1035.
 (pdftex.def)             Requested size: 190.91748pt x 134.05072pt.
-<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_fext.png, id=115, 434.82
+<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_fext.png, id=123, 434.82
 45pt x 211.992pt>
 File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_fext.png Graphic fi
 le (type png)
 <use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_fext.png>
 Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_
-fext.png  used on input line 1013.
+fext.png  used on input line 1039.
 (pdftex.def)             Requested size: 123.84283pt x 60.37628pt.
-<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_p.png, id=116, 434.1018p
+<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_p.png, id=124, 434.1018p
 t x 303.7749pt>
 File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_p.png Graphic file 
 (type png)
 <use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_p.png>
 Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_
-p.png  used on input line 1023.
+p.png  used on input line 1049.
 (pdftex.def)             Requested size: 252.84283pt x 176.93584pt.
-<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_tau.png, id=117, 432.656
+<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_tau.png, id=125, 432.656
 4pt x 303.7749pt>
 File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_tau.png Graphic fil
 e (type png)
 <use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_tau.png>
 Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_
-tau.png  used on input line 1027.
+tau.png  used on input line 1053.
 (pdftex.def)             Requested size: 252.84283pt x 177.52914pt.
-<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_fext.png, id=118, 434.82
+<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_fext.png, id=126, 434.82
 45pt x 211.992pt>
 File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_fext.png Graphic fi
 le (type png)
 <use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_fext.png>
 Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_
-fext.png  used on input line 1031.
+fext.png  used on input line 1057.
 (pdftex.def)             Requested size: 252.84283pt x 123.27243pt.
-<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png, id=119, 300.8841
+<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png, id=127, 300.8841
 pt x 306.6657pt>
 File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png Graphic file
  (type png)
 <use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png>
 Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_
-xy.png  used on input line 1035.
+xy.png  used on input line 1061.
 (pdftex.def)             Requested size: 206.39685pt x 210.3642pt.
-<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_friction.png, id=120, 434.
+<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_friction.png, id=128, 434.
 1018pt x 303.7749pt>
 File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_friction.png Graphic 
 file (type png)
 <use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_friction.png>
 Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_fr
-iction.png  used on input line 1045.
+iction.png  used on input line 1071.
 (pdftex.def)             Requested size: 252.84283pt x 176.93584pt.
-<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_D20_rerun.png, id=121, 4
+<figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_D20_rerun.png, id=129, 4
 28.0793pt x 400.3758pt>
 File: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_D20_rerun.png Graph
 ic file (type png)
 <use figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_D20_rerun.png>
 Package pdftex.def Info: figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_
-D20_rerun.png  used on input line 1050.
+D20_rerun.png  used on input line 1076.
 (pdftex.def)             Requested size: 206.39685pt x 193.03958pt.
 <figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf
 0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_2
-0261211_023040_ptil.png, id=122, 427.3566pt x 406.6392pt>
+0261211_023040_ptil.png, id=130, 427.3566pt x 406.6392pt>
 File: figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultr
 ue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf
 0.5_20261211_023040_ptil.png Graphic file (type png)
@@ -942,11 +956,11 @@ e_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0
 .5_20261211_023040_ptil.png>
 Package pdftex.def Info: figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01
 _vdiff_fvInf_coultrue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdif
-f_fvInf_coultrue_pf0.5_20261211_023040_ptil.png  used on input line 1061.
+f_fvInf_coultrue_pf0.5_20261211_023040_ptil.png  used on input line 1087.
 (pdftex.def)             Requested size: 252.84283pt x 240.59137pt.
 <figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf
 0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_2
-0261211_023040_pred.png, id=123, 428.3202pt x 535.2798pt>
+0261211_023040_pred.png, id=131, 428.3202pt x 535.2798pt>
 File: figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultr
 ue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf
 0.5_20261211_023040_pred.png Graphic file (type png)
@@ -955,42 +969,29 @@ e_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0
 .5_20261211_023040_pred.png>
 Package pdftex.def Info: figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01
 _vdiff_fvInf_coultrue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdif
-f_fvInf_coultrue_pf0.5_20261211_023040_pred.png  used on input line 1066.
+f_fvInf_coultrue_pf0.5_20261211_023040_pred.png  used on input line 1092.
 (pdftex.def)             Requested size: 216.71906pt x 270.84097pt.
- [16]
+ [17]
 
-LaTeX Warning: Text page 17 contains only floats.
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
+LaTeX Warning: Text page 18 contains only floats.
 
 
+LaTeX Warning: Text page 18 contains only floats.
 
-LaTeX Warning: Text page 17 contains only floats.
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [17 <./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_p.png (PNG copy)>
- <./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_tau.png (PNG copy)> <
-./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_fext.png (PNG copy)> <.
-/figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_p.png (PNG copy)> <./fig
-ures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_tau.png (PNG copy)> <./figur
-es/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_fext.png (PNG copy)> <./figure
-s/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png (PNG copy)>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [18 <./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_friction.png (PNG c
-opy)> <./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_D20_rerun.png (P
-NG copy)> <./figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf
-_coultrue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coul
-true_pf0.5_20261211_023040_ptil.png (PNG copy)> <./figures/bonus3_robot/K100-10
-0-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5/bonus3_robot_K100-100-100
--1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_20261211_023040_pred.png (PNG 
-copy)>]
+[18 <./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_p.png (PNG copy)> 
+<./figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_tau.png (PNG copy)> <.
+/figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_fext.png (PNG copy)> <./
+figures/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_p.png (PNG copy)> <./figu
+res/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_tau.png (PNG copy)> <./figure
+s/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_fext.png (PNG copy)> <./figures
+/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png (PNG copy)>] [19 <./figur
+es/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_friction.png (PNG copy)> <./figu
+res/bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_D20_rerun.png (PNG copy)> <./
+figures/bonus3_robot/K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0
+.5/bonus3_robot_K100-100-100-1_D2-2-2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5_20
+261211_023040_ptil.png (PNG copy)> <./figures/bonus3_robot/K100-100-100-1_D2-2-
+2-0.01_Ts0.01_vdiff_fvInf_coultrue_pf0.5/bonus3_robot_K100-100-100-1_D2-2-2-0.0
+1_Ts0.01_vdiff_fvInf_coultrue_pf0.5_20261211_023040_pred.png (PNG copy)>]
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -1002,17 +1003,19 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[19
+[20
+
+
 
 ] (./skate_project2.aux) ) 
 Here is how much of TeX's memory you used:
- 6126 strings out of 477975
- 129007 string characters out of 5839280
- 1887330 words of memory out of 5000000
- 26140 multiletter control sequences out of 15000+600000
+ 6207 strings out of 477975
+ 130767 string characters out of 5839280
+ 1882330 words of memory out of 5000000
+ 26214 multiletter control sequences out of 15000+600000
  556598 words of font info for 124 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 67i,20n,77p,1074b,525s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 67i,20n,77p,1121b,530s stack positions out of 10000i,1000n,20000p,200000b,200000s
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8
 r.enc}</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb>
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/s
@@ -1039,10 +1042,10 @@ urier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pf
 b></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on skate_project2.pdf (19 pages, 5457160 bytes).
+Output written on skate_project2.pdf (20 pages, 5925951 bytes).
 PDF statistics:
- 251 PDF objects out of 1000 (max. 8388607)
- 126 compressed objects within 2 object streams
+ 259 PDF objects out of 1000 (max. 8388607)
+ 129 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
- 241 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 251 words of extra memory for PDF output out of 10000 (max. 10000000)
 

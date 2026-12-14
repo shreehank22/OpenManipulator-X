@@ -13,6 +13,7 @@
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage{booktabs}
+\usepackage{float}
 \usepackage{subcaption}
 \captionsetup[subfigure]{labelformat=simple}
 \renewcommand{\thesubfigure}{(\alph{subfigure})}
@@ -42,6 +43,7 @@
 \newcommand{\vtau}{\boldsymbol{\tau}}
 
 \begin{document}
+\raggedbottom
 
 \title{Inverse Dynamics and Robust Control of the OpenManipulator-X:\\ Simulation and Real-World Experiments}
 
@@ -92,6 +94,23 @@ All results use our own identification of $\pi$ and $\pi_f$ (Section~\ref{sec:sy
 \label{sec:sysid}
 Both controllers need $\M$, $\mathbf{C}$, $\mathbf{G}$ and $\mathbf{F}_v$, so we first identified them on our robot in three steps: data collection under a rich excitation, filtering and parameter estimation, and validation of the fitted model.
 
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[t]{0.45\textwidth}
+\centering
+\fig{identification/joint_positions.png}{4.0cm}
+\caption{Commanded, measured and filtered joint positions.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.45\textwidth}
+\centering
+\fig{identification/estimated_torques.png}{4.0cm}
+\caption{Filtered torque estimated from motor currents.}
+\end{subfigure}
+\caption{Identification experiment: joint motion and torque estimates, sampled at 0.04\,s.}
+\label{fig:identification_results}
+\end{figure*}
+
 \subsection{Excitation and Data Collection}
 The link lengths are fixed at their nominal values, and the unknowns are the link masses, the principal inertias and the viscous coefficients,
 \begin{equation}
@@ -106,7 +125,7 @@ q_{d,i}(t) = c_i + \sum_{h} a_{ih}\sin(\omega_{ih}t + \phi_{ih}),
 \end{equation}
 with three to five harmonics per joint between 0.6 and 9.2\,rad/s (scaled in time by 0.46 to stay within the servo speed), so that the inertial, Coriolis, gravity and friction terms are all excited and are not proportional to one another.
 A new set point is sent every $T = 0.04$\,s, and $\vq$, $\dot\vq$ and the motor currents are read at the end of each interval.
-The run lasts 32.6\,s (816 samples), and the joint torques follow from the currents as $\vtau = \mathbf{I}/0.57$.
+The recording duration was set to 15\,s, giving 376 samples at 0.04\,s intervals including the initial sample. The joint torques follow from the currents as $\vtau = \mathbf{I}/0.57$.
 
 \subsection{Filtering}
 The torque model needs $\ddot\vq$, which is not measured, and differentiating noisy data amplifies the noise.
@@ -164,6 +183,13 @@ The residuals correlate with the direction of motion,
 \mathrm{corr}\big(\tau_i - \hat\tau_i,\ \mathrm{sgn}\,\dot q_i\big) = [\,0.53,\ 0.51,\ 0.60,\ 0.76\,],
 \end{equation}
 which is the signature of Coulomb friction, a term the model does not contain (Section~\ref{sec:model}).
+
+\subsection{Identification Results}
+The identification run was set to 15.0\,s with a nominal sample interval of 0.04\,s, yielding 376 samples. Figure~\ref{fig:identification_results} shows the commanded, measured and filtered joint positions, and the filtered motor-current-derived torque estimates. The measured-position RMSE relative to the commanded excitation is $[0.244,\ 0.051,\ 0.055,\ 0.151]^\top$\,rad for joints~1--4. These are excitation-tracking errors, not errors of the identified dynamics model. The filtered torque ranges are $[1.779,\ 1.990,\ 1.022,\ 0.562]^\top$\,N\,m. The identified model parameters include $m_2=0.1821$\,kg, $m_3=0.1812$\,kg and viscous coefficients approximately $[0,\ 0.190,\ 0.081,\ 0]^\top$\,N\,m\,s/rad. The coefficients numerically close to zero are rounded for presentation.
+
+The plotted current-derived torques are measurements processed for identification, not reconstructed model predictions; they do not independently establish validation accuracy.
+
+
 
 % =====================================================================
 \section{Simulation Results}
@@ -403,7 +429,7 @@ with $\Kp$, $\Kd$, $\hat{\mathbf{F}}_c$ and the viscous term shared by both cont
 \end{equation}
 and \eqref{eq:jury} requires only $\varepsilon \ge 1.9\times10^{-4}$.
 
-\begin{table}[!t]
+\begin{table}[H]
 \centering
 \caption{Measured initial configuration of each run [deg]}
 \label{tab:q0}
@@ -487,7 +513,7 @@ No torque saturates (the largest is $-1.20$\,N\,m on joint~2) and no oscillation
 % =====================================================================
 \section{Analysis and Discussion}
 
-\begin{table}[!t]
+\begin{table}[H]
 \centering
 \caption{RMSE and final tracking error [rad], simulation vs robot}
 \label{tab:rmse}
@@ -694,7 +720,7 @@ The simulation uses the specified circular reference, $T_s=0.01$\,s, and $\Kp=25
 \end{figure*}
 
 \subsubsection{On the robot}
-We report the complete hardware run saved as \texttt{bonus\_1\_new\_20261211\_071925\_313.mat}. It used $\Kp=225\mathbf I$, $\Kd=21\mathbf I$, a 0.01\,s target period and error-directed friction assistance scaled by 0.6. Its measured initial configuration was $[-0.0015,\ 0.0307,\ 0.0199,\ 0.7869]^\top$\,rad. The mean interval between samples was 10.0015\,ms. Over the second revolution, the Euclidean position RMSE was 15.09\,mm; the maximum absolute pitch error over the run was 0.150\,rad. The minimum sampled $|\det\mathbf J_a|$ was 0.00214. Figures~\ref{fig:bonus1_hw}--\ref{fig:bonus1_hw2} show the measured results, including commanded torques and torques estimated from motor currents. The estimated torques use the approximate current mapping, not a joint torque sensor.
+The hardware run used $\Kp=225\mathbf I$, $\Kd=21\mathbf I$, a 0.01\,s target period and error-directed friction assistance scaled by 0.6. Its measured initial configuration was $[-0.0015,\ 0.0307,\ 0.0199,\ 0.7869]^\top$\,rad. The mean interval between samples was 10.0015\,ms. Over the second revolution, the Euclidean position RMSE was 15.09\,mm; the maximum absolute pitch error over the run was 0.150\,rad. The minimum sampled $|\det\mathbf J_a|$ was 0.00214. Figures~\ref{fig:bonus1_hw}--\ref{fig:bonus1_hw2} show the measured results, including commanded torques and torques estimated from motor currents. The estimated torques use the approximate current mapping, not a joint torque sensor.
 
 The hardware path is less accurate than the nominal simulation, with particularly visible errors in height and pitch. Friction, model mismatch, and servo/current-mapping limitations are plausible contributors, but these plots alone do not isolate their effects. The simulation figures above use different gains and do not serve as the required same-gain overlay; a simulation with this run's gains, friction-assistance law, model and measured initial state must still be produced for a direct comparison.
 
@@ -1102,7 +1128,7 @@ The rendered stiffness $|\hat{\mathbf{f}}_{ext}|/|\tilde{\mathbf{p}}|$ is 99.8, 
 Over all quasi-static samples (speed below 0.01\,m/s, $|\tilde p_i| > 4$\,mm), a line fit of $\hat f_i$ against $\tilde p_i$ gives 99.0, 100.8 and 101.9\,N/m along $x$, $y$ and $z$, and the RMS difference between $\tilde{\mathbf{p}}$ and $\mathbf{K}_p^{-1}\hat{\mathbf{f}}_{ext}$ is 0.58, 0.47 and 0.63\,mm.
 On each release the end effector overshoots by 5.3--7.5\,mm, as expected for the lightly damped spring--inertia system, and comes to rest within 1.3\,mm of its initial position, the remaining offset being held by static friction.
 
-\begin{table}[!t]
+\begin{table}[H]
 \centering
 \caption{Holds on the robot: measured deviation and prediction from the estimated force (mm)}
 \label{tab:imp_robot}
@@ -1126,10 +1152,12 @@ It also assumes quasi-static motion, so it does not hold during the fast parts o
 
 
 
-\subsection{Comparison of Admittance and Impedance Control}
-\TODO{to be written.}
 
 % =====================================================================
+\clearpage
+\onecolumn
+\twocolumn
+\noindent\begin{minipage}{\columnwidth}
 \section{Contribution of Each Group Member}
 All three members worked together on the friction modeling and contributed to the documentation and the report.
 \begin{itemize}
@@ -1137,7 +1165,9 @@ All three members worked together on the friction modeling and contributed to th
 \item \textbf{Charan Bharadhwaj Ramesh:} Task~1 (computed torque control), Bonus Task~1 (workspace control) and Bonus Task~2 (admittance control), in simulation and on the hardware.
 \item \textbf{Nilutpol Kashyap:} Task~1 (computed torque control), Bonus Task~1 (workspace control) and Bonus Task~2 (admittance control), in simulation and on the hardware.
 \end{itemize}
+\end{minipage}\par
 
+\newpage
 \section*{AI Assistance Statement}
 We used AI assistants (Claude and ChatGPT) to learn and clarify concepts, to assist with plotting and debugging the code, and to assist with writing the report. All results were produced by our own code and experiments, and we reviewed and take responsibility for the content of this report.
 
