@@ -24,9 +24,9 @@
 \setlength{\emergencystretch}{1.5em}
 
 \setcounter{dbltopnumber}{3}
-\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dbltopfraction}{0.9}
 \renewcommand{\dblfloatpagefraction}{0.65}
-\renewcommand{\textfraction}{0.05}
+\renewcommand{\textfraction}{0.15}
 
 \newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\fig}[2]{%
@@ -704,13 +704,13 @@ The simulation uses the specified circular reference, $T_s=0.01$\,s, and $\Kp=25
 \end{figure*}
 \begin{figure*}[!t]
 \centering
-\begin{subfigure}[t]{0.49\textwidth}
+\begin{subfigure}[t]{0.41\textwidth}
 \centering
 \fig{bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_tau.png}{4.0cm}
 \caption{Joint torques}
 \end{subfigure}
 \hfill
-\begin{subfigure}[t]{0.49\textwidth}
+\begin{subfigure}[t]{0.57\textwidth}
 \centering
 \fig{bonus1/Kp25_Kd10_Ts0.01/bonus1_Kp25_Kd10_Ts0.01_detJ.png}{4.0cm}
 \caption{Jacobian determinant}
@@ -1027,15 +1027,15 @@ The damping that a sampled impedance controller can render is thus bounded by th
 
 \begin{figure*}[!t]
 \centering
-\begin{subfigure}[t]{0.37\textwidth}%
+\begin{subfigure}[t]{0.49\textwidth}%
   \fig{bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_p.png}{4.5cm}%
   \caption{$\mathbf{p}$, $\phi$ and their desired values}%
 \end{subfigure}\hfill
-\begin{subfigure}[t]{0.37\textwidth}%
+\begin{subfigure}[t]{0.49\textwidth}%
   \fig{bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_tau.png}{4.5cm}%
   \caption{Control torques $\tau_i$}%
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.24\textwidth}%
+\end{subfigure}\\[4pt]
+\begin{subfigure}[t]{0.45\textwidth}%
   \fig{bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_A_fext.png}{2.5cm}%
   \caption{External force $\mathbf{f}_{ext}$}%
 \end{subfigure}
@@ -1053,11 +1053,11 @@ The damping that a sampled impedance controller can render is thus bounded by th
   \fig{bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_tau.png}{4.5cm}%
   \caption{Control torques $\tau_i$}%
 \end{subfigure}\\[4pt]
-\begin{subfigure}[t]{0.49\textwidth}%
+\begin{subfigure}[t]{0.55\textwidth}%
   \fig{bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_fext.png}{2.5cm}%
   \caption{External (contact) force $\mathbf{f}_{ext}$}%
 \end{subfigure}\hfill
-\begin{subfigure}[t]{0.40\textwidth}%
+\begin{subfigure}[t]{0.36\textwidth}%
   \fig{bonus3/K100_D2_Ts0.01/bonus3_K100_D2_Ts0.01_B_xy.png}{4.5cm}%
   \caption{Path in the $x$--$y$ plane with the wall}%
 \end{subfigure}
@@ -1152,6 +1152,48 @@ It also assumes quasi-static motion, so it does not hold during the fast parts o
 
 
 
+\subsection{Comparison of Admittance and Impedance Control}
+Both controllers are simulated at $T_s = 0.01$\,s with the same spring, $\mathbf{K} = \mathbf{K}_d = 100$\,N/m; the admittance controller has not been run on the robot, so the comparison uses simulation only (Table~\ref{tab:adm_imp}).
+
+\begin{table}[!t]
+\caption{Admittance and impedance control in simulation ($T_s = 0.01$\,s)}
+\label{tab:adm_imp}
+\centering
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+& Admittance & Impedance & Predicted\\
+\midrule
+\multicolumn{4}{l}{\emph{Scenario A}}\\
+$\tilde p_z$, $5 \le t < 6$\,s [mm] & $-20.006$ & $-20.012$ & $-20.0$\\
+Peak $\tilde p_z$ [mm] & $-20.5$ & $-28.4$ & \\
+2\,\% settling after push [s] & 1.70 & 2.28 & \\
+Overshoot after release [mm] & 3.2 & 8.3 & \\
+Return to 0.4\,mm [s] & 1.73 & 2.85 & \\
+Largest $|\tilde p_x|$ [mm] & 0.9 & 4.5 & \\
+\midrule
+\multicolumn{4}{l}{\emph{Scenario B}}\\
+RMSE, $7.5 \le t \le 10$\,s [mm] & 0.84 & 0.23 & \\
+Peak contact force [N] & 1.77 & 1.81 & 1.82\\
+Largest penetration [mm] & 1.77 & 1.81 & 1.82\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Scenario A.} Both reach the static deviation $\mathbf{K}^{-1}\mathbf{f}_{ext}$, since the spring is the same, but the transients differ.
+The admittance controller measures $\mathbf{f}_{ext}$ and imposes its own model, $\mathbf{M}_d = 1$\,kg and $\mathbf{D}_d = 20$\,N\,s/m ($\zeta = 1$): the end effector moves only 2.5\,\% past the steady state and returns 3.2\,mm past $\mathbf{p}_d$ after the release, the small overshoot coming from the inner loop lagging $\mathbf{p}_c$.
+The impedance controller uses only $\vq$ and $\dot\vq$; it shapes $\mathbf{K}$ and $\mathbf{D}$ but keeps the arm's apparent inertia $\tilde\M$, whose slowest mode has $\zeta = 0.13$ with $\mathbf{D} = 2$, so it overshoots by 42\,\%, rings after the release and moves 4.5\,mm along $x$, and it settles and returns about 0.6 and 1.1\,s later.
+
+\emph{Scenario B.} The order reverses in free motion: the impedance RMSE is 0.23\,mm against 0.84\,mm.
+Impedance control feeds forward $\tilde\M\ddot{\mathbf{x}}_d$ and tracks $\mathbf{x}_d$ directly, while after leaving the wall the admittance response passes through two loops in series, the model ($\omega_n = 10$\,rad/s) and the inner loop ($\omega_n = 5$\,rad/s).
+Both contact forces are close to the series-spring value; the admittance one is slightly lower, since its heavily damped $\mathbf{p}_c$ lags the moving circle.
+
+\emph{What limits each controller.} The impedance damping is limited by the sample time through \eqref{eq:imp_ts}: the smallest apparent inertia makes $\mathbf{D} = 20$ unstable at $T_s = 0.01$\,s, so $\mathbf{D}$ cannot be raised to remove the overshoot.
+The admittance damping lies in the integrated model, which stays stable for $\omega T_s < 2$ (0.33 in contact), so the specified $\mathbf{D}_d$ is rendered; its limits are the bandwidth of the inner loop and the force measurement, which is exact in simulation but not on the robot (Section~\ref{sec:adm_second}).
+
+\emph{Choice.} For accurate free motion we would choose admittance control with a stiff inner position loop and a force sensor: the position loop rejects friction, and the arm moves only when a force is measured.
+In our friction-free simulation impedance control tracks better, but on the robot friction would dominate its soft 100\,N/m spring, as the 1.3\,mm rest offset of Bonus Task~3 shows.
+For contact with a stiff environment we would choose impedance control: it needs no force measurement, remains passive in contact, and lets the soft $\mathbf{K}$ set the contact force, whereas the admittance contact mode is already lightly damped ($\zeta = 0.30$) at $k_e = 1000$\,N/m and becomes less damped as the environment gets stiffer.
 
 % =====================================================================
 \clearpage
