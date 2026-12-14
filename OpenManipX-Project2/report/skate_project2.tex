@@ -1109,7 +1109,7 @@ The friction compensation is the one used in Tasks~1 and~2 (Section~\ref{sec:set
 \end{aligned}
 \end{equation}
 with the torque limited to $\pm1.5$\,N\,m.
-Before the run, the gains were simulated at $T_s = 0.0101$\,s, the mean sample time achieved on the robot, with this compensation in the controller and the full friction in the plant; the response was stable with $\tilde{\mathbf{p}}_{ss} = -20.0$\,mm, and \eqref{eq:imp_ts} gives $\lambda_{\max}T_s = 1.4$.
+With $\mathbf{D} = 2$ and $T_s = 0.01$\,s, \eqref{eq:imp_ts} gives $\lambda_{\max}T_s = 1.4 < 2$, so the sampled loop is stable, though with little margin.
 On the robot the loop ran at a mean of 0.0100\,s (one sample of 0.059\,s) and no torque saturated (largest 1.34\,N\,m).
 The known force of the spec is replaced by pushes by hand: the arm is left free for 2\,s and then pushed in turn down along $z$, along $x$ toward the base and sideways along $y$, each push held for about 2--3\,s and released at once, and the run ends at 20\,s.
 
@@ -1126,6 +1126,14 @@ Table~\ref{tab:imp_robot} lists the three holds, averaged after the push and bef
 The predicted deviation matches the measured one in every component, including the components the hand did not intend: the $x$ and $y$ pushes were diagonal, and the prediction follows both directions.
 The rendered stiffness $|\hat{\mathbf{f}}_{ext}|/|\tilde{\mathbf{p}}|$ is 99.8, 97.2 and 99.6\,N/m, against $K = 100$\,N/m.
 Over all quasi-static samples (speed below 0.01\,m/s, $|\tilde p_i| > 4$\,mm), a line fit of $\hat f_i$ against $\tilde p_i$ gives 99.0, 100.8 and 101.9\,N/m along $x$, $y$ and $z$, and the RMS difference between $\tilde{\mathbf{p}}$ and $\mathbf{K}_p^{-1}\hat{\mathbf{f}}_{ext}$ is 0.58, 0.47 and 0.63\,mm.
+This agreement is not an independent measurement of the hand force.
+At rest the damping and viscous terms vanish and the commanded torque is $\vtau = \mathbf{G} + \mathbf{J}_a^\top\mathbf{K}\ve + \vtau_c$, so substituting it in the estimate gives
+\begin{equation}
+\begin{bmatrix}\hat{\mathbf{f}}_{ext}\\ \hat m_\phi\end{bmatrix} - \mathbf{K}\tilde{\mathbf{x}} = \mathbf{J}_a^{-\top}\big(\vtau - \hat\vtau\big):
+\end{equation}
+the model gravity and the Coulomb term cancel, and the difference between prediction and measurement is the error between the commanded torque and the torque obtained from the measured current.
+The match therefore shows that the current loop delivers the commanded torque, and the stiffness obtained from it is close to $\mathbf{K}$ by construction; the force the hand actually applied is not observed.
+Adding $\vtau_c$ back also assumes that static friction cancels $\vtau_c$ exactly at every hold.
 On each release the end effector overshoots by 5.3--7.5\,mm, as expected for the lightly damped spring--inertia system, and comes to rest within 1.3\,mm of its initial position, the remaining offset being held by static friction.
 
 \begin{table}[H]
